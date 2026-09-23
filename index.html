@@ -1,830 +1,1457 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=0.75, maximum-scale=5.0, user-scalable=yes" />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-S72LBY47R8"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SEVEN Sports Bar & Grille | Port Charlotte, FL</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Oswald & Roboto Condensed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', "G-S72LBY47R8");
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0A0A0A',
+                            dark: '#121212',
+                            card: '#181818',
+                            orange: '#FF6B00',
+                            orangeHover: '#E05D00',
+                            orangeGlow: 'rgba(255, 107, 0, 0.35)',
+                            red: '#CC1F2D',
+                            gold: '#FFB800'
+                        }
+                    },
+                    fontFamily: {
+                        oswald: ['Oswald', 'sans-serif'],
+                        roboto: ['Roboto Condensed', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow-orange': '0 0 20px rgba(255, 107, 0, 0.4)',
+                        'glow-red': '0 0 20px rgba(204, 31, 45, 0.4)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.8)'
+                    }
+                }
+            }
+        }
     </script>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Pastebin.com - #1 paste tool since 2002!</title>
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <meta name="description" content="Pastebin.com is the number one paste tool since 2002. Pastebin is a website where you can store text online for a set period of time." />
-    <meta property="og:description" content="Pastebin.com is the number one paste tool since 2002. Pastebin is a website where you can store text online for a set period of time." />
-            <meta property="fb:app_id" content="231493360234820" />
-    <meta property="og:title" content="Pastebin.com - #1 paste tool since 2002!" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://pastebin.com/" />
-    <meta property="og:image" content="https://pastebin.com/i/facebook.png" />
-    <meta property="og:site_name" content="Pastebin" />
-    <meta name="google-site-verification" content="jkUAIOE8owUXu8UXIhRLB9oHJsWBfOgJbZzncqHoF4A" />
-    <link rel="canonical" href="https://pastebin.com/" />
-        <meta name="csrf-param" content="_csrf-frontend">
-<meta name="csrf-token" content="1v0SZi_7wwlgAOqvPge5OP2SrXnP6k022SgvSWpaMU7izVNUYJiVZixBg8JdY-oLis31HP2hJ122EWcFPx1ZIg==">
 
-<link href="/assets/c80611c4/css/bootstrap.min.css" rel="stylesheet">
-<link href="/assets/ff2ff0b/css/select2.min.css" rel="stylesheet">
-<link href="/assets/c19c6973/css/select2-addl.min.css" rel="stylesheet">
-<link href="/assets/c19c6973/css/select2-default.min.css" rel="stylesheet">
-<link href="/assets/fb16b45a/css/kv-widgets.min.css" rel="stylesheet">
-<link href="/assets/d65ff796/dist/bootstrap-tagsinput.css" rel="stylesheet">
-<script>var s2options_7ebc6538 = {"themeCss":".select2-container--default","sizeCss":"","doReset":true,"doToggle":false,"doOrder":false};
-window.select2_662ea3af = {"theme":"default","width":"100%","language":"en"};
-window.select2_a09a7382 = {"theme":"default","width":"100%","minimumResultsForSearch":Infinity,"language":"en"};</script>    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.2/codemirror.min.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.2/theme/material-darker.min.css" />    
-<link href="/themes/pastebin/css/vendors.bundle.css?30d6ece6979ee0cf5531" rel="stylesheet">
-<link href="/themes/pastebin/css/app.bundle.css?30d6ece6979ee0cf5531" rel="stylesheet">
-    
-<!-- 1-EykQt2a9 -->
-<script type="text/javascript" src="//services.vlitag.com/adv1/?q=adf050ece17b957604b4bbfc1829059f" defer="" async=""></script><script> var vitag = vitag || {};</script>
-<!-- End Valueimpression Head Script -->
+    <style>
+        /* Custom Skew & Broadcast Stylings */
+        body {
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+            font-family: 'Roboto Condensed', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
 
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Skewed UI Container Helper */
+        .skew-tag {
+            transform: skewX(-12deg);
+        }
+        .skew-tag-inner {
+            transform: skewX(12deg);
+        }
+
+        /* Glass Card Effect */
+        .glass-card {
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 107, 0, 0.2);
+        }
+
+        .glass-card-hover:hover {
+            border-color: rgba(255, 107, 0, 0.7);
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.3);
+        }
+
+        /* Live Broadcast Ticker Animation */
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-move {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
+        }
+
+        /* Canvas background overlay */
+        #sizzleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF6B00;
+            border-radius: 3px;
+        }
+
+        /* Pulse glowing animation */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 5px #FF6B00); }
+            50% { opacity: 1; filter: drop-shadow(0 0 15px #FF6B00); }
+        }
+        .animate-glow {
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+    </style>
 </head>
-<body class="night-auto " data-pr="" data-pa="EykQt2a9" data-sar="1" data-abd="1" data-bd="1">
+<body class="relative min-h-screen pb-24 md:pb-12 text-gray-100">
 
+    <!-- Ember & Grill Canvas Layer -->
+    <canvas id="sizzleCanvas"></canvas>
 
-<svg style="height: 0; width: 0; position: absolute; visibility: hidden" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="add" viewBox="0 0 1024 1024"><path fill="#ccc" d="M512 16C238 16 16 238 16 512s222 496 496 496 496-222 496-496S786 16 512 16z m288 552c0 13.2-10.8 24-24 24h-184v184c0 13.2-10.8 24-24 24h-112c-13.2 0-24-10.8-24-24v-184h-184c-13.2 0-24-10.8-24-24v-112c0-13.2 10.8-24 24-24h184v-184c0-13.2 10.8-24 24-24h112c13.2 0 24 10.8 24 24v184h184c13.2 0 24 10.8 24 24v112z"/></symbol>
-    <symbol id="search" viewBox="0 0 512 512"><path fill="#ccc" d="M354.2,216c0-38.2-13-70.7-40-97.7c-27-27-59.6-40-97.7-40s-70.7,13-97.7,40s-40,59.6-40,97.7 s13,70.7,40,97.7s59.6,40,97.7,40s70.7-13,97.7-40C340.2,285.8,354.2,253.2,354.2,216z M511.5,472c0,10.2-3.7,19.5-12.1,27.9 c-8.4,8.4-16.8,12.1-27.9,12.1c-11.2,0-20.5-3.7-27.9-12.1L339.3,393.8c-37.2,26.1-78.2,38.2-122.9,38.2 c-29.8,0-57.7-5.6-83.8-16.8c-27-11.2-50.3-27-68.9-46.5s-34.4-42.8-46.5-68.9C6.1,272.8,0.5,244.8,0.5,216s5.6-57.7,16.8-83.8 c11.2-27,27-50.3,46.5-68.9s42.8-34.4,68.9-46.5C159.7,5.6,187.6,0,216.4,0s57.7,5.6,83.8,16.8c27,11.2,50.3,27,68.9,46.5 c18.6,19.5,34.4,42.8,46.5,68.9c11.2,27,16.8,54.9,16.8,83.8c0,44.7-13,85.6-38.2,122.9L499.4,444 C507.8,451.5,511.5,460.8,511.5,472z"/></g></symbol>
-</svg>
-<div class="wrap">
-
-        
-        
-<div class="header">
-    <div class="container">
-        <div class="header__container">
-
-                        <div class="header__left">
-                <a class="header__logo" href="/">
-                    Pastebin                </a>
-
-                <div class="header__links h_1024">
-                    
-                                        <a href="/doc_api">API</a>
-                    <a href="/tools">tools</a>
-                    <a href="/faq">faq</a>
-                                    </div>
-
-                <a class="header__btn" href="/">
-                    <span>paste</span>
-                </a>
-
-                
-                <div class="header__search">
-                                            <form id="w1" class="search_form" action="https://pastebin.com/search" method="get">
-                            
-<input type="text" id="q" class="search_input" name="q" maxlength="128" placeholder="Search...">
-
-
-
-                            <button type="submit" class="search_btn" aria-label="Search"><svg class="icon search"><use xlink:href="#search"></use></svg></button>
-                        </form>                                    </div>
-
+    <!-- TOP BROADCAST SCOREBUG / TICKER HEADER -->
+    <header class="sticky top-0 z-50 bg-black/95 border-b border-brand-orange/40 shadow-lg backdrop-blur-md">
+        <!-- Live Alert Ticker -->
+        <div class="bg-gradient-to-r from-brand-red via-brand-orange to-brand-red text-black font-bold text-xs uppercase tracking-wider py-1 border-b border-black/50 overflow-hidden relative z-10 flex items-center">
+            <div class="bg-black text-brand-orange px-3 py-0.5 font-heading text-sm skew-tag ml-2 flex items-center gap-1.5 z-20 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-brand-red animate-ping inline-block"></span>
+                <span class="skew-tag-inner font-extrabold tracking-widest">LIVE BROADCAST</span>
             </div>
+            <div class="ticker-wrap pl-4">
+                <div class="ticker-move text-white font-medium tracking-wide">
+                    🔥 10 HD SCREENS WITH FULL AUDIO • TONIGHT: UFC FIGHT NIGHT & HAPPY HOUR $4 DRAFTS 4PM-7PM • TEXT "SEVEN" TO 555-0199 FOR 10% OFF YOUR FIRST ORDER • HOME OF PORT CHARLOTTE'S BIGGEST SMASH BURGER & SMOKED WINGS • &nbsp;
+                </div>
+            </div>
+        </div>
 
-                        <div class="header__right">
-
-                                    <div class="header_sign">
-                        <a href="/login" class="btn-sign sign-in">Login</a>
-                        <a href="/signup" class="btn-sign sign-up">Sign up</a>
+        <!-- Main Nav Header -->
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('hero')">
+                <div class="bg-brand-orange text-black font-heading text-3xl font-extrabold px-3 py-1 skew-tag shadow-glow-orange flex items-center justify-center">
+                    <span class="skew-tag-inner tracking-tighter">SEVEN</span>
+                </div>
+                <div>
+                    <div class="font-heading font-extrabold text-xl tracking-wider text-white leading-none">
+                        SPORTS BAR <span class="text-brand-orange">&</span> GRILLE
                     </div>
+                    <div class="text-xs text-gray-400 tracking-widest font-roboto uppercase">
+                        PORT CHARLOTTE, FL • EST. 2024
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sound & Sizzle Toggle Button -->
+            <div class="flex items-center space-x-3">
+                <button id="sizzleAudioBtn" onclick="toggleSizzleAudio()" class="hidden md:flex items-center gap-2 bg-brand-dark hover:bg-black border border-brand-orange/50 text-brand-orange px-3 py-1.5 rounded-none skew-tag transition-all text-sm font-heading">
+                    <span class="skew-tag-inner flex items-center gap-2">
+                        <i id="audioIcon" class="fa-solid fa-volume-xmark text-brand-orange"></i>
+                        <span id="audioText">GRILL SIZZLE [OFF]</span>
+                    </span>
+                </button>
+
+                <!-- Admin Mode Toggle Switch -->
+                <button onclick="toggleAdminMode()" id="adminToggleBtn" class="bg-zinc-800 hover:bg-zinc-700 text-xs text-gray-300 border border-zinc-600 px-2.5 py-1.5 skew-tag transition-all">
+                    <span class="skew-tag-inner flex items-center gap-1.5">
+                        <i class="fa-solid fa-sliders text-brand-orange"></i>
+                        <span id="adminBtnText">MANAGER EDIT</span>
+                    </span>
+                </button>
+
+                <!-- Cart Icon Button -->
+                <button onclick="openCartModal()" class="relative bg-brand-orange hover:bg-brand-orangeHover text-black p-2 px-3 font-heading text-lg font-bold skew-tag shadow-glow-orange transition-all">
+                    <div class="skew-tag-inner flex items-center gap-1">
+                        <i class="fa-solid fa-beer-mug-empty text-xl"></i>
+                        <span id="cartCount" class="bg-black text-brand-orange text-xs px-1.5 py-0.5 font-bold rounded-full ml-1">0</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs (Skewed) -->
+        <nav class="bg-black/90 border-t border-zinc-800/80 px-2 overflow-x-auto scrollbar-none">
+            <div class="max-w-7xl mx-auto flex space-x-1 sm:space-x-2 py-1.5">
+                <button onclick="navigateTo('menu')" id="nav-menu" class="nav-tab px-4 py-1.5 text-sm font-heading font-bold skew-tag bg-brand-orange text-black">
+                    <span class="skew-tag-inner"><i class="fa-solid fa-utensils mr-1.5"></i>GAME DAY MENU</span>
+                </button>
+                <button onclick="navigateTo('events')" id="nav-events" class="nav-tab px-4 py-1.5 text-sm font-heading font-bold skew-tag bg-zinc-800 text-gray-300 hover:text-white hover:bg-zinc-700">
+                    <span class="skew-tag-inner"><i class="fa-solid fa-trophy mr-1.5"></i>EVENTS & SCHEDULE</span>
+                </button>
+                <button onclick="navigateTo('rewards')" id="nav-rewards" class="nav-tab px-4 py-1.5 text-sm font-heading font-bold skew-tag bg-zinc-800 text-gray-300 hover:text-white hover:bg-zinc-700">
+                    <span class="skew-tag-inner"><i class="fa-solid fa-star mr-1.5"></i>VIP REWARDS</span>
+                </button>
+                <button onclick="navigateTo('alerts')" id="nav-alerts" class="nav-tab px-4 py-1.5 text-sm font-heading font-bold skew-tag bg-zinc-800 text-gray-300 hover:text-white hover:bg-zinc-700">
+                    <span class="skew-tag-inner"><i class="fa-solid fa-bullhorn mr-1.5"></i>PROMO ALERTS</span>
+                </button>
+                <button onclick="openReservationModal()" class="px-4 py-1.5 text-sm font-heading font-bold skew-tag bg-brand-red text-white hover:bg-red-700 ml-auto">
+                    <span class="skew-tag-inner"><i class="fa-solid fa-chair mr-1.5"></i>RESERVE TABLE</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 pt-6 space-y-12">
+
+        <!-- HERO BANNER -->
+        <section id="heroSection" class="relative overflow-hidden rounded-none border border-brand-orange/40 bg-gradient-to-br from-zinc-950 via-zinc-900 to-black p-6 md:p-10 shadow-2xl">
+            <div class="absolute -right-12 -bottom-12 opacity-15 pointer-events-none text-brand-orange">
+                <i class="fa-solid fa-football text-[260px]"></i>
+            </div>
+
+            <div class="relative z-10 max-w-3xl space-y-4">
+                <div class="inline-flex items-center gap-2 bg-brand-orange/20 border border-brand-orange text-brand-orange text-xs px-3 py-1 font-heading uppercase tracking-widest skew-tag">
+                    <span class="skew-tag-inner font-bold"><i class="fa-solid fa-fire mr-1"></i> HIGH ENERGY SPORTS & SMOKED BBQ</span>
+                </div>
                 
-            </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-none">
+                    PORT CHARLOTTE'S <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-amber-400 to-brand-orange animate-glow">HARDCORE GAME DAY</span> <br>
+                    HEADQUARTERS
+                </h1>
 
-        </div>
-    </div>
+                <p class="text-gray-300 text-lg md:text-xl font-light max-w-2xl">
+                    10 Giant HD Screens. House-Smoked Wings. Cold Draft Beer. Pure aggressive sports energy with no shortcuts.
+                </p>
 
-</div>
-        
-
-    <div class="container">
-        <div class="content">
-
-                        
-                        
-<!-- 1-EykQt2a9 -->
-<div style="padding-bottom:20px; padding-top:20px;">
-<div class="adsbyvli" data-ad-slot="vi_1282550010"></div><script>(vitag.Init = window.vitag.Init || []).push(function(){viAPItag.display("vi_1282550010")})</script>
-</div>
-
-                                    
-            
-            
-<div class="post-create">
-
-    
-<div class="post-form  js-post-form">
-
-    <form id="w0" class="js-create-form form-horizontal" action="/" method="post" enctype="multipart/form-data">
-<input type="hidden" name="_csrf-frontend" value="XE8ACjSMTZwZCfwnNvu1h6aUwgtVXv_j3m6fgk6lW-krI0M-YeF8w2tdpkpzlN_-8cf3cgoNlbGrCtGxPvoXvQ==">
-    <div class="error-summary" style="display:none"><p>Please fix the following errors:</p><ul></ul></div>
-    <div class="content__title -no-border">
-        New Paste
-        
-        
-        <div class="post-form__live-code">
-            <div class="toggle">
-                <span class="toggle__text">Syntax Highlighting</span>
-                <div class="toggle__control">
-                    <input id="paste-raw-on" type="checkbox" class="js-live-code-highlight">
-                    <label for="paste-raw-on"></label>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    
-    <div class="form-group field-postform-text required">
-
-
-<textarea id="postform-text" class="textarea -form js-paste-code" name="PostForm[text]" aria-label="New Paste" aria-required="true"></textarea>
-</div>
-    <div class="content__title -paste">Optional Paste Settings</div>
-
-    <div class="post-form__bottom">
-        <div class="post-form__left">
-
-            <div class="form-group field-postform-category_id">
-<label class="control-label col-sm-3" for="postform-category_id">Category:</label>
-<div class="col-sm-9 field-wrapper">
-<div class="kv-plugin-loading loading-postform-category_id">&nbsp;</div><select id="postform-category_id" class="form-control" name="PostForm[category_id]" data-s2-options="s2options_7ebc6538" data-krajee-select2="select2_662ea3af" style="width: 1px; height: 1px; visibility: hidden;">
-<option value="0">None</option>
-<option value="5">Cryptocurrency</option>
-<option value="4">Cybersecurity</option>
-<option value="7">Fixit</option>
-<option value="8">Food</option>
-<option value="9">Gaming</option>
-<option value="10">Haiku</option>
-<option value="11">Help</option>
-<option value="12">History</option>
-<option value="13">Housing</option>
-<option value="14">Jokes</option>
-<option value="15">Legal</option>
-<option value="16">Money</option>
-<option value="6">Movies</option>
-<option value="17">Music</option>
-<option value="18">Pets</option>
-<option value="19">Photo</option>
-<option value="20">Science</option>
-<option value="21">Software</option>
-<option value="27">Source Code</option>
-<option value="22">Spirit</option>
-<option value="23">Sports</option>
-<option value="24">Travel</option>
-<option value="25">TV</option>
-<option value="26">Writing</option>
-</select>
-
-</div>
-</div>
-            <div class="form-group field-postform-tag">
-<label class="control-label col-sm-3" for="postform-tag">Tags:</label>
-<div class="col-sm-9 field-wrapper">
-<input type="text" id="postform-tag" class="form-control" name="PostForm[tag]">
-
-</div>
-</div>
-            <div class="form-group field-postform-format">
-<label class="control-label col-sm-3" for="postform-format">Syntax Highlighting:</label>
-<div class="col-sm-9 field-wrapper">
-<div class="kv-plugin-loading loading-postform-format">&nbsp;</div><select id="postform-format" class="form-control" name="PostForm[format]" data-s2-options="s2options_7ebc6538" data-krajee-select2="select2_662ea3af" style="width: 1px; height: 1px; visibility: hidden;">
-<option value="1" data-language="text">None</option>
-<optgroup label="------ POPULAR LANGUAGES -------">
-<option value="8" data-language="bash">Bash</option>
-<option value="9" data-language="c">C</option>
-<option value="14" data-language="csharp">C#</option>
-<option value="13" data-language="cpp">C++</option>
-<option value="16" data-language="css">CSS</option>
-<option value="25" data-language="html4strict">HTML</option>
-<option value="255" data-language="json">JSON</option>
-<option value="27" data-language="java">Java</option>
-<option value="28" data-language="javascript">JavaScript</option>
-<option value="30" data-language="lua">Lua</option>
-<option value="267" disabled data-language="markdown">Markdown (PRO members only)</option>
-<option value="35" data-language="objc">Objective C</option>
-<option value="41" data-language="php">PHP</option>
-<option value="40" data-language="perl">Perl</option>
-<option value="42" data-language="python">Python</option>
-<option value="45" data-language="ruby">Ruby</option>
-<option value="256" data-language="swift">Swift</option>
-</optgroup>
-<optgroup label="------ ALL LANGUAGES -------">
-<option value="142" data-language="4cs">4CS</option>
-<option value="143" data-language="6502acme">6502 ACME Cross Assembler</option>
-<option value="144" data-language="6502kickass">6502 Kick Assembler</option>
-<option value="145" data-language="6502tasm">6502 TASM/64TASS</option>
-<option value="73" data-language="abap">ABAP</option>
-<option value="236" data-language="aimms">AIMMS</option>
-<option value="147" data-language="algol68">ALGOL 68</option>
-<option value="75" data-language="apt_sources">APT Sources</option>
-<option value="217" data-language="arm">ARM</option>
-<option value="6" data-language="asm">ASM (NASM)</option>
-<option value="7" data-language="asp">ASP</option>
-<option value="2" data-language="actionscript">ActionScript</option>
-<option value="74" data-language="actionscript3">ActionScript 3</option>
-<option value="3" data-language="ada">Ada</option>
-<option value="4" data-language="apache">Apache Log</option>
-<option value="5" data-language="applescript">AppleScript</option>
-<option value="270" data-language="arduino">Arduino</option>
-<option value="218" data-language="asymptote">Asymptote</option>
-<option value="54" data-language="autoit">AutoIt</option>
-<option value="149" data-language="autohotkey">Autohotkey</option>
-<option value="76" data-language="avisynth">Avisynth</option>
-<option value="150" data-language="awk">Awk</option>
-<option value="198" data-language="bascomavr">BASCOM AVR</option>
-<option value="56" data-language="bnf">BNF</option>
-<option value="80" data-language="boo">BOO</option>
-<option value="8" data-language="bash">Bash</option>
-<option value="77" data-language="basic4gl">Basic4GL</option>
-<option value="20" data-language="dos">Batch</option>
-<option value="78" data-language="bibtex">BibTeX</option>
-<option value="55" data-language="blitzbasic">Blitz Basic</option>
-<option value="259" data-language="b3d">Blitz3D</option>
-<option value="260" data-language="bmx">BlitzMax</option>
-<option value="79" data-language="bf">BrainFuck</option>
-<option value="9" data-language="c">C</option>
-<option value="252" data-language="c_winapi">C (WinAPI)</option>
-<option value="82" data-language="cil">C Intermediate Language</option>
-<option value="10" data-language="c_mac">C for Macs</option>
-<option value="14" data-language="csharp">C#</option>
-<option value="13" data-language="cpp">C++</option>
-<option value="253" data-language="cpp-winapi">C++ (WinAPI)</option>
-<option value="154" data-language="cpp-qt">C++ (with Qt extensions)</option>
-<option value="199" data-language="c_loadrunner">C: Loadrunner</option>
-<option value="11" data-language="caddcl">CAD DCL</option>
-<option value="12" data-language="cadlisp">CAD Lisp</option>
-<option value="81" data-language="cfdg">CFDG</option>
-<option value="83" data-language="cmake">CMake</option>
-<option value="84" data-language="cobol">COBOL</option>
-<option value="16" data-language="css">CSS</option>
-<option value="269" data-language="ceylon">Ceylon</option>
-<option value="152" data-language="chaiscript">ChaiScript</option>
-<option value="237" data-language="chapel">Chapel</option>
-<option value="153" data-language="clojure">Clojure</option>
-<option value="99" data-language="klonec">Clone C</option>
-<option value="100" data-language="klonecpp">Clone C++</option>
-<option value="200" data-language="coffeescript">CoffeeScript</option>
-<option value="15" data-language="cfm">ColdFusion</option>
-<option value="151" data-language="cuesheet">Cuesheet</option>
-<option value="17" data-language="d">D</option>
-<option value="219" data-language="dcl">DCL</option>
-<option value="220" data-language="dcpu16">DCPU-16</option>
-<option value="85" data-language="dcs">DCS</option>
-<option value="86" data-language="div">DIV</option>
-<option value="87" data-language="dot">DOT</option>
-<option value="238" data-language="dart">Dart</option>
-<option value="18" data-language="delphi">Delphi</option>
-<option value="177" data-language="oxygene">Delphi Prism (Oxygene)</option>
-<option value="19" data-language="diff">Diff</option>
-<option value="155" data-language="e">E</option>
-<option value="156" data-language="ecmascript">ECMAScript</option>
-<option value="201" data-language="epc">EPC</option>
-<option value="239" data-language="ezt">Easytrieve</option>
-<option value="21" data-language="eiffel">Eiffel</option>
-<option value="88" data-language="email">Email</option>
-<option value="57" data-language="erlang">Erlang</option>
-<option value="264" data-language="euphoria">Euphoria</option>
-<option value="158" data-language="fsharp">F#</option>
-<option value="89" data-language="fo">FO Language</option>
-<option value="202" data-language="falcon">Falcon</option>
-<option value="263" data-language="filemaker">Filemaker</option>
-<option value="157" data-language="f1">Formula One</option>
-<option value="22" data-language="fortran">Fortran</option>
-<option value="23" data-language="freebasic">FreeBasic</option>
-<option value="206" data-language="freeswitch">FreeSWITCH</option>
-<option value="159" data-language="gambas">GAMBAS</option>
-<option value="160" data-language="gdb">GDB</option>
-<option value="287" data-language="gdscript">GDScript</option>
-<option value="24" data-language="gml">Game Maker</option>
-<option value="58" data-language="genero">Genero</option>
-<option value="161" data-language="genie">Genie</option>
-<option value="90" data-language="gettext">GetText</option>
-<option value="162" data-language="go">Go</option>
-<option value="288" data-language="godot-glsl">Godot GLSL</option>
-<option value="59" data-language="groovy">Groovy</option>
-<option value="163" data-language="gwbasic">GwBasic</option>
-<option value="93" data-language="hq9plus">HQ9 Plus</option>
-<option value="25" data-language="html4strict">HTML</option>
-<option value="196" data-language="html5">HTML 5</option>
-<option value="60" data-language="haskell">Haskell</option>
-<option value="221" data-language="haxe">Haxe</option>
-<option value="164" data-language="hicest">HicEst</option>
-<option value="94" data-language="idl">IDL</option>
-<option value="26" data-language="ini">INI file</option>
-<option value="95" data-language="intercal">INTERCAL</option>
-<option value="96" data-language="io">IO</option>
-<option value="240" data-language="ispfpanel">ISPF Panel Definition</option>
-<option value="165" data-language="icon">Icon</option>
-<option value="61" data-language="inno">Inno Script</option>
-<option value="166" data-language="j">J</option>
-<option value="241" data-language="jcl">JCL</option>
-<option value="255" data-language="json">JSON</option>
-<option value="27" data-language="java">Java</option>
-<option value="97" data-language="java5">Java 5</option>
-<option value="28" data-language="javascript">JavaScript</option>
-<option value="258" data-language="julia">Julia</option>
-<option value="286" data-language="ksp">KSP (Kontakt Script)</option>
-<option value="98" data-language="kixtart">KiXtart</option>
-<option value="268" data-language="kotlin">Kotlin</option>
-<option value="222" data-language="ldif">LDIF</option>
-<option value="203" data-language="llvm">LLVM</option>
-<option value="102" data-language="lolcode">LOL Code</option>
-<option value="105" data-language="lscript">LScript</option>
-<option value="62" data-language="latex">Latex</option>
-<option value="168" data-language="lb">Liberty BASIC</option>
-<option value="63" data-language="lsl2">Linden Scripting</option>
-<option value="29" data-language="lisp">Lisp</option>
-<option value="101" data-language="locobasic">Loco Basic</option>
-<option value="169" data-language="logtalk">Logtalk</option>
-<option value="103" data-language="lotusformulas">Lotus Formulas</option>
-<option value="104" data-language="lotusscript">Lotus Script</option>
-<option value="30" data-language="lua">Lua</option>
-<option value="65" data-language="m68k">M68000 Assembler</option>
-<option value="172" data-language="mmix">MIX Assembler</option>
-<option value="278" data-language="mk-61">MK-61/52</option>
-<option value="32" data-language="mpasm">MPASM</option>
-<option value="108" data-language="mxml">MXML</option>
-<option value="170" data-language="magiksf">MagikSF</option>
-<option value="106" data-language="make">Make</option>
-<option value="171" data-language="mapbasic">MapBasic</option>
-<option value="267" disabled data-language="markdown">Markdown (PRO members only)</option>
-<option value="64" data-language="matlab">MatLab</option>
-<option value="276" data-language="mercury">Mercury</option>
-<option value="277" data-language="metapost">MetaPost</option>
-<option value="173" data-language="modula2">Modula 2</option>
-<option value="107" data-language="modula3">Modula 3</option>
-<option value="146" data-language="68000devpac">Motorola 68000 HiSoft Dev</option>
-<option value="33" data-language="mysql">MySQL</option>
-<option value="223" data-language="nagios">Nagios</option>
-<option value="254" data-language="netrexx">NetRexx</option>
-<option value="242" data-language="nginx">Nginx</option>
-<option value="243" data-language="nim">Nim</option>
-<option value="34" data-language="nsis">NullSoft Installer</option>
-<option value="36" data-language="ocaml">OCaml</option>
-<option value="110" data-language="ocaml-brief">OCaml Brief</option>
-<option value="109" data-language="oberon2">Oberon 2</option>
-<option value="175" data-language="objeck">Objeck Programming Langua</option>
-<option value="35" data-language="objc">Objective C</option>
-<option value="224" data-language="octave">Octave</option>
-<option value="266" data-language="oorexx">Open Object Rexx</option>
-<option value="181" data-language="pf">OpenBSD PACKET FILTER</option>
-<option value="91" data-language="glsl">OpenGL Shading</option>
-<option value="37" data-language="oobas">Openoffice BASIC</option>
-<option value="111" data-language="oracle11">Oracle 11</option>
-<option value="38" data-language="oracle8">Oracle 8</option>
-<option value="178" data-language="oz">Oz</option>
-<option value="226" data-language="parigp">PARI/GP</option>
-<option value="179" data-language="pcre">PCRE</option>
-<option value="41" data-language="php">PHP</option>
-<option value="113" data-language="php-brief">PHP Brief</option>
-<option value="265" data-language="pli">PL/I</option>
-<option value="68" data-language="plsql">PL/SQL</option>
-<option value="116" data-language="povray">POV-Ray</option>
-<option value="225" data-language="parasail">ParaSail</option>
-<option value="39" data-language="pascal">Pascal</option>
-<option value="141" data-language="pawn">Pawn</option>
-<option value="112" data-language="per">Per</option>
-<option value="40" data-language="perl">Perl</option>
-<option value="180" data-language="perl6">Perl 6</option>
-<option value="279" data-language="phix">Phix</option>
-<option value="114" data-language="pic16">Pic 16</option>
-<option value="182" data-language="pike">Pike</option>
-<option value="115" data-language="pixelbender">Pixel Bender</option>
-<option value="244" data-language="postscript">PostScript</option>
-<option value="183" data-language="postgresql">PostgreSQL</option>
-<option value="184" data-language="powerbuilder">PowerBuilder</option>
-<option value="117" data-language="powershell">PowerShell</option>
-<option value="197" data-language="proftpd">ProFTPd</option>
-<option value="118" data-language="progress">Progress</option>
-<option value="119" data-language="prolog">Prolog</option>
-<option value="120" data-language="properties">Properties</option>
-<option value="121" data-language="providex">ProvideX</option>
-<option value="262" data-language="puppet">Puppet</option>
-<option value="185" data-language="purebasic">PureBasic</option>
-<option value="204" data-language="pycon">PyCon</option>
-<option value="42" data-language="python">Python</option>
-<option value="227" data-language="pys60">Python for S60</option>
-<option value="43" data-language="qbasic">QBasic</option>
-<option value="245" data-language="qml">QML</option>
-<option value="188" data-language="rsplus">R</option>
-<option value="247" data-language="rbs">RBScript</option>
-<option value="122" data-language="rebol">REBOL</option>
-<option value="123" data-language="reg">REG</option>
-<option value="187" data-language="rpmspec">RPM Spec</option>
-<option value="246" data-language="racket">Racket</option>
-<option value="67" data-language="rails">Rails</option>
-<option value="228" data-language="rexx">Rexx</option>
-<option value="44" data-language="robots">Robots</option>
-<option value="280" data-language="roff">Roff Manpage</option>
-<option value="45" data-language="ruby">Ruby</option>
-<option value="92" data-language="gnuplot">Ruby Gnuplot</option>
-<option value="248" data-language="rust">Rust</option>
-<option value="124" data-language="sas">SAS</option>
-<option value="249" data-language="scl">SCL</option>
-<option value="229" data-language="spark">SPARK</option>
-<option value="230" data-language="sparql">SPARQL</option>
-<option value="261" data-language="sqf">SQF</option>
-<option value="48" data-language="sql">SQL</option>
-<option value="282" data-language="sshconfig">SSH Config</option>
-<option value="125" data-language="scala">Scala</option>
-<option value="46" data-language="scheme">Scheme</option>
-<option value="126" data-language="scilab">Scilab</option>
-<option value="127" data-language="sdlbasic">SdlBasic</option>
-<option value="69" data-language="smalltalk">Smalltalk</option>
-<option value="47" data-language="smarty">Smarty</option>
-<option value="250" data-language="standardml">StandardML</option>
-<option value="231" data-language="stonescript">StoneScript</option>
-<option value="257" data-language="sclang">SuperCollider</option>
-<option value="256" data-language="swift">Swift</option>
-<option value="189" data-language="systemverilog">SystemVerilog</option>
-<option value="130" data-language="tsql">T-SQL</option>
-<option value="70" data-language="tcl">TCL</option>
-<option value="283" data-language="texgraph">TeXgraph</option>
-<option value="128" data-language="teraterm">Tera Term</option>
-<option value="272" data-language="typescript">TypeScript</option>
-<option value="131" data-language="typoscript">TypoScript</option>
-<option value="232" data-language="upc">UPC</option>
-<option value="191" data-language="unicon">Unicon</option>
-<option value="195" data-language="uscript">UnrealScript</option>
-<option value="233" data-language="urbi">Urbi</option>
-<option value="51" data-language="vbnet">VB.NET</option>
-<option value="251" data-language="vbscript">VBScript</option>
-<option value="133" data-language="vhdl">VHDL</option>
-<option value="134" data-language="vim">VIM</option>
-<option value="192" data-language="vala">Vala</option>
-<option value="234" data-language="vedit">Vedit</option>
-<option value="132" data-language="verilog">VeriLog</option>
-<option value="135" data-language="visualprolog">Visual Pro Log</option>
-<option value="50" data-language="vb">VisualBasic</option>
-<option value="52" data-language="visualfoxpro">VisualFoxPro</option>
-<option value="137" data-language="whois">WHOIS</option>
-<option value="136" data-language="whitespace">WhiteSpace</option>
-<option value="138" data-language="winbatch">Winbatch</option>
-<option value="193" data-language="xbasic">XBasic</option>
-<option value="53" data-language="xml">XML</option>
-<option value="140" data-language="xpp">XPP</option>
-<option value="285" data-language="xojo">Xojo</option>
-<option value="139" data-language="xorg_conf">Xorg Config</option>
-<option value="205" data-language="yaml">YAML</option>
-<option value="271" data-language="yara">YARA</option>
-<option value="72" data-language="z80">Z80 Assembler</option>
-<option value="194" data-language="zxbasic">ZXBasic</option>
-<option value="148" data-language="autoconf">autoconf</option>
-<option value="167" data-language="jquery">jQuery</option>
-<option value="66" data-language="mirc">mIRC</option>
-<option value="174" data-language="newlisp">newLISP</option>
-<option value="186" data-language="q">q/kdb+</option>
-<option value="129" data-language="thinbasic">thinBasic</option>
-</optgroup>
-</select>
-
-</div>
-</div>
-            <div class="form-group field-postform-expiration">
-<label class="control-label col-sm-3" for="postform-expiration">Paste Expiration:</label>
-<div class="col-sm-9 field-wrapper">
-<div class="kv-plugin-loading loading-postform-expiration">&nbsp;</div><select id="postform-expiration" class="form-control" name="PostForm[expiration]" data-s2-options="s2options_7ebc6538" data-krajee-select2="select2_a09a7382" style="width: 1px; height: 1px; visibility: hidden;">
-<option value="N">Never</option>
-<option value="B">Burn after read</option>
-<option value="10M">10 Minutes</option>
-<option value="1H">1 Hour</option>
-<option value="1D">1 Day</option>
-<option value="1W">1 Week</option>
-<option value="2W">2 Weeks</option>
-<option value="1M">1 Month</option>
-<option value="6M">6 Months</option>
-<option value="1Y">1 Year</option>
-</select>
-
-</div>
-</div>
-            <div class="form-group field-postform-status">
-<label class="control-label col-sm-3" for="postform-status">Paste Exposure:</label>
-<div class="col-sm-9 field-wrapper">
-<div class="kv-plugin-loading loading-postform-status">&nbsp;</div><select id="postform-status" class="form-control" name="PostForm[status]" data-s2-options="s2options_7ebc6538" data-krajee-select2="select2_a09a7382" style="width: 1px; height: 1px; visibility: hidden;">
-<option value="0">Public</option>
-<option value="1">Unlisted</option>
-<option value="2" disabled>Private</option>
-</select>
-
-</div>
-</div>
-            <div class="post-form__folder">
-                <div class="form-group field-postform-folder_key">
-<label class="control-label col-sm-3" for="postform-folder_key">Folder:</label>
-<div class="col-sm-9 field-wrapper">
-<div class="kv-plugin-loading loading-postform-folder_key">&nbsp;</div><select id="postform-folder_key" class="form-control" name="PostForm[folder_key]" data-s2-options="s2options_7ebc6538" data-krajee-select2="select2_a09a7382" style="width: 1px; height: 1px; visibility: hidden;">
-<option value="1" disabled>(members only)</option>
-</select>
-
-</div>
-</div>
-                            </div>
-
-            
-            <div class="form-group field-postform-is_password_enabled">
-                <label class="control-label col-sm-3">Password<span class="badge-new">NEW</span></label>
-                <div class="col-sm-9 field-wrapper">
-                    
-<input type="hidden" name="PostForm[is_password_enabled]" value="0"><input type="checkbox" id="postform-is_password_enabled" class="js-is-password-enabled" name="PostForm[is_password_enabled]" value="1">
-<label for="postform-is_password_enabled">
-<span></span><span class="green js-is-password-enabled-label hide">Enabled</span><span class="js-is-password-enabled-label ">Disabled</span>
-</label>
-                </div>
-
-                <div style="clear: both"></div>
-                
-<label class="control-label col-sm-3" for="postform-password"> </label>
-<div class="col-sm-9 field-wrapper">
-<input type="text" id="postform-password" class="form-control js-password" name="PostForm[password]" disabled maxlength="64" aria-label="Password">
-
-</div>
-            </div>
-
-            <div class="form-group field-postform-is_burn">
-                <div class="col-sm-9 col-sm-offset-3">
-                    
-<input type="hidden" name="PostForm[is_burn]" value="0"><input type="checkbox" id="postform-is_burn" class="js-burn" name="PostForm[is_burn]" value="1">
-<label for="postform-is_burn">
-<span></span>Burn after read
-</label><span class='badge-new'>NEW</span>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <button onclick="navigateTo('menu')" class="bg-brand-orange hover:bg-brand-orangeHover text-black font-heading font-extrabold text-lg px-6 py-3 skew-tag shadow-glow-orange transition-all flex items-center gap-2">
+                        <span class="skew-tag-inner"><i class="fa-solid fa-fire-burner mr-2"></i>EXPLORE THE MENU</span>
+                    </button>
+                    <button onclick="toggleSizzleAudio()" class="md:hidden bg-zinc-800 border border-brand-orange/50 text-brand-orange font-heading text-lg px-4 py-3 skew-tag">
+                        <span class="skew-tag-inner"><i class="fa-solid fa-volume-high mr-2"></i>BBQ SOUND FX</span>
+                    </button>
+                    <button onclick="openSpinWheelModal()" class="bg-gradient-to-r from-brand-red to-rose-700 text-white font-heading font-extrabold text-lg px-6 py-3 skew-tag shadow-glow-red transition-all flex items-center gap-2">
+                        <span class="skew-tag-inner"><i class="fa-solid fa-dice mr-2"></i>SPIN TO WIN PERK</span>
+                    </button>
                 </div>
             </div>
 
-            <div class="form-group field-postform-name">
-<label class="control-label col-sm-3" for="postform-name">Paste Name / Title:</label>
-<div class="col-sm-9 field-wrapper">
-<input type="text" id="postform-name" class="form-control" name="PostForm[name]" maxlength="100">
+            <!-- Quick Game Day Stats Scoreboard -->
+            <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-zinc-800">
+                <div class="bg-black/60 p-3 border-l-2 border-brand-orange">
+                    <div class="text-xs text-gray-400 font-heading">SCREENS ON</div>
+                    <div class="text-2xl font-heading font-bold text-white">10 HD 4K TVS</div>
+                </div>
+                <div class="bg-black/60 p-3 border-l-2 border-brand-orange">
+                    <div class="text-xs text-gray-400 font-heading">SIGNATURE SAUCES</div>
+                    <div class="text-2xl font-heading font-bold text-white">7 CRAFT SAUCES</div>
+                </div>
+                <div class="bg-black/60 p-3 border-l-2 border-brand-orange">
+                    <div class="text-xs text-gray-400 font-heading">HAPPY HOUR</div>
+                    <div class="text-2xl font-heading font-bold text-brand-orange">4PM - 7PM DAILY</div>
+                </div>
+                <div class="bg-black/60 p-3 border-l-2 border-brand-orange">
+                    <div class="text-xs text-gray-400 font-heading">LOCATION</div>
+                    <div class="text-sm font-heading font-bold text-white">1100 EL JOBEAN RD</div>
+                </div>
+            </div>
+        </section>
 
-</div>
-</div>
-            <div class="form-group form-btn-container">
-                <button type="submit" class="btn -big">Create New Paste</button>
-                            </div>
-        </div>
+        <!-- MODULE 1: GAME DAY MENU & INSTANT PRICE MANAGER -->
+        <section id="menuModule" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-800 pb-4">
+                <div>
+                    <div class="text-brand-orange font-heading font-bold text-sm tracking-widest uppercase flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-orange inline-block"></span>
+                        TASK 1: INSTANT MENU SYSTEM
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                        THE SEVEN <span class="text-brand-orange">POWER MENU</span>
+                    </h2>
+                </div>
 
-        <div class="post-form__right h_800">
+                <!-- Admin Editor Alert Indicator -->
+                <div id="adminBanner" class="hidden bg-amber-500/10 border border-amber-500/50 p-2.5 px-4 text-amber-400 text-sm flex items-center gap-3">
+                    <i class="fa-solid fa-pen-to-square text-lg animate-bounce"></i>
+                    <div>
+                        <span class="font-bold">MANAGER EDIT MODE ACTIVE:</span> Click on prices or titles directly below to modify live menu items instantly!
+                    </div>
+                </div>
 
-            
-                <div class="post-form__user">
-                    <div class="post-form__avatar">
-                        <img src="/themes/pastebin/img/guest.webp" alt="Guest User">                    </div>
-                    <div class="post-form__text">
-                        <div class="post-form__name">
-                            Hello <b>Guest</b>                        </div>
-                        <div class="post-form__sign">
-                            <a href="/signup" class="btn">Sign Up</a>&nbsp;or&nbsp;<a href="/login" class="btn">Login</a>
+                <!-- Search & Filters -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="relative min-w-[200px]">
+                        <input type="text" id="menuSearchInput" oninput="filterMenu()" placeholder="Search wings, burgers..." class="w-full bg-zinc-900 border border-zinc-700 text-white text-sm px-3 py-2 pl-9 focus:outline-none focus:border-brand-orange">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-500 text-sm"></i>
+                    </div>
+                    <button onclick="filterSpicyOnly()" id="spicyBtn" class="bg-zinc-900 border border-zinc-700 text-gray-300 hover:text-white px-3 py-2 text-xs font-heading flex items-center gap-1">
+                        <i class="fa-solid fa-pepper-hot text-brand-red"></i> SPICY ONLY
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div id="categoryContainer" class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Menu items injected dynamically -->
+            </div>
+        </section>
+
+        <!-- MODULE 2: EVENTS & SCHEDULE MODULE -->
+        <section id="eventsModule" class="space-y-6 pt-6">
+            <div class="border-b border-zinc-800 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <div class="text-brand-orange font-heading font-bold text-sm tracking-widest uppercase flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-orange inline-block"></span>
+                        TASK 2: EVENTS & GAME DAY HUB
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                        LIVE SPORTS <span class="text-brand-orange">& GAME DAY SCHEDULE</span>
+                    </h2>
+                </div>
+
+                <!-- Countdown Banner -->
+                <div class="bg-zinc-900 border border-brand-orange/40 p-3 skew-tag flex items-center gap-4">
+                    <div class="skew-tag-inner flex items-center gap-3">
+                        <div class="text-right">
+                            <div class="text-[10px] text-gray-400 font-heading tracking-widest">NEXT MARQUEE EVENT</div>
+                            <div id="nextEventName" class="text-sm font-bold text-brand-orange">UFC 305: MAIN CARD BROADCAST</div>
+                        </div>
+                        <div id="countdownBox" class="bg-black px-3 py-1 font-heading text-lg font-bold text-white tracking-wider border border-zinc-700">
+                            02d : 14h : 35m
                         </div>
                     </div>
                 </div>
-
-                <div class="post-form__oauth">
-                    <a class="post-form__link -facebook" href="/site/auth-facebook">Sign in with Facebook</a>                    <a class="post-form__link -twitter" href="/site/auth-twitter">Sign in with Twitter</a>                    <a class="post-form__link -google" href="/site/auth-google">Sign in with Google</a>                </div>
-
-            
-                        
-<!-- 1-EykQt2a9 -->
-<div style="padding-bottom:20px; padding-top:20px;">
-<div class="adsbyvli" data-ad-slot="vi_1282550006"></div><script>(vitag.Init = window.vitag.Init || []).push(function(){viAPItag.display("vi_1282550006")})</script>
-</div>
-
-        </div>
-    </div>
-
-    </form>
-    
-            
-<div class="page">
-    <div class="content__text">
-        <div class="notice -post-form">You are currently not logged in, this means you can not edit or delete anything you paste. <a href="/signup">Sign Up</a> or <a href="/login">Login</a></div>
-    </div>
-</div>    
-</div>
-</div>            <div style="clear: both;"></div>
-
-                                </div>
-
-        <div class="sidebar h_1024">
-            
-
-
-
-                
-    <div class="sidebar__title">
-        <a href="/archive">Public Pastes</a>
-    </div>
-    <ul class="sidebar__menu">
-
-                    <li>
-                <a href="/BHBjt0S6?source=public_pastes">⭐ Exploit Documentation ⭐</a>
-                <div class="details">
-                                            CSS |
-                    
-                    41 min ago
-                    | 1.05 KB                </div>
-            </li>
-                    <li>
-                <a href="/zTc3ynpM?source=public_pastes">This month smells like money</a>
-                <div class="details">
-                                            CSS |
-                    
-                    42 min ago
-                    | 1.05 KB                </div>
-            </li>
-                    <li>
-                <a href="/a90G6qd6?source=public_pastes">✅ API Flaw Money Method</a>
-                <div class="details">
-                                            CSS |
-                    
-                    42 min ago
-                    | 1.05 KB                </div>
-            </li>
-                    <li>
-                <a href="/BxgQMMQ2?source=public_pastes">How to Automate PDF Processing in Python: A C...</a>
-                <div class="details">
-                                            Python |
-                    
-                    7 hours ago
-                    | 7.61 KB                </div>
-            </li>
-                    <li>
-                <a href="/30wps8Hd?source=public_pastes">HTML Simple Flexbox Layout</a>
-                <div class="details">
-                                            HTML 5 |
-                    
-                    9 hours ago
-                    | 2.13 KB                </div>
-            </li>
-                    <li>
-                <a href="/XKHXhTWk?source=public_pastes">LLM-Generated Epub Reader In FreeBASIC (DOS/L...</a>
-                <div class="details">
-                                            FreeBasic |
-                    
-                    1 day ago
-                    | 43.20 KB                </div>
-            </li>
-                    <li>
-                <a href="/ZWiRCCqY?source=public_pastes">webshell.php</a>
-                <div class="details">
-                                            PHP |
-                    
-                    1 day ago
-                    | 1.27 KB                </div>
-            </li>
-                    <li>
-                <a href="/8XRyeMU4?source=public_pastes">[TLF 18] - 322 / THE BLACKWIGHT</a>
-                <div class="details">
-                    
-                    1 day ago
-                    | 3.33 KB                </div>
-            </li>
-        
-    </ul>
-            
-
-    <div class="sidebar__sticky -on">
-                
-<!-- 1-EykQt2a9 -->
-<div style="padding-bottom:10px; padding-top:20px;">
-<div class="adsbyvli" style="width:300px; height:250px" data-ad-slot="vi_1282566940"></div> <script>(vitag.Init = window.vitag.Init || []).push(function () { viAPItag.display("vi_1282566940") })</script>
-</div>
-<div style="padding-bottom:20px; padding-top:10px;">
-<div class="adsbyvli" style="width:300px; height:250px" data-ad-slot="vi_1282566940"></div> <script>(vitag.Init = window.vitag.Init || []).push(function () { viAPItag.display("vi_1282566940") })</script>
-</div>
-    </div>
-        </div>
-    </div>
-</div>
-
-
-    
-<div class="top-footer">
-    <a class="icon-link -size-24-24 -chrome" href="/tools#chrome" title="Google Chrome Extension"></a>
-    <a class="icon-link -size-24-24 -firefox" href="/tools#firefox" title="Firefox Extension"></a>
-    <a class="icon-link -size-24-24 -iphone" href="/tools#iphone" title="iPhone/iPad Application"></a>
-    <a class="icon-link -size-24-24 -windows" href="/tools#windows" title="Windows Desktop Application"></a>
-    <a class="icon-link -size-24-24 -android" href="/tools#android" title="Android Application"></a>
-    <a class="icon-link -size-24-24 -macos" href="/tools#macos" title="MacOS X Widget"></a>
-    <a class="icon-link -size-24-24 -opera" href="/tools#opera" title="Opera Extension"></a>
-    <a class="icon-link -size-24-24 -unix" href="/tools#pastebincl" title="Linux Application"></a>
-</div>
-
-<footer class="footer">
-    <div class="container">
-        <div class="footer__container">
-
-            <div class="footer__left">
-                <a href="/">create new paste</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                                <a href="/languages">syntax languages</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/archive">archive</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/faq">faq</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/tools">tools</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/night_mode">night mode</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/doc_api">api</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/doc_scraping_api">scraping api</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/news">news</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/pro" class="pro">pro</a>
-
-                <br>
-                <a href="/doc_privacy_statement">privacy statement</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/doc_cookies_policy">cookies policy</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/doc_terms_of_service">terms of service</a><span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/doc_security_disclosure">security disclosure</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/dmca">dmca</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/report-abuse">report abuse</a> <span class="footer__devider">&nbsp;/&nbsp;</span>
-                <a href="/contact">contact</a>
-
-                <br>
-
-                                
-                <br>
-
-                
-<span class="footer__bottom h_800">
-    By using Pastebin.com you agree to our <a href="/doc_cookies_policy">cookies policy</a> to enhance your experience.
-    <br>
-    Site design &amp; logo &copy; 2026 Pastebin</span>
             </div>
 
-            <div class="footer__right h_1024">
-                                    <a class="icon-link -size-40-40 -facebook-circle" href="https://facebook.com/pastebin" rel="nofollow" title="Like us on Facebook" target="_blank"></a>
-                    <a class="icon-link -size-40-40 -twitter-circle" href="https://twitter.com/pastebin" rel="nofollow" title="Follow us on Twitter" target="_blank"></a>
+            <!-- Events List Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Featured Broadcast -->
+                <div class="lg:col-span-2 glass-card p-6 border-l-4 border-brand-orange relative overflow-hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-brand-red text-white text-xs font-heading font-bold px-3 py-1 tracking-widest skew-tag">
+                            <span class="skew-tag-inner">MAIN EVENT BROADCAST</span>
+                        </span>
+                        <span class="text-gray-400 text-xs font-roboto"><i class="fa-solid fa-clock mr-1 text-brand-orange"></i> THIS SATURDAY @ 8:00 PM</span>
+                    </div>
+
+                    <h3 class="text-3xl font-extrabold text-white tracking-wide">
+                         Tampa Bay Bucs vs. Atlanta Falcons <br>
+                        <span class="text-brand-orange font-normal text-xl">SUNDAY FOOTBALL TAKEOVER</span>
+                    </h3>
+
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Catch all the action with stadium audio turned UP! Specials include $1 Smoked Wings during all game drives, $15 Domestic Draft Buckets, and $5 Tailgate Shots.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-2 pt-2">
+                        <div class="bg-black/60 p-2.5 text-center border border-zinc-800">
+                            <div class="text-[10px] text-gray-400">AUDIO</div>
+                            <div class="text-xs font-heading font-bold text-white">STADIUM STEREO SOUND</div>
+                        </div>
+                        <div class="bg-black/60 p-2.5 text-center border border-zinc-800">
+                            <div class="text-[10px] text-gray-400">FEATURED SPECIAL</div>
+                            <div class="text-xs font-heading font-bold text-brand-orange">$1 WINGS / DRIVE</div>
+                        </div>
+                        <div class="bg-black/60 p-2.5 text-center border border-zinc-800">
+                            <div class="text-[10px] text-gray-400">TABLE STATUS</div>
+                            <div class="text-xs font-heading font-bold text-amber-400">7 SEATS REMAINING</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between">
+                        <button onclick="openReservationModal('Bucs vs Falcons Game Day')" class="bg-brand-orange hover:bg-brand-orangeHover text-black font-heading font-bold text-sm px-5 py-2.5 skew-tag">
+                            <span class="skew-tag-inner"><i class="fa-solid fa-chair mr-2"></i>LOCK IN A TABLE</span>
+                        </button>
+                        <span class="text-xs text-gray-400 italic">No cover charge • First come / Reserved booths</span>
+                    </div>
+                </div>
+
+                <!-- Upcoming Schedule List -->
+                <div class="glass-card p-5 space-y-4">
+                    <h4 class="font-heading text-xl font-bold text-white border-b border-zinc-800 pb-2 flex items-center justify-between">
+                        <span>THIS WEEK'S LINEUP</span>
+                        <i class="fa-solid fa-calendar-days text-brand-orange"></i>
+                    </h4>
+
+                    <div id="eventsList" class="space-y-3">
+                        <!-- Events JS rendered -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 3: VIP REWARDS & FAN CLUB -->
+        <section id="rewardsModule" class="space-y-6 pt-6">
+            <div class="border-b border-zinc-800 pb-4">
+                <div class="text-brand-orange font-heading font-bold text-sm tracking-widest uppercase flex items-center gap-2">
+                    <span class="w-2 h-2 bg-brand-orange inline-block"></span>
+                    TASK 2: REWARDS MODULE
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                    SEVEN <span class="text-brand-orange">VIP FAN CLUB</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Virtual VIP Membership Card -->
+                <div class="bg-gradient-to-br from-zinc-900 via-black to-zinc-900 border border-brand-orange/60 p-6 relative overflow-hidden shadow-2xl skew-tag">
+                    <div class="skew-tag-inner space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div class="font-heading font-extrabold text-2xl tracking-wider text-white">
+                                SEVEN <span class="text-brand-orange">MVP PASS</span>
                             </div>
+                            <span class="bg-brand-orange text-black font-heading font-bold text-xs px-2.5 py-1 uppercase">HALL OF FAME TIER</span>
+                        </div>
 
+                        <div class="space-y-1">
+                            <div class="text-xs text-gray-400 font-roboto">MEMBER NAME</div>
+                            <div id="vipMemberName" class="font-heading text-2xl font-bold text-white tracking-wide">MIKE "THE TANK" JOHNSON</div>
+                            <div class="text-xs text-brand-orange font-mono">ID: #777-PC-GRILL</div>
+                        </div>
+
+                        <!-- Points Progress Bar -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-heading">
+                                <span class="text-gray-300">CURRENT POINTS: <strong class="text-brand-orange" id="userPointsVal">850 PTS</strong></span>
+                                <span class="text-gray-400">NEXT TIER: 1000 PTS (FREE WING BUCKET)</span>
+                            </div>
+                            <div class="w-full bg-zinc-800 h-3 border border-zinc-700 p-0.5">
+                                <div id="progressBarInner" class="bg-gradient-to-r from-amber-500 to-brand-orange h-full" style="width: 85%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- VIP Perks Quick Icons -->
+                        <div class="grid grid-cols-3 gap-2 text-center pt-2">
+                            <div class="bg-zinc-900/80 p-2 border border-zinc-800">
+                                <i class="fa-solid fa-beer-mug-empty text-brand-orange text-lg"></i>
+                                <div class="text-[10px] font-heading text-gray-300 mt-1">FREE DRAFT @ 500</div>
+                            </div>
+                            <div class="bg-zinc-900/80 p-2 border border-zinc-800">
+                                <i class="fa-solid fa-drumstick-bite text-brand-orange text-lg"></i>
+                                <div class="text-[10px] font-heading text-gray-300 mt-1">FREE WINGS @ 1000</div>
+                            </div>
+                            <div class="bg-zinc-900/80 p-2 border border-zinc-800">
+                                <i class="fa-solid fa-crown text-brand-orange text-lg"></i>
+                                <div class="text-[10px] font-heading text-gray-300 mt-1">BOOTH PRIORITY</div>
+                            </div>
+                        </div>
+
+                        <!-- Digital QR Pass Code Button -->
+                        <button onclick="showQRCodeModal()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-heading text-sm py-2 border border-zinc-600 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-qrcode text-brand-orange"></i> DISPLAY DIGITAL SCANNER PASS
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Reward Scratch & Wheel Perk Generator -->
+                <div class="lg:col-span-2 glass-card p-6 space-y-4 border-l-4 border-brand-red">
+                    <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                        <h3 class="font-heading text-2xl font-bold text-white">
+                            DAILY GAME DAY <span class="text-brand-orange">SPIN & PERK GENERATOR</span>
+                        </h3>
+                        <span class="bg-brand-red text-white text-xs font-bold px-2 py-0.5">1 SPIN / DAY</span>
+                    </div>
+
+                    <p class="text-gray-300 text-sm">
+                        As a Seven VIP Fan Club member, test your luck before heading to 1100 El Jobean Rd! Win instant drink upgrades, free appetizer tokens, or bonus rewards points.
+                    </p>
+
+                    <!-- Interactive Wheel/Scratch Display Box -->
+                    <div class="bg-black/80 border border-zinc-800 p-6 text-center space-y-4">
+                        <div id="rewardBoxDisplay" class="py-6 space-y-2">
+                            <div class="text-4xl text-brand-orange"><i class="fa-solid fa-gift animate-bounce"></i></div>
+                            <div class="font-heading text-2xl font-bold text-white">YOUR DAILY REWARD IS READY!</div>
+                            <div class="text-xs text-gray-400">Tap below to spin the Seven Game Day Wheel</div>
+                        </div>
+
+                        <div class="flex justify-center gap-3">
+                            <button id="spinBtn" onclick="triggerRewardSpin()" class="bg-brand-orange hover:bg-brand-orangeHover text-black font-heading font-extrabold text-lg px-8 py-3 skew-tag shadow-glow-orange">
+                                <span class="skew-tag-inner"><i class="fa-solid fa-rotate-right mr-2"></i>SPIN REWARD WHEEL</span>
+                            </button>
+                            <button onclick="addBonusPoints(50)" class="bg-zinc-800 text-gray-300 hover:text-white font-heading text-sm px-4 py-3 border border-zinc-700">
+                                +50 CHECK-IN PTS
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Claimed Perks Wallet -->
+                    <div>
+                        <div class="text-xs font-heading text-gray-400 uppercase tracking-widest mb-2">ACTIVE UNCLAIMED PERKS</div>
+                        <div id="claimedPerksList" class="space-y-2">
+                            <div class="bg-zinc-900 p-3 border-l-2 border-amber-500 flex items-center justify-between text-sm">
+                                <div>
+                                    <span class="font-bold text-white">$5 OFF ANY BURGER BUCKET</span>
+                                    <div class="text-xs text-gray-400">Valid today only at Seven Sports Bar & Grille</div>
+                                </div>
+                                <button onclick="usePerk(this)" class="bg-amber-500 text-black font-heading font-bold text-xs px-3 py-1">REDEEM</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 4: PROMO ALERTS SYSTEM -->
+        <section id="alertsModule" class="space-y-6 pt-6">
+            <div class="border-b border-zinc-800 pb-4">
+                <div class="text-brand-orange font-heading font-bold text-sm tracking-widest uppercase flex items-center gap-2">
+                    <span class="w-2 h-2 bg-brand-orange inline-block"></span>
+                    TASK 3: BROADCAST PROMO ALERTS & COPY VAULT
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                    HIGH-OCTANE <span class="text-brand-orange">PROMO ALERTS ENGINE</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Alert Broadcast Simulator -->
+                <div class="glass-card p-6 space-y-4 border-l-4 border-brand-orange">
+                    <h3 class="font-heading text-2xl font-bold text-white flex items-center justify-between">
+                        <span>SIMULATE LIVE PUSH</span>
+                        <i class="fa-solid fa-tower-cell text-brand-orange"></i>
+                    </h3>
+
+                    <p class="text-xs text-gray-300">
+                        Test how Seven's aggressive, sports-broadcast voice alerts render on customer mobile screens in real-time.
+                    </p>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-heading text-gray-400 mb-1">SELECT PROMO CAMPAIGN TYPE</label>
+                            <select id="promoPresetSelect" onchange="loadPresetPromo()" class="w-full bg-zinc-900 border border-zinc-700 text-white text-sm p-2 focus:outline-none focus:border-brand-orange">
+                                <option value="nfl">🏈 NFL Sunday Game Day Blast</option>
+                                <option value="ufc">💥 UFC Fight Night Main Event</option>
+                                <option value="trivia">🧠 Trivia & Smash Burger Tuesday</option>
+                                <option value="happyhour">🍺 Heavy Hitter Happy Hour Rush</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-heading text-gray-400 mb-1">ALERT HEADLINE</label>
+                            <input type="text" id="alertHeadlineInput" class="w-full bg-zinc-900 border border-zinc-700 text-white text-sm p-2 focus:outline-none focus:border-brand-orange" value="⚡ ALL-IN SATURDAY: $1 WINGS AT KICKOFF!">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-heading text-gray-400 mb-1">ALERT BODY COPY</label>
+                            <textarea id="alertBodyInput" rows="3" class="w-full bg-zinc-900 border border-zinc-700 text-white text-sm p-2 focus:outline-none focus:border-brand-orange">10 HD Screens. Cold Pitchers. House-Smoked Wings. Show this alert to your server for 15% OFF total food order. Text SEVEN to 555-0199!</textarea>
+                        </div>
+
+                        <button onclick="triggerSimulatedPushAlert()" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-black font-heading font-extrabold text-base py-3 skew-tag shadow-glow-orange">
+                            <span class="skew-tag-inner"><i class="fa-solid fa-paper-plane mr-2"></i>BROADCAST LIVE ALERT BANNER</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- High-Energy Promotional Copy Vault -->
+                <div class="lg:col-span-2 glass-card p-6 space-y-4">
+                    <h3 class="font-heading text-2xl font-bold text-white border-b border-zinc-800 pb-2">
+                        BRAND PROMOTIONAL COPY <span class="text-brand-orange">LIBRARY</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Copy Box 1 -->
+                        <div class="bg-black/80 border border-zinc-800 p-4 space-y-2 relative group">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-brand-red text-white text-[10px] font-heading font-bold px-2 py-0.5">SMS CAMPAIGN</span>
+                                <button onclick="copyPromoText(this)" class="text-xs text-brand-orange hover:underline font-heading"><i class="fa-solid fa-copy mr-1"></i>COPY</button>
+                            </div>
+                            <div class="font-heading text-lg font-bold text-white">🏈 GAME DAY TOUCHDOWN BLAST</div>
+                            <p class="text-xs text-gray-300 font-mono leading-relaxed bg-zinc-900 p-2 border border-zinc-800">
+                                "NO CHEAP SEATS HERE! Catch every Bucs & Fins drive on 10 HD 4K screens at SEVEN. $1 Smoked Wings during play & $15 Draft Pitchers. Text BUCS to 555-0199 for a free tailgate shot at halftime! 1100 El Jobean Rd."
+                            </p>
+                        </div>
+
+                        <!-- Copy Box 2 -->
+                        <div class="bg-black/80 border border-zinc-800 p-4 space-y-2 relative group">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-brand-orange text-black text-[10px] font-heading font-bold px-2 py-0.5">PUSH ALERTS</span>
+                                <button onclick="copyPromoText(this)" class="text-xs text-brand-orange hover:underline font-heading"><i class="fa-solid fa-copy mr-1"></i>COPY</button>
+                            </div>
+                            <div class="font-heading text-lg font-bold text-white">💥 UFC FIGHT NIGHT KNOCKOUT</div>
+                            <p class="text-xs text-gray-300 font-mono leading-relaxed bg-zinc-900 p-2 border border-zinc-800">
+                                "MAIN CARD SOUND ON! The baddest fights in town deserve the baddest food. $14 Nacho Buckets & $4 Cold Drafts all night long. Seats fill fast — get here before 8PM! SEVEN SPORTS BAR."
+                            </p>
+                        </div>
+
+                        <!-- Copy Box 3 -->
+                        <div class="bg-black/80 border border-zinc-800 p-4 space-y-2 relative group">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-amber-500 text-black text-[10px] font-heading font-bold px-2 py-0.5">WEEKDAY PUSH</span>
+                                <button onclick="copyPromoText(this)" class="text-xs text-brand-orange hover:underline font-heading"><i class="fa-solid fa-copy mr-1"></i>COPY</button>
+                            </div>
+                            <div class="font-heading text-lg font-bold text-white">🧠 TRIVIA & SMASH NIGHT</div>
+                            <p class="text-xs text-gray-300 font-mono leading-relaxed bg-zinc-900 p-2 border border-zinc-800">
+                                "THINK YOU KNOW SPORTS? Prove it tonight at 7PM! $12 Triple Overtime Smash Burgers + Half-Price Craft Drafts for all participants. House cash prizes for top 3 teams!"
+                            </p>
+                        </div>
+
+                        <!-- Copy Box 4 -->
+                        <div class="bg-black/80 border border-zinc-800 p-4 space-y-2 relative group">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-green-600 text-white text-[10px] font-heading font-bold px-2 py-0.5">HAPPY HOUR</span>
+                                <button onclick="copyPromoText(this)" class="text-xs text-brand-orange hover:underline font-heading"><i class="fa-solid fa-copy mr-1"></i>COPY</button>
+                            </div>
+                            <div class="font-heading text-lg font-bold text-white">🍺 DAILY POWER HOUR (4-7PM)</div>
+                            <p class="text-xs text-gray-300 font-mono leading-relaxed bg-zinc-900 p-2 border border-zinc-800">
+                                "CLOCK OUT & SMASH IN. $3 Domestic Bottles, $4 Craft Drafts, and $8 Bang Bang Shrimp appetizers every day from 4 to 7 PM. Port Charlotte's hardest working happy hour."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL 1: SHOPPING CART MODAL -->
+    <div id="cartModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-zinc-950 border border-brand-orange max-w-lg w-full p-6 relative space-y-4 shadow-glow-orange max-h-[90vh] overflow-y-auto">
+            <button onclick="closeCartModal()" class="absolute right-4 top-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="font-heading text-3xl font-extrabold text-white border-b border-zinc-800 pb-2">
+                YOUR GAME DAY <span class="text-brand-orange">ORDER</span>
+            </h3>
+
+            <!-- Cart Items Container -->
+            <div id="cartItemsList" class="space-y-3 min-h-[120px]">
+                <!-- Injected JS -->
+            </div>
+
+            <!-- Pricing Summary -->
+            <div class="border-t border-zinc-800 pt-3 space-y-1.5 text-sm">
+                <div class="flex justify-between text-gray-400">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="text-white font-mono">$0.00</span>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <span>FL Sales Tax (7%)</span>
+                    <span id="cartTax" class="text-white font-mono">$0.00</span>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <span>VIP Member Discount (10%)</span>
+                    <span id="cartDiscount" class="text-brand-orange font-mono">-$0.00</span>
+                </div>
+                <div class="flex justify-between text-lg font-heading font-bold text-white border-t border-zinc-800 pt-2">
+                    <span>ESTIMATED TOTAL</span>
+                    <span id="cartTotal" class="text-brand-orange font-mono">$0.00</span>
+                </div>
+            </div>
+
+            <!-- Order Pickup Time Select -->
+            <div class="space-y-1">
+                <label class="block text-xs font-heading text-gray-400">PICKUP / TABLE TIME</label>
+                <select id="pickupTime" class="w-full bg-zinc-900 border border-zinc-700 text-white text-sm p-2">
+                    <option>ASAP (Approx 15-20 Mins)</option>
+                    <option>At Kickoff (30 Mins)</option>
+                    <option>Halftime Pickup</option>
+                </select>
+            </div>
+
+            <button onclick="checkoutOrder()" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-black font-heading font-extrabold text-lg py-3 skew-tag shadow-glow-orange">
+                <span class="skew-tag-inner"><i class="fa-solid fa-check mr-2"></i>SUBMIT ORDER TO KITCHEN</span>
+            </button>
         </div>
     </div>
-</footer>
-    
 
+    <!-- MODAL 2: TABLE RESERVATION MODAL -->
+    <div id="reservationModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-zinc-950 border border-brand-red max-w-md w-full p-6 relative space-y-4">
+            <button onclick="closeReservationModal()" class="absolute right-4 top-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-    
-<div class="popup-container">
+            <h3 class="font-heading text-2xl font-extrabold text-white border-b border-zinc-800 pb-2">
+                RESERVE A <span class="text-brand-red">GAME DAY BOOTH</span>
+            </h3>
 
-                <div class="popup-box -cookies" data-name="l2c_1">
-            We use cookies for various purposes including analytics. By continuing to use Pastebin, you agree to our use of cookies as described in the <a href="/doc_cookies_policy">Cookies Policy</a>.            &nbsp;<span class="cookie-button js-close-cookies">OK, I Understand</span>
+            <form onsubmit="handleReservationSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-heading text-gray-400 mb-1">EVENT / MATCH</label>
+                    <input type="text" id="resEventInput" class="w-full bg-zinc-900 border border-zinc-700 text-white text-sm p-2" value="NFL Sunday Broadcast" readonly>
+                </div>
+                <div>
+                    <label class="block text-xs font-heading text-gray-400 mb-1">YOUR NAME</label>
+                    <input type="text" required placeholder="e.g. Coach Smith" class="w-full bg-zinc-900 border border-zinc-700 text-white text-sm p-2">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-heading text-gray-400 mb-1">PARTY SIZE</label>
+                        <select class="w-full bg-zinc-900 border border-zinc-700 text-white text-sm p-2">
+                            <option>2 Fans</option>
+                            <option selected>4 Fans (Standard Booth)</option>
+                            <option>6-8 Fans (High Top)</option>
+                            <option>10+ Tailgate Party</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-heading text-gray-400 mb-1">PHONE NUMBER</label>
+                        <input type="tel" required placeholder="(941) 555-0199" class="w-full bg-zinc-900 border border-zinc-700 text-white text-sm p-2">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-red hover:bg-red-700 text-white font-heading font-extrabold text-lg py-3 skew-tag">
+                    <span class="skew-tag-inner"><i class="fa-solid fa-lock mr-2"></i>CONFIRM BOOTH LOCK</span>
+                </button>
+            </form>
         </div>
-    
-                <div class="popup-box -pro" data-name="l2c_2_pg">
-            <div class="pro-promo-img">
-                <a href="/signup" aria-label="Sign Up">
-                    <img src="/themes/pastebin/img/hello.webp" alt=""/>
-                </a>
+    </div>
+
+    <!-- MODAL 3: QR CODE PASS MODAL -->
+    <div id="qrModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-zinc-950 border border-brand-orange max-w-xs w-full p-6 text-center space-y-4">
+            <button onclick="closeQRModal()" class="absolute right-4 top-4 text-gray-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="font-heading font-bold text-xl text-white">SCAN AT THE BAR</div>
+            
+            <div class="bg-white p-4 inline-block border-4 border-brand-orange">
+                <!-- SVG Generated QR Code -->
+                <svg width="180" height="180" viewBox="0 0 100 100" class="mx-auto">
+                    <rect width="100" height="100" fill="#FFFFFF"/>
+                    <!-- QR Pattern visual representation -->
+                    <path d="M10,10 h30 v30 h-30 z M15,15 h20 v20 h-20 z M20,20 h10 v10 h-10 z" fill="#000"/>
+                    <path d="M60,10 h30 v30 h-30 z M65,15 h20 v20 h-20 z M70,20 h10 v10 h-10 z" fill="#000"/>
+                    <path d="M10,60 h30 v30 h-30 z M15,65 h20 v20 h-20 z M20,70 h10 v10 h-10 z" fill="#000"/>
+                    <rect x="45" y="15" width="8" height="25" fill="#000"/>
+                    <rect x="15" y="45" width="25" height="8" fill="#000"/>
+                    <rect x="50" y="50" width="15" height="15" fill="#FF6B00"/>
+                    <rect x="70" y="60" width="20" height="20" fill="#000"/>
+                    <rect x="50" y="80" width="15" height="10" fill="#000"/>
+                </svg>
             </div>
-            <div class="pro-promo-text">
-                Not a member of Pastebin yet?<br/>
-                <a href="/signup"><b>Sign Up</b></a>, it unlocks many cool features!            </div>
-            <div class="close js-close-pro-guest" title="Close Me">&nbsp;</div>
+
+            <div class="text-xs text-gray-300 font-mono">
+                MEMBER ID: #777-PC-GRILL <br>
+                <span class="text-brand-orange">850 ACTIVE REWARD POINTS</span>
+            </div>
         </div>
-    
-    
-    
-</div>
-    
+    </div>
 
-<span class="cd-top"></span>
+    <!-- PUSH ALERT BANNER OVERLAY SIMULATOR -->
+    <div id="simulatedPushBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 max-w-md w-11/12 bg-zinc-900 border-2 border-brand-orange p-4 shadow-2xl transition-all transform -translate-y-32 opacity-0 pointer-events-none">
+        <div class="flex items-start gap-3">
+            <div class="bg-brand-orange text-black p-2 text-xl">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <div class="space-y-1 flex-1">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-heading text-brand-orange uppercase">SEVEN SPORTS BAR ALERT</span>
+                    <span class="text-[10px] text-gray-500">JUST NOW</span>
+                </div>
+                <div id="simHeadline" class="font-heading font-bold text-white text-sm">⚡ ALL-IN SATURDAY SPECIAL</div>
+                <div id="simBody" class="text-xs text-gray-300">Show this alert to your server for 15% OFF total food order.</div>
+            </div>
+            <button onclick="hideSimulatedPushAlert()" class="text-gray-500 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
 
-<script src="/assets/9ce1885/jquery.min.js"></script>
-<script src="/assets/f04f76b8/yii.js"></script>
-<script src="/assets/ff2ff0b/js/select2.full.min.js"></script>
-<script src="/assets/c19c6973/js/select2-krajee.min.js"></script>
-<script src="/assets/fb16b45a/js/kv-widgets.min.js"></script>
-<script src="/assets/f04f76b8/yii.activeForm.js"></script>
-<script src="/assets/d65ff796/dist/bootstrap-tagsinput.js"></script>
-<script>jQuery(function ($) {
-jQuery('#postform-tag').tagsinput({'trimValue':true});
+    <script>
+        /* ==========================================================================
+           STATE MANAGEMENT & DATA STORE
+           ========================================================================== */
         
-jQuery&&jQuery.pjax&&(jQuery.pjax.defaults.maxCacheLength=0);
-if (jQuery('#postform-format').data('select2')) { jQuery('#postform-format').select2('destroy'); }
-jQuery.when(jQuery('#postform-format').select2(select2_662ea3af)).done(initS2Loading('postform-format','s2options_7ebc6538'));
+        // Admin Live Editing State
+        let adminMode = false;
 
-if (jQuery('#postform-expiration').data('select2')) { jQuery('#postform-expiration').select2('destroy'); }
-jQuery.when(jQuery('#postform-expiration').select2(select2_a09a7382)).done(initS2Loading('postform-expiration','s2options_7ebc6538'));
+        // User Rewards & Cart State
+        let userPoints = 850;
+        let cart = [];
 
-if (jQuery('#postform-category_id').data('select2')) { jQuery('#postform-category_id').select2('destroy'); }
-jQuery.when(jQuery('#postform-category_id').select2(select2_662ea3af)).done(initS2Loading('postform-category_id','s2options_7ebc6538'));
+        // Menu Data Knowledge Base (Appetizers, Wings, Burgers, Handhelds, Salads)
+        let menuCategories = ['ALL', 'APPETIZERS', 'WINGS', 'BURGERS', 'HANDHELDS', 'SALADS', 'COLD DRAFTS'];
 
-if (jQuery('#postform-status').data('select2')) { jQuery('#postform-status').select2('destroy'); }
-jQuery.when(jQuery('#postform-status').select2(select2_a09a7382)).done(initS2Loading('postform-status','s2options_7ebc6538'));
+        let menuItems = [
+            {
+                id: 'app-1',
+                category: 'APPETIZERS',
+                name: 'BANG BANG SHRIMP',
+                price: 14.00,
+                description: 'Crispy fried jumbo shrimp tossed in our house-made spicy sweet bang-bang sauce.',
+                spicy: true,
+                popular: true,
+                image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'app-2',
+                category: 'APPETIZERS',
+                name: 'LOADED TAILGATE NACHOS',
+                price: 16.00,
+                description: 'Fresh tortilla chips piled high with house smoked pulled pork, warm queso, jalapenos & pico.',
+                spicy: false,
+                popular: true,
+                image: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'wing-1',
+                category: 'WINGS',
+                name: '10PC SMOKED & CRISP BONE-IN WINGS',
+                price: 16.50,
+                description: 'Hickory smoked then flash-fried. Sauces: Buffalo, BBQ, Garlic Parm, Mango Habanero, Hot Honey.',
+                spicy: true,
+                popular: true,
+                image: 'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'wing-2',
+                category: 'WINGS',
+                name: 'BONELESS WING BUCKET (12PC)',
+                price: 14.00,
+                description: 'Hand-breaded tender chicken bites drenched in your favorite craft sauce.',
+                spicy: false,
+                popular: false,
+                image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'burg-1',
+                category: 'BURGERS',
+                name: 'TRIPLE OVERTIME SMASH BURGER',
+                price: 15.00,
+                description: 'Three seared beef smash patties, double American cheese, caramelized onions & Seven secret sauce.',
+                spicy: false,
+                popular: true,
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'burg-2',
+                category: 'BURGERS',
+                name: 'BBQ BACON SMOKEHOUSE BURGER',
+                price: 16.00,
+                description: 'Thick cut Angus beef, thick bacon, onion rings, cheddar cheese & hickory BBQ glaze.',
+                spicy: false,
+                popular: false,
+                image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'hand-1',
+                category: 'HANDHELDS',
+                name: 'PHILLY CHEESESTEAK SLAMMER',
+                price: 15.50,
+                description: 'Shaved ribeye steak, melted white American, grilled peppers and onions on a toasted hoagie.',
+                spicy: false,
+                popular: true,
+                image: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'sal-1',
+                category: 'SALADS',
+                name: 'TAILGATE CAESAR SALAD',
+                price: 11.00,
+                description: 'Crisp romaine, garlic parmesan croutons, shaved parm & house Caesar dressing. Add chicken +$4.',
+                spicy: false,
+                popular: false,
+                image: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 'draft-1',
+                category: 'COLD DRAFTS',
+                name: 'ICE COLD DOMESTIC PITCHER (64OZ)',
+                price: 12.00,
+                description: 'Poured at sub-zero temp. Choice of Miller Lite, Yuengling, or Bud Light.',
+                spicy: false,
+                popular: true,
+                image: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=400&q=80'
+            }
+        ];
 
-if (jQuery('#postform-folder_key').data('select2')) { jQuery('#postform-folder_key').select2('destroy'); }
-jQuery.when(jQuery('#postform-folder_key').select2(select2_a09a7382)).done(initS2Loading('postform-folder_key','s2options_7ebc6538'));
+        // Events List
+        let eventsList = [
+            { day: 'FRI', title: 'UFC FIGHT NIGHT', desc: 'Main card audio ON on all 10 screens', time: '8:00 PM' },
+            { day: 'SAT', title: 'COLLEGE FOOTBALL DAY', desc: '$12 Craft Draft Pitchers & $1 Wings', time: 'ALL DAY' },
+            { day: 'SUN', title: 'NFL SUNDAY TICKET', desc: 'Every game, every play broadcast live', time: '1:00 PM' },
+            { day: 'TUE', title: 'TRIVIA & BURGER NIGHT', desc: '$12 Smash Burgers + Prizes', time: '7:00 PM' }
+        ];
 
-jQuery('#w0').yiiActiveForm([], []);
-});</script>
-<script>
-    const POST_EXPIRATION_NEVER = 'N';
-    const POST_EXPIRATION_BURN = 'B';
-    const POST_STATUS_PUBLIC = '0';
-    const POST_STATUS_UNLISTED = '1';
-</script>
-<script src="/themes/pastebin/js/vendors.bundle.js?30d6ece6979ee0cf5531"></script>
-<script src="/themes/pastebin/js/app.bundle.js?30d6ece6979ee0cf5531"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.2/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.2/addon/mode/multiplex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.58.2/addon/mode/simple.min.js"></script>
+        let activeCategory = 'ALL';
+
+        /* ==========================================================================
+           INITIALIZATION & RENDERING
+           ========================================================================== */
+
+        window.onload = function() {
+            initCanvasEmbers();
+            renderCategoryTabs();
+            renderMenuItems();
+            renderEventsList();
+            startCountdownTimer();
+        };
+
+        // Render Category Filter Buttons
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryContainer');
+            container.innerHTML = menuCategories.map(cat => `
+                <button onclick="setCategory('${cat}')" class="px-4 py-1.5 text-xs font-heading font-bold skew-tag border ${activeCategory === cat ? 'bg-brand-orange text-black border-brand-orange' : 'bg-zinc-900 text-gray-300 border-zinc-800 hover:border-zinc-600'} transition-all">
+                    <span class="skew-tag-inner">${cat}</span>
+                </button>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategoryTabs();
+            renderMenuItems();
+        }
+
+        // Render Menu Items with Live Admin Editable Attributes
+        function renderMenuItems() {
+            const grid = document.getElementById('menuGrid');
+            const searchVal = document.getElementById('menuSearchInput').value.toLowerCase();
+
+            let filtered = menuItems.filter(item => {
+                const matchesCat = activeCategory === 'ALL' || item.category === activeCategory;
+                const matchesSearch = item.name.toLowerCase().includes(searchVal) || item.description.toLowerCase().includes(searchVal);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500 font-heading text-lg">NO MENU ITEMS FOUND MATCHING SELECTION</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="glass-card p-4 space-y-3 relative group transition-all duration-300 hover:border-brand-orange/60">
+                    <div class="relative h-44 overflow-hidden bg-zinc-900 border border-zinc-800">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x250/181818/FF6B00?text=SEVEN+GRILL'">
+                        ${item.popular ? `<span class="absolute top-2 left-2 bg-brand-orange text-black font-heading font-bold text-[10px] px-2 py-0.5 skew-tag"><span class="skew-tag-inner">POPULAR</span></span>` : ''}
+                        ${item.spicy ? `<span class="absolute top-2 right-2 bg-brand-red text-white text-[10px] px-2 py-0.5"><i class="fa-solid fa-pepper-hot"></i> SPICY</span>` : ''}
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-heading font-extrabold text-xl text-white tracking-wide leading-tight ${adminMode ? 'border-b border-amber-500/50 bg-amber-500/10 px-1' : ''}" 
+                                ${adminMode ? `contenteditable="true" onblur="updateItemName('${item.id}', this.innerText)"` : ''}>
+                                ${item.name}
+                            </h3>
+                            <span class="font-heading font-extrabold text-xl text-brand-orange font-mono ${adminMode ? 'border-b border-amber-500 bg-amber-500/20 px-1' : ''}"
+                                ${adminMode ? `contenteditable="true" onblur="updateItemPrice('${item.id}', this.innerText)"` : ''}>
+                                $${item.price.toFixed(2)}
+                            </span>
+                        </div>
+                        <p class="text-xs text-gray-300 leading-relaxed font-roboto">${item.description}</p>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between">
+                        <button onclick="addToCart('${item.id}')" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-black font-heading font-bold text-sm py-2 skew-tag transition-all shadow-glow-orange">
+                            <span class="skew-tag-inner"><i class="fa-solid fa-plus mr-1.5"></i>ADD TO ORDER</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Menu Engine Functions
+        function filterMenu() {
+            renderMenuItems();
+        }
+
+        function filterSpicyOnly() {
+            const btn = document.getElementById('spicyBtn');
+            btn.classList.toggle('bg-brand-red');
+            btn.classList.toggle('text-white');
+            
+            if(btn.classList.contains('bg-brand-red')) {
+                const filtered = menuItems.filter(i => i.spicy);
+                renderFilteredItems(filtered);
+            } else {
+                renderMenuItems();
+            }
+        }
+
+        function renderFilteredItems(items) {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = items.map(item => `
+                <div class="glass-card p-4 space-y-3">
+                    <h3 class="font-heading font-bold text-xl text-white">${item.name}</h3>
+                    <p class="text-xs text-gray-300">${item.description}</p>
+                    <div class="text-brand-orange font-mono font-bold">$${item.price.toFixed(2)}</div>
+                    <button onclick="addToCart('${item.id}')" class="w-full bg-brand-orange text-black font-heading font-bold py-1.5">ADD TO ORDER</button>
+                </div>
+            `).join('');
+        }
+
+        /* ==========================================================================
+           TASK 1: MANAGER LIVE INSTANT EDIT MODE
+           ========================================================================== */
+
+        function toggleAdminMode() {
+            adminMode = !adminMode;
+            const btnText = document.getElementById('adminBtnText');
+            const adminBanner = document.getElementById('adminBanner');
+            
+            if (adminMode) {
+                btnText.innerText = "EXIT EDIT MODE";
+                adminBanner.classList.remove('hidden');
+            } else {
+                btnText.innerText = "MANAGER EDIT";
+                adminBanner.classList.add('hidden');
+            }
+            renderMenuItems();
+        }
+
+        function updateItemName(id, newName) {
+            const item = menuItems.find(i => i.id === id);
+            if (item) {
+                item.name = newName.trim();
+            }
+        }
+
+        function updateItemPrice(id, newPriceText) {
+            const item = menuItems.find(i => i.id === id);
+            if (item) {
+                const parsed = parseFloat(newPriceText.replace('$', '').trim());
+                if (!isNaN(parsed)) {
+                    item.price = parsed;
+                }
+            }
+            renderMenuItems();
+        }
+
+        /* ==========================================================================
+           SHOPPING CART LOGIC
+           ========================================================================== */
+
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+
+            const existing = cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+
+            updateCartUI();
+            
+            // Trigger audio blip if available
+            playBeepSound();
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            cartCount.innerText = totalQty;
+
+            renderCartModalList();
+        }
+
+        function renderCartModalList() {
+            const container = document.getElementById('cartItemsList');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-gray-500 font-heading">YOUR GAME DAY ORDER IS EMPTY</div>`;
+                document.getElementById('cartSubtotal').innerText = '$0.00';
+                document.getElementById('cartTax').innerText = '$0.00';
+                document.getElementById('cartDiscount').innerText = '-$0.00';
+                document.getElementById('cartTotal').innerText = '$0.00';
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                const itemSub = item.price * item.qty;
+                subtotal += itemSub;
+                return `
+                    <div class="bg-zinc-900 p-3 border border-zinc-800 flex items-center justify-between">
+                        <div>
+                            <div class="font-heading font-bold text-white text-sm">${item.name}</div>
+                            <div class="text-xs text-brand-orange font-mono">$${item.price.toFixed(2)} x ${item.qty} = $${itemSub.toFixed(2)}</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-6 h-6 bg-zinc-800 text-white font-bold text-xs flex items-center justify-center">-</button>
+                            <span class="text-xs font-mono text-white">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-6 h-6 bg-zinc-800 text-white font-bold text-xs flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const tax = subtotal * 0.07;
+            const discount = subtotal * 0.10; // VIP Member 10%
+            const total = subtotal + tax - discount;
+
+            document.getElementById('cartSubtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cartTax').innerText = `$${tax.toFixed(2)}`;
+            document.getElementById('cartDiscount').innerText = `-$${discount.toFixed(2)}`;
+            document.getElementById('cartTotal').innerText = `$${total.toFixed(2)}`;
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function openCartModal() {
+            renderCartModalList();
+            document.getElementById('cartModal').classList.remove('hidden');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').classList.add('hidden');
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) return;
+            alert("🏈 ORDER TRANSMITTED TO SEVEN KITCHEN! Pickup time logged. Prepare for high energy!");
+            cart = [];
+            updateCartUI();
+            closeCartModal();
+        }
+
+        /* ==========================================================================
+           TASK 2: EVENTS & REWARDS LOGIC
+           ========================================================================== */
+
+        function renderEventsList() {
+            const container = document.getElementById('eventsList');
+            container.innerHTML = eventsList.map(ev => `
+                <div class="bg-black/80 border-l-2 border-brand-orange p-3 flex items-center justify-between text-xs">
+                    <div>
+                        <span class="bg-brand-orange text-black font-heading font-bold px-1.5 py-0.5 text-[10px] mr-2">${ev.day}</span>
+                        <span class="font-heading font-bold text-white text-sm">${ev.title}</span>
+                        <div class="text-gray-400 font-roboto">${ev.desc}</div>
+                    </div>
+                    <div class="font-mono text-brand-orange font-bold">${ev.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function startCountdownTimer() {
+            let totalSeconds = 180000; // ~2 days 2 hours
+            setInterval(() => {
+                totalSeconds--;
+                if (totalSeconds < 0) totalSeconds = 180000;
+                
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const mins = Math.floor((totalSeconds % 3600) / 60);
+
+                const countBox = document.getElementById('countdownBox');
+                if (countBox) {
+                    countBox.innerText = `${String(days).padStart(2, '0')}d : ${String(hours).padStart(2, '0')}h : ${String(mins).padStart(2, '0')}m`;
+                }
+            }, 1000);
+        }
+
+        // Daily Perk Spin Wheel Simulation
+        function triggerRewardSpin() {
+            const box = document.getElementById('rewardBoxDisplay');
+            box.innerHTML = `
+                <div class="text-4xl text-brand-orange animate-spin"><i class="fa-solid fa-sync"></i></div>
+                <div class="font-heading text-xl font-bold text-white">SPINNING THE SEVEN GAME DAY WHEEL...</div>
+            `;
+
+            setTimeout(() => {
+                const prizes = [
+                    '🎉 YOU WON: FREE ORDER OF BANG BANG SHRIMP!',
+                    '🍺 YOU WON: $3 CRAFT DRAFT DISCOUNTS TODAY',
+                    '🏆 YOU WON: 100 BONUS VIP FAN REWARD POINTS',
+                    '🔥 YOU WON: $5 OFF ANY BURGER BUCKET'
+                ];
+                const prize = prizes[Math.floor(Math.random() * prizes.length)];
+                
+                box.innerHTML = `
+                    <div class="text-3xl text-brand-orange"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="font-heading text-2xl font-bold text-amber-400">${prize}</div>
+                    <div class="text-xs text-gray-300">Show this voucher to your server at 1100 El Jobean Rd</div>
+                `;
+
+                // Add to list
+                addPerkToList(prize);
+            }, 1500);
+        }
+
+        function addPerkToList(prizeText) {
+            const list = document.getElementById('claimedPerksList');
+            const div = document.createElement('div');
+            div.className = "bg-zinc-900 p-3 border-l-2 border-brand-orange flex items-center justify-between text-sm";
+            div.innerHTML = `
+                <div>
+                    <span class="font-bold text-white">${prizeText}</span>
+                    <div class="text-xs text-gray-400">Claimable at bar</div>
+                </div>
+                <button onclick="usePerk(this)" class="bg-brand-orange text-black font-heading font-bold text-xs px-3 py-1">REDEEM</button>
+            `;
+            list.prepend(div);
+        }
+
+        function usePerk(btn) {
+            btn.parentElement.remove();
+            alert("PERK REDEEMED AT SEVEN SPORTS BAR!");
+        }
+
+        function addBonusPoints(pts) {
+            userPoints += pts;
+            document.getElementById('userPointsVal').innerText = `${userPoints} PTS`;
+            const pct = Math.min(100, Math.floor((userPoints / 1000) * 100));
+            document.getElementById('progressBarInner').style.width = `${pct}%`;
+        }
+
+        /* ==========================================================================
+           TASK 3: PROMO ALERTS SYSTEM LOGIC
+           ========================================================================== */
+
+        const presetPromos = {
+            nfl: {
+                headline: "🏈 TOUCHDOWN DEALS AT KICKOFF!",
+                body: "10 HD Screens. $1 Smoked Wings during all Bucs drives + $15 Draft Pitchers. Text BUCS to 555-0199 for a free tailgate shot!"
+            },
+            ufc: {
+                headline: "💥 UFC MAIN CARD SOUND ON!",
+                body: "Main event on all screens! $14 Nacho Buckets & $4 Cold Drafts starting at 8 PM. SEVEN SPORTS BAR - 1100 El Jobean Rd."
+            },
+            trivia: {
+                headline: "🧠 TRIVIA & $12 SMASH BURGERS",
+                body: "Prove you know sports tonight at 7PM! $12 Smash Burgers + Half-Price Craft Drafts. Cash prizes for top 3 teams!"
+            },
+            happyhour: {
+                headline: "🍺 HEAVY HITTER HAPPY HOUR (4-7PM)",
+                body: "$3 Domestic Bottles, $4 Craft Drafts, and $8 Bang Bang Shrimp. Port Charlotte's hardest working happy hour."
+            }
+        };
+
+        function loadPresetPromo() {
+            const type = document.getElementById('promoPresetSelect').value;
+            const preset = presetPromos[type];
+            if (preset) {
+                document.getElementById('alertHeadlineInput').value = preset.headline;
+                document.getElementById('alertBodyInput').value = preset.body;
+            }
+        }
+
+        function triggerSimulatedPushAlert() {
+            const headline = document.getElementById('alertHeadlineInput').value;
+            const body = document.getElementById('alertBodyInput').value;
+
+            document.getElementById('simHeadline').innerText = headline;
+            document.getElementById('simBody').innerText = body;
+
+            const banner = document.getElementById('simulatedPushBanner');
+            banner.classList.remove('-translate-y-32', 'opacity-0', 'pointer-events-none');
+            banner.classList.add('translate-y-0', 'opacity-100');
+
+            // Sound effect
+            playBeepSound();
+
+            setTimeout(() => {
+                hideSimulatedPushAlert();
+            }, 6000);
+        }
+
+        function hideSimulatedPushAlert() {
+            const banner = document.getElementById('simulatedPushBanner');
+            banner.classList.add('-translate-y-32', 'opacity-0', 'pointer-events-none');
+            banner.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+        function copyPromoText(btn) {
+            const text = btn.parentElement.nextElementSibling.nextElementSibling.innerText;
+            navigator.clipboard ? navigator.clipboard.writeText(text) : document.execCommand('copy');
+            btn.innerText = 'COPIED!';
+            setTimeout(() => btn.innerText = 'COPY', 2000);
+        }
+
+        /* ==========================================================================
+           BBQ SIZZLE CANVAS & WEB AUDIO SYNTHESIZER
+           ========================================================================== */
+
+        let audioCtx = null;
+        let sizzleGainNode = null;
+        let isAudioPlaying = false;
+
+        function toggleSizzleAudio() {
+            const icon = document.getElementById('audioIcon');
+            const text = document.getElementById('audioText');
+
+            if (!isAudioPlaying) {
+                startSizzleSynthesizer();
+                isAudioPlaying = true;
+                icon.className = "fa-solid fa-volume-high text-brand-orange animate-pulse";
+                text.innerText = "GRILL SIZZLE [ON]";
+            } else {
+                stopSizzleSynthesizer();
+                isAudioPlaying = false;
+                icon.className = "fa-solid fa-volume-xmark text-brand-orange";
+                text.innerText = "GRILL SIZZLE [OFF]";
+            }
+        }
+
+        function startSizzleSynthesizer() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            // Create procedural sizzle using filtered pink noise and random pops
+            const bufferSize = audioCtx.sampleRate * 2;
+            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+
+            const whiteNoise = audioCtx.createBufferSource();
+            whiteNoise.buffer = noiseBuffer;
+            whiteNoise.loop = true;
+
+            // High pass filter for sizzle frequency
+            const sizzleFilter = audioCtx.createBiquadFilter();
+            sizzleFilter.type = 'highpass';
+            sizzleFilter.frequency.value = 2500;
+
+            sizzleGainNode = audioCtx.createGain();
+            sizzleGainNode.gain.value = 0.08; // subtle ambient sizzle
+
+            whiteNoise.connect(sizzleFilter);
+            sizzleFilter.connect(sizzleGainNode);
+            sizzleGainNode.connect(audioCtx.destination);
+
+            whiteNoise.start();
+        }
+
+        function stopSizzleSynthesizer() {
+            if (sizzleGainNode) {
+                sizzleGainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
+            }
+        }
+
+        function playBeepSound() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+            } catch(e){}
+        }
+
+        /* Canvas Particle Embers */
+        function initCanvasEmbers() {
+            const canvas = document.getElementById('sizzleCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const particles = [];
+            const maxParticles = 40;
+
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: height + Math.random() * 100,
+                    size: Math.random() * 3 + 1,
+                    speedY: Math.random() * 1.5 + 0.5,
+                    speedX: (Math.random() - 0.5) * 0.8,
+                    alpha: Math.random() * 0.7 + 0.3,
+                    color: Math.random() > 0.3 ? '#FF6B00' : '#CC1F2D'
+                });
+            }
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    p.y -= p.speedY;
+                    p.x += p.speedX;
+                    p.alpha -= 0.002;
+
+                    if (p.y < 0 || p.alpha <= 0) {
+                        p.y = height + Math.random() * 20;
+                        p.x = Math.random() * width;
+                        p.alpha = Math.random() * 0.7 + 0.3;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(animateCanvas);
+            }
+
+            animateCanvas();
+        }
+
+        /* Nav Helpers */
+        function navigateTo(sectionId) {
+            const el = document.getElementById(sectionId + 'Module') || document.getElementById(sectionId + 'Section');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function openReservationModal(eventName) {
+            if (eventName) {
+                document.getElementById('resEventInput').value = eventName;
+            }
+            document.getElementById('reservationModal').classList.remove('hidden');
+        }
+
+        function closeReservationModal() {
+            document.getElementById('reservationModal').classList.add('hidden');
+        }
+
+        function handleReservationSubmit(e) {
+            e.preventDefault();
+            alert("🔥 GAME DAY BOOTH LOCKED IN! We will send a confirmation SMS.");
+            closeReservationModal();
+        }
+
+        function showQRCodeModal() {
+            document.getElementById('qrModal').classList.remove('hidden');
+        }
+
+        function closeQRModal() {
+            document.getElementById('qrModal').classList.add('hidden');
+        }
+    </script>
 </body>
 </html>

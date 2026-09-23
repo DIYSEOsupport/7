@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Seven Grill — Server Playbook</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f0f0f0;
+    padding: 20px;
+    font-family: 'Barlow', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .print-note { font-size: 11px; color: #888; text-align: center; }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e0e0e0;
+  }
+
+  .sheet-header {
+    background: linear-gradient(135deg, #1A1A1A, #111111);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #CC1F2D;
+  }
+
+  .header-left h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: white;
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+
+  .header-left p {
+    font-size: 11px;
+    color: #CC1F2D;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .goal-badge {
+    background: #CC1F2D;
+    color: #ffffff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .sheet-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .column {
+    padding: 18px 16px;
+    border-right: 1px solid #e5e5e5;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #ffffff;
+  }
+
+  .column:last-child { border-right: none; }
+
+  .col-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  .col-num {
+    width: 26px;
+    height: 26px;
+    background: #CC1F2D;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .col-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: #1A1A1A;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .col-subtitle {
+    font-size: 9px;
+    color: #888;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .script-block {
+    background: #f8f8f8;
+    border-radius: 6px;
+    padding: 10px 12px;
+    border-left: 3px solid #CC1F2D;
+  }
+
+  .script-label {
+    font-size: 8px;
+    color: #CC1F2D;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .script-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    color: #333333;
+    line-height: 1.45;
+  }
+
+  .script-text .key-phrase {
+    color: #CC1F2D;
+    font-weight: 700;
+  }
+
+  .never-block {
+    background: #fff5f5;
+    border-radius: 6px;
+    padding: 8px 12px;
+    border-left: 3px solid #CC1F2D;
+  }
+
+  .never-label {
+    font-size: 8px;
+    color: #CC1F2D;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    font-weight: 700;
+  }
+
+  .never-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    color: #CC1F2D;
+    line-height: 1.4;
+    text-decoration: line-through;
+    text-decoration-color: #CC1F2D;
+  }
+
+  .tip-block {
+    background: #f0f8f2;
+    border-radius: 6px;
+    padding: 8px 12px;
+    border-left: 3px solid #2a8a4a;
+  }
+
+  .tip-label {
+    font-size: 8px;
+    color: #2a8a4a;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    font-weight: 700;
+  }
+
+  .tip-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    color: #2a4a35;
+    line-height: 1.4;
+  }
+
+  .objection-row {
+    background: #f8f8f8;
+    border-radius: 5px;
+    padding: 7px 10px;
+    border: 1px solid #e8e8e8;
+  }
+
+  .obj-q {
+    font-size: 10px;
+    color: #888;
+    font-style: italic;
+    margin-bottom: 3px;
+  }
+
+  .obj-a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    color: #1A1A1A;
+    line-height: 1.3;
+  }
+
+  .bucket-table {
+    background: #f8f8f8;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+  }
+
+  .bt-row {
+    display: flex;
+    padding: 7px 10px;
+    gap: 8px;
+    border-bottom: 1px solid #e8e8e8;
+    align-items: center;
+  }
+
+  .bt-row:last-child { border-bottom: none; }
+
+  .bt-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    color: #1A1A1A;
+    flex: 1;
+    font-weight: 600;
+  }
+
+  .bt-price {
+    font-size: 11px;
+    color: #CC1F2D;
+    font-weight: 700;
+    min-width: 40px;
+    text-align: right;
+  }
+
+  .bt-note {
+    font-size: 9px;
+    color: #888;
+    flex: 1;
+    text-align: right;
+  }
+
+  .sheet-footer {
+    background: #1A1A1A;
+    padding: 10px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 3px solid #CC1F2D;
+  }
+
+  .footer-stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: #CC1F2D;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 8px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .footer-divider {
+    width: 1px;
+    height: 30px;
+    background: #333;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .print-note { display: none; }
+    .sheet { box-shadow: none; border-radius: 0; }
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+</style>
+</head>
+<body>
+
+<div class="print-note">Print on cardstock · Laminate · Post in kitchen and server station</div>
+
+<div class="sheet">
+  <div class="sheet-header">
+    <div class="header-left">
+      <h1>Seven Grill — Server Playbook</h1>
+      <p>1100 El Jobean Rd · Port Charlotte · (239) 560-3435 · Open Daily 11 AM–9 PM</p>
+    </div>
+    <div class="goal-badge">
+      TONIGHT'S GOAL<br>$__ AVG CHECK
+    </div>
+  </div>
+
+  <div class="sheet-body">
+
+    <!-- Column 1: Greeting + Drink Upgrade -->
+    <div class="column">
+      <div class="col-header">
+        <div class="col-num">1</div>
+        <div>
+          <div class="col-title">First Greeting</div>
+          <div class="col-subtitle">Set the tone immediately</div>
+        </div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Say This</div>
+        <div class="script-text">"Hey welcome in! We've got <span class="key-phrase">[game]</span> on all 10 screens. Can I <span class="key-phrase">start you off with some drinks?</span>"</div>
+      </div>
+
+      <div class="never-block">
+        <div class="never-label">✗ Never Say</div>
+        <div class="never-text">"Can I start you off with some waters?"</div>
+      </div>
+
+      <div class="tip-block">
+        <div class="tip-label">💡 Why It Works</div>
+        <div class="tip-text">Water first = low check. Drinks first = bar revenue. Lead with the bar every single time.</div>
+      </div>
+
+      <div class="col-header" style="margin-top:4px;">
+        <div class="col-num">2</div>
+        <div>
+          <div class="col-title">Drink Upgrade</div>
+          <div class="col-subtitle">Move up the order</div>
+        </div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Beer Upgrade</div>
+        <div class="script-text">"We've got <span class="key-phrase">Goose Island IPA</span> or <span class="key-phrase">Scotty's Hazy</span> on tap — great if you want something craft. Same price range."</div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Margarita Call-Out</div>
+        <div class="script-text">"Our margarita is made with <span class="key-phrase">Don Julio</span> — not well tequila. You'll taste the difference. $12."</div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Old Fashioned Call-Out</div>
+        <div class="script-text">"The Old Fashioned is <span class="key-phrase">Maker's Mark</span>. Proper build, no shortcuts. $12."</div>
+      </div>
+    </div>
+
+    <!-- Column 2: Food + Second Round -->
+    <div class="column">
+      <div class="col-header">
+        <div class="col-num">3</div>
+        <div>
+          <div class="col-title">Food Add-Ons</div>
+          <div class="col-subtitle">Every order has an upgrade</div>
+        </div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Burger Order</div>
+        <div class="script-text">"Have you tried the <span class="key-phrase">Smash Burger</span>? Two smashed patties, cheddar, bacon — that's our signature. Most people start there."</div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Wings Order</div>
+        <div class="script-text">"We've got <span class="key-phrase">8 sauces</span> — want to split them? Half <span class="key-phrase">garlic parm</span>, half <span class="key-phrase">BBQ</span> is the most popular combo."</div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Starter Pitch (table of 3+)</div>
+        <div class="script-text">"Want to start with <span class="key-phrase">Bang Bang Shrimp</span> or <span class="key-phrase">Nachos</span> for the table? Both come out fast."</div>
+      </div>
+
+      <div class="bucket-table" style="margin-top:2px;">
+        <div class="bt-row" style="background:#1A1A1A;">
+          <div class="bt-item" style="color:#CC1F2D; font-size:10px;">TOP ITEMS</div>
+          <div class="bt-price" style="color:#CC1F2D; font-size:10px;">PRICE</div>
+          <div class="bt-note" style="color:#888; font-size:10px;">PUSH WHEN</div>
+        </div>
+        <div class="bt-row"><div class="bt-item">Smash Burger</div><div class="bt-price">$15</div><div class="bt-note">First-timers</div></div>
+        <div class="bt-row"><div class="bt-item">Bang Bang Shrimp</div><div class="bt-price">$14</div><div class="bt-note">Any order</div></div>
+        <div class="bt-row"><div class="bt-item">Nachos (loaded)</div><div class="bt-price">$16</div><div class="bt-note">Groups 3+</div></div>
+        <div class="bt-row"><div class="bt-item">Pub Pretzels</div><div class="bt-price">$12</div><div class="bt-note">With beers</div></div>
+        <div class="bt-row"><div class="bt-item">Don Julio Marg</div><div class="bt-price">$12</div><div class="bt-note">Undecided</div></div>
+        <div class="bt-row"><div class="bt-item">Maker's Old Fashioned</div><div class="bt-price">$12</div><div class="bt-note">Whiskey drinkers</div></div>
+        <div class="bt-row"><div class="bt-item">Rum Runner</div><div class="bt-price">$12</div><div class="bt-note">First visit/warm days</div></div>
+        <div class="bt-row"><div class="bt-item">Side upgrade (onion strings)</div><div class="bt-price">+$1</div><div class="bt-note">Every burger/handheld</div></div>
+      </div>
+
+      <div class="col-header" style="margin-top:4px;">
+        <div class="col-num">4</div>
+        <div>
+          <div class="col-title">Second Round</div>
+          <div class="col-subtitle">Most important moment</div>
+        </div>
+      </div>
+
+      <div class="tip-block">
+        <div class="tip-label">⏱ Timing Rule</div>
+        <div class="tip-text">Offer when glass is <strong style="color:#CC1F2D">1/3 to 1/2 full.</strong> NEVER wait until empty.</div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Second Round Script</div>
+        <div class="script-text">"You guys good for another round? I'll grab those now <span class="key-phrase">so you don't miss any of the game.</span>"</div>
+      </div>
+    </div>
+
+    <!-- Column 3: Check Drop + Reminders -->
+    <div class="column">
+      <div class="col-header">
+        <div class="col-num">5</div>
+        <div>
+          <div class="col-title">Check Drop</div>
+          <div class="col-subtitle">One last swing + review ask</div>
+        </div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Last Round</div>
+        <div class="script-text">"Want one more before I close you out? <span class="key-phrase">Game's still going</span> — no rush at all."</div>
+      </div>
+
+      <div class="script-block">
+        <div class="script-label">✓ Google Review Ask</div>
+        <div class="script-text">"Thanks so much — we're a new spot and Google reviews <span class="key-phrase">really help us out</span>. If you had a good time, a quick review would mean a lot."</div>
+      </div>
+
+      <div class="col-header" style="margin-top:4px;">
+        <div class="col-num">?</div>
+        <div>
+          <div class="col-title">Handling Pushback</div>
+          <div class="col-subtitle">Stay easy, stay warm</div>
+        </div>
+      </div>
+
+      <div class="objection-row">
+        <div class="obj-q">"I'm okay for now"</div>
+        <div class="obj-a">"No problem — I'll check back in a bit." Return in 10 min.</div>
+      </div>
+
+      <div class="objection-row">
+        <div class="obj-q">"What do you recommend?"</div>
+        <div class="obj-a">Have ONE answer ready. Never say "everything is good." Say: "Honestly the Smash Burger and a Don Julio marg — that's the move."</div>
+      </div>
+
+      <div class="objection-row">
+        <div class="obj-q">"What's your best deal?"</div>
+        <div class="obj-a">"Happy hour every day — drafts from $5, cocktails from $10. And wings are $10 for 6."</div>
+      </div>
+
+      <div class="tip-block" style="margin-top:4px;">
+        <div class="tip-label">🎯 Tonight's Focus</div>
+        <div class="tip-text">
+          Every extra drink per table = <strong style="color:#CC1F2D">+$10 avg check.</strong><br>
+          Over a full shift at 12 tables = <strong style="color:#CC1F2D">+$120 in revenue.</strong><br>
+          Over 90 days = <strong style="color:#CC1F2D">serious money for the bar.</strong>
+        </div>
+      </div>
+
+      <div class="col-header" style="margin-top:4px;">
+        <div class="col-num">★</div>
+        <div>
+          <div class="col-title">Quick Reminders</div>
+          <div class="col-subtitle">Every shift</div>
+        </div>
+      </div>
+
+      <div class="script-block" style="background:#fff5f5;">
+        <div class="script-label" style="color:#1A1A1A;">Daily checklist</div>
+        <div class="script-text" style="color:#333; font-size:11px; line-height:1.6;">
+          → Mention happy hour early to every table<br>
+          → Nachos + pitchers for groups<br>
+          → Private room seats ~10 — mention for events<br>
+          → 10 screens — seat guests with game view<br>
+          → Kids menu $7 — always mention to families<br>
+          → Google review card on every table<br>
+          → Ask for review at EVERY check drop
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sheet-footer">
+    <div class="footer-stat">
+      <div class="stat-num">$35</div>
+      <div class="stat-label">Off-peak target</div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-stat">
+      <div class="stat-num">$42</div>
+      <div class="stat-label">Weekday target</div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-stat">
+      <div class="stat-num">$52</div>
+      <div class="stat-label">Game day target</div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-stat">
+      <div class="stat-num">40%+</div>
+      <div class="stat-label">Bar vs food ratio</div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-stat">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Screens · Every game</div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-stat">
+      <div class="stat-num" style="font-size:14px; color:#888;">Seven Grill Sports Bar</div>
+      <div class="stat-label">1100 El Jobean Rd · (239) 560-3435</div>
+    </div>
+  </div>
+</div>
+
+<div class="print-note">⚠️ Fill in tonight's avg check goal before each shift · Post in kitchen + server station</div>
+
+</body>
+</html>
