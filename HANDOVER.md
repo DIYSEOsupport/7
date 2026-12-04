@@ -69,8 +69,7 @@
 | `README.md` | Short project overview and file guide (rewritten today). |
 | `SESSION_UPDATES.md` | Older project log (March 2026). It lists about 20 marketing files in `/content/`, `/business/`, `/research/` and `/social_drafts/` that **are not in this repo**; a note at the top says so. |
 | `LICENSE` | GNU GPL v3. |
-| `.gitignore` | Keeps system and editor junk out of the repo (added today). Also excludes `images/`. |
-| `images/` *(not in the repo)* | 10 owner photos and promo images. See section 7. |
+| `.gitignore` | Keeps system and editor junk out of the repo (added today). |
 
 ### Removed today
 
@@ -144,41 +143,3 @@ Happy hour start and end times · story behind the name · owner names · openin
 | `logo decal.PNG` | Political campaign sign, unrelated. |
 | `IMG_1424.png`, `IMG_1425.png` | Phone screenshots, unrelated. |
 | `New menu`, `Newmenu` (HEIC, shared by another account) | Possibly new menu photos. Not opened yet. |
-
----
-
-## 7. Owner photos and promo images (`images/`, not in the repo)
-
-These were saved December 4 and renamed to describe each picture. When the site is updated, **use labeled placeholders that show the image file name** (for example "Photo: burger-sweet-potato-fries.jpg") wherever a photo belongs. Not every image will be used.
-
-> **`images/` is listed in `.gitignore`**, at the owner's request. Files there are **not saved to GitHub** and disappear when the cloud session ends. Confirm with the owner whether to keep them out or commit them.
-
-| File name | What it shows |
-|---|---|
-| `facebook-profile-bio.jpg` | Facebook profile: "Seven Grill", 1.2K followers, bio "EAT. DRINK. CHEER. REPEAT. Your go-to neighborhood sports bar! Tasty drinks, great food and even better company." |
-| `burger-sweet-potato-fries.jpg` | Burger with grilled onions and sweet potato fries on a long plate, in the kitchen. |
-| `promo-quesadilla-day-thursday.jpg` | Promo: Quesadilla Day, Thursdays all day, $9.99, chicken, cheddar and chipotle ranch, dine-in only. |
-| `promo-burger-days-wednesday.jpg` | Promo: Special Burger Days, all day Wednesdays, only $9.99. |
-| `promo-happy-hour-2-6pm.jpg` | Promo: Happy Hour, Monday–Sunday 2–6 PM. $1 off drafts, $1 off wells, $3 off buckets. |
-| `cocktail-grapefruit-logo-glass.jpg` | Orange cocktail with grapefruit slice in a glass printed with the **original line-art logo** (circle, knife, fork, flame, "Seven GRILL Sports Bar"). |
-| `buffalo-chicken-wrap-fries.jpg` | Buffalo chicken wrap cut in half, with seasoned fries. |
-| `nachos-burger-onion-rings.jpg` | Loaded nachos in front, with a burger and onion rings and salsa/sour cream/jalapeños behind. |
-| `flyer-great-food-full-bar.jpg` | Flyer with the original line-art logo: great food, full bar, friendly staff, live sports on 10 TVs, private room available, Facebook QR code, phone and address. |
-| `promo-nachos-tuesday.jpg` | Promo: Delicious Nachos, all day Tuesdays, $9.99. |
-
-### Facts found in these images
-
-- **Happy hour:** Monday–Sunday, 2–6 PM. $1 off drafts, $1 off wells, $3 off buckets. This fills the `[HAPPY HOUR START]` / `[HAPPY HOUR END]` placeholders.
-- **Weekly specials:** Tuesday Nachos $9.99 · Wednesday Burger Day $9.99 · Thursday Quesadilla Day $9.99 (dine-in only). Check these against `SPECIALS` in `index.html` during the menu update.
-- **Social handle:** @SevenGrillSportsBar (on the happy hour promo).
-- **Email:** SevenGrillPortCharlotte@gmail.com (on the nachos promo).
-- **Phone:** 941-979-8657 on every promo, which supports it over the (239) number in the Server Playbook.
-- **Original logo:** a simple line-art version (circle, crossed knife and fork, flame, "Seven GRILL Sports Bar") appears on the glassware and flyer. It's different from the brass medallion and is likely the faint logo on the printed menus.
-
----
-
-## 8. Notes for the next handover
-
-- **Create instructions for new clients to take over the site after completion.** For example: how to edit hours, menu items, prices and specials; how to swap photos; how changes go live on GitHub Pages; and who to contact for help. *(Requested by the owner, December 4.)*
-- **Ask clarifying questions throughout** rather than guessing (owner's standing request).
-- **Save credits:** don't process or optimize the `images/` files until they're actually placed on the site.
