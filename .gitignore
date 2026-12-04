@@ -5,3 +5,6 @@ Thumbs.db
 .vscode/
 .idea/
 node_modules/
+
+# Owner photos and promo images (kept out of the repo for now)
+images/
