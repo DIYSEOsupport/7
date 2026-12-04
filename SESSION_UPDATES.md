@@ -11,6 +11,8 @@ All planned marketing materials have been built. Owner handoff document delivere
 
 ## FULL FILE INVENTORY (23 files)
 
+> **Note (Dec 2026):** The folders below (`/social_drafts/`, `/content/`, `/business/`, `/research/`) and `SEVEN_GRILL_HANDOFF.md` are not in this repository. Only `seven_grill_brand_voice.md` and `seven_grill_menu_copy.md` are here.
+
 ### Root
 - `seven_grill_brand_voice.md` — master brand guide
 - `SEVEN_GRILL_HANDOFF.md` — owner handoff document

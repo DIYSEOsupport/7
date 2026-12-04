@@ -1,2 +1,34 @@
-# cuddly-octo-barnacle
-seven site
+# Seven Grill Sports Bar
+
+Website and marketing materials for **Seven Grill Sports Bar**, an independently owned sports bar and grill in Port Charlotte, FL.
+
+## Website
+
+| File | What it is |
+|---|---|
+| `index.html` | The main website. Open it in a browser to view. |
+| `server_cheat_sheet.html` | Server Playbook, a quick reference for staff |
+
+## Brand and content
+
+| File | What it is |
+|---|---|
+| `seven_grill_brand_voice.md` | Brand voice guide: tone, audience, key messages |
+| `seven_grill_menu_copy.md` | Menu descriptions |
+| `7logo.md` | Logo design spec (aged gold/brass on dark slate, crimson flame) |
+| `seven_grill_logo.png` | Logo image |
+| `menufront.jpeg`, `barmenu.jpeg` | Photos of the printed food and bar menus |
+| `seven_grill_website_blueprint.pdf` | Website plan |
+| `seven_sports_bar_grille_code.md` | Earlier version of the site code (kept for reference) |
+| `SESSION_UPDATES.md` | Project log, confirmed facts and open placeholders |
+
+## Quick facts
+
+- **Hours:** 11 AM – 9 PM, 7 days a week
+- **Price range:** $10–20 per person
+- **Seating:** 130 seats plus a private room (~10)
+- **Screens:** 10 large-screen TVs
+
+## License
+
+See `LICENSE`.
