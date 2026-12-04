@@ -22,6 +22,7 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 | `menufront.jpeg`, `barmenu.jpeg` | Photos of the printed food and bar menus |
 | `seven_grill_website_blueprint.pdf` | Website plan |
 | `seven_sports_bar_grille_code.md` | Earlier version of the site code (kept for reference) |
+| `HANDOVER.md` | Detailed handover: files, changes, open items |
 | `SESSION_UPDATES.md` | Project log, confirmed facts and open placeholders |
 
 ## Quick facts
