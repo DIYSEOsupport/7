@@ -20,6 +20,8 @@ These were saved December 4 and renamed to describe each picture. When the site 
 | `nachos-burger-onion-rings.jpg` | Loaded nachos in front, with a burger and onion rings and salsa/sour cream/jalapeños behind. |
 | `flyer-great-food-full-bar.jpg` | Flyer with the original line-art logo: great food, full bar, friendly staff, live sports on 10 TVs, private room available, Facebook QR code, phone and address. |
 | `promo-nachos-tuesday.jpg` | Promo: Delicious Nachos, all day Tuesdays, $9.99. |
+| `promo-football-specials.jpg` | Football Is Here! $14 buckets (Bud, Bud Light, Ultra), $20 buckets (NÜTRL/Surfside), 90¢ wings, $18 appetizer sampler, $10 spinach & artichoke dip, $10 chili cheese fries. Owner: runs during **any football game**. |
+| `event-bike-night-dec-7.jpg` | Bike Night, Monday Dec 7, 5–8 PM, parking lot: bike show, 75¢ wings, $14 Bud Light & Ultra buckets. Owner: **one-time** event. |
 
 ### Facts found in these images
 

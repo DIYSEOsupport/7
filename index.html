@@ -192,6 +192,7 @@ section.alt{background:var(--bg-2)}
 /* Specials */
 .special{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,4vw,36px)}
 .special>*{min-width:0}
+.special.football{margin-top:18px}
 .special h3{font-size:clamp(2rem,5vw,2.8rem)}
 .special .price{font-family:var(--display);font-weight:900;color:var(--red);font-size:1.4em}
 .special p{color:var(--muted);margin-top:12px;max-width:60ch}
@@ -439,10 +440,11 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   <section class="band" id="specials">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="eyebrow">Tuesday – Thursday</div><h2>Weekly Specials</h2></div>
+        <div><div class="eyebrow">Tuesday – Thursday &amp; game days</div><h2>Weekly Specials</h2></div>
       </div>
       <div class="tabs" role="tablist" aria-label="Day of the week" id="day-tabs"></div>
       <div id="special-panel" role="tabpanel"></div>
+      <div class="special football" id="football"></div>
     </div>
   </section>
 
@@ -559,6 +561,17 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   var SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
+  // Football specials, during every football game (promo: images/promo-football-specials.jpg)
+  var FOOTBALL = {
+    drinks:[{n:"Buckets",p:"$14",d:"Budweiser, Bud Light & Michelob Ultra."},{n:"Buckets",p:"$20",d:"NÜTRL or Surfside."}],
+    food:[{n:"Wings",p:"90¢",d:""},{n:"Appetizer Sampler",p:"$18",d:"Mozzarella sticks, onion rings, fried mushrooms & jalapeño poppers. Served with marinara, chipotle ranch & ranch."},{n:"Spinach & Artichoke Dip",p:"$10",d:""},{n:"Chili Cheese Fries",p:"$10",d:""}]
+  };
+  function renderFootball(){
+    var card=function(x){return '<div class="platter"><b>'+esc(x.n)+'<span>'+esc(x.p)+'</span></b>'+(x.d?'<p style="color:var(--muted)">'+esc(x.d)+'</p>':'')+'</div>'};
+    $("football").innerHTML='<h3>Football Is Here!</h3><div class="price">During every football game</div><p>Cold drinks, great food, football on the TVs. What more do you need?</p>'
+      +'<div class="group-label">Drink specials</div><div class="platters">'+FOOTBALL.drinks.map(card).join("")+'</div>'
+      +'<div class="group-label">Food specials</div><div class="platters">'+FOOTBALL.food.map(card).join("")+'</div>';
+  }
   var SPECIALS = {
     2:{t:"Nacho Tuesday",price:"$9.99 nachos",d:"Nachos on tortilla or house chips, topped with lettuce, tomatoes, onions, jalapeños and queso. Served with sour cream and salsa. All day."},
     3:{t:"Burger Wednesday",price:"$9.99 burgers",d:"Your favorite burgers, now extra special. All day."},
@@ -773,6 +786,9 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     if(dow===2)ev.push({type:"deal",title:"$9.99 Nachos",time:"All day"});
     if(dow===3)ev.push({type:"deal",title:"$9.99 Burgers",time:"All day"});
     if(dow===4)ev.push({type:"deal",title:"$9.99 Quesadilla",time:"All day, dine-in only"});
+    if((dow===0&&inRange(d,NFL))||(dow===6&&inRange(d,CFB)))ev.push({type:"deal",title:"Football Specials",time:"During the games: 90¢ wings, $18 appetizer sampler, $14 & $20 buckets."});
+    // One-time event (promo: images/event-bike-night-dec-7.jpg)
+    if(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===7)ev.push({type:"deal",title:"Bike Night",time:"5–8 PM in the parking lot. Bike show, 75¢ wings, $14 buckets of Bud Light & Ultra."});
     return ev;
   }
   var view={y:NOW.y,m:NOW.m},sel=new Date(NOW.y,NOW.m,NOW.d),active={sports:true,deal:true};
@@ -886,7 +902,8 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     window.addEventListener("resize",update);update();
   })();
 
-  renderSpecialTabs();renderMenu();renderCal();renderHours();renderStatus();renderTicker();initReveal();
+  renderSpecialTabs();
+  renderFootball();renderMenu();renderCal();renderHours();renderStatus();renderTicker();initReveal();
   setInterval(function(){NOW=nowET();renderStatus();renderTicker()},60000);
 })();
 </script>
