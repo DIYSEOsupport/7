@@ -18,8 +18,8 @@
 | Address | 1100 El Jobean Rd Unit 128, Port Charlotte, FL 33948 |
 | Phone | 941-979-8657 |
 | Facebook | facebook.com/profile.php?id=61585700823777 |
-| Hours on the site (`index.html`, `HOURS`) | Sun–Thu 11 AM–9 PM, Fri–Sat 11 AM–10 PM |
-| Hours in `SESSION_UPDATES.md` | 11 AM–9 PM, 7 days. **These disagree. Confirm with the owner.** |
+| Hours (confirmed from Facebook, Dec 2026) | Sun–Thu 11 AM–9 PM, Fri–Sat 11 AM–10 PM. Matches `HOURS` in `index.html`. |
+| Phone in `server_cheat_sheet.html` | (239) 560-3435. **Differs from 941-979-8657 used everywhere else. Confirm with the owner.** |
 
 ---
 
@@ -124,7 +124,7 @@
 ### Known issues
 
 - **No phone layout.** `index.html` has no `<meta name="viewport">` tag and no `<!DOCTYPE html>`. Phones show a shrunken desktop page, even though the CSS already has phone styles. The fix was proposed but **not applied**: the owner stopped it to work on the header first.
-- **Hours disagree** between the site and `SESSION_UPDATES.md` (see section 1).
+- **Phone number in the Server Playbook** (`server_cheat_sheet.html`) differs from the rest of the site (see section 1).
 - **The hero photo is still a placeholder** ("Photo: the bar & TVs"). It needs a real photo.
 - **The live site address is unverified** (blocked from this environment).
 

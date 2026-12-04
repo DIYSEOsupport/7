@@ -59,7 +59,7 @@ All planned marketing materials have been built. Owner handoff document delivere
 ---
 
 ## CONFIRMED FACTS
-- **Hours:** 11 AM – 9 PM, 7 days/week (Google Maps)
+- **Hours:** Sun–Thu 11 AM – 9 PM, Fri–Sat 11 AM – 10 PM (Facebook, confirmed Dec 2026)
 - **Bartender:** Paige (confirmed via personal review)
 - **Price range:** $10–20/person
 - **Capacity:** 130 seats + private room (~10)
