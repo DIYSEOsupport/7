@@ -439,7 +439,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   <section class="band" id="specials">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="eyebrow">Something every night</div><h2>Weekly Specials</h2></div>
+        <div><div class="eyebrow">Tuesday – Thursday</div><h2>Weekly Specials</h2></div>
       </div>
       <div class="tabs" role="tablist" aria-label="Day of the week" id="day-tabs"></div>
       <div id="special-panel" role="tabpanel"></div>
@@ -450,7 +450,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     <div class="wrap">
       <div class="sec-head">
         <div><div class="eyebrow">On the big screens</div><h2>Games &amp; Events</h2></div>
-        <p class="note">Football weekends, wing nights and everything in between. Pick a day to see what's on.</p>
+        <p class="note">Football weekends, weekday specials and everything in between. Pick a day to see what's on.</p>
       </div>
       <div class="filters" id="filters">
         <button class="filter" aria-pressed="true" data-type="sports"><i class="t-sports"></i>Sports</button>
@@ -559,24 +559,10 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   var SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
-  var PLATTERS = [
-    {n:"90¢ Wings",p:"$.90",d:"Naked, breaded or boneless, in any of our 15 flavors."},
-    {n:"Appetizer Sampler",p:"$18",d:"Mozzarella sticks, onion rings, fried mushrooms and jalapeño poppers. Served with marinara, chipotle ranch & ranch."},
-    {n:"Spinach & Artichoke Dip",p:"$10",d:"Served with tortilla chips."},
-    {n:"Chili Cheese Fries",p:"$10",d:"Fries topped with chili and cheese."}
-  ];
-  var GAME_DRINKS = [
-    {n:"Domestic Buckets",p:"$14",d:"Budweiser, Bud Light & Michelob Ultra."},
-    {n:"Seltzer Buckets",p:"$20",d:"NÜTRL or Surfside."}
-  ];
   var SPECIALS = {
-    1:{t:"Wing Monday",price:"75¢ wings",d:"All day and all night. Naked, breaded or boneless, in any of our 15 flavors."},
     2:{t:"Nacho Tuesday",price:"$9.99 nachos",d:"Nachos on tortilla or house chips, topped with lettuce, tomatoes, onions, jalapeños and queso. Served with sour cream and salsa. All day."},
     3:{t:"Burger Wednesday",price:"$9.99 burgers",d:"Your favorite burgers, now extra special. All day."},
-    4:{t:"Quesadilla Thursday",price:"$9.99 quesadilla",d:"Flour tortilla packed with cheddar cheese, fresh-cooked chicken and chipotle ranch. All day, dine-in only."},
-    5:{t:"Mac Attack Friday",price:"$15 Loaded Mac",d:"Mac & cheese piled high with fried chicken strips in hot honey garlic sauce, or BBQ pulled pork with onion strings."},
-    6:{t:"Game Day Saturday",price:"90¢ wings",d:"College football is on. 90¢ wings, $14 and $20 buckets, and shareable plates for the table. All game-day specials start at pregame.",platters:true},
-    0:{t:"Game Day Sunday",price:"90¢ wings",d:"NFL Sunday. 90¢ wings, $14 and $20 buckets, and shareable plates for the table. All game-day specials start at pregame.",platters:true}
+    4:{t:"Quesadilla Thursday",price:"$9.99 quesadilla",d:"Flour tortilla packed with cheddar cheese, fresh-cooked chicken and chipotle ranch. All day, dine-in only."}
   };
 
   var MENU = [
@@ -697,7 +683,9 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   }
 
   /* ---------- Specials ---------- */
-  var dayOrder=[1,2,3,4,5,6,0];
+  var dayOrder=[2,3,4];
+  // Today if it has a special, otherwise the next special day
+  function nextSpecialDay(){for(var i=0;i<7;i++){var d=(NOW.dow+i)%7;if(SPECIALS[d])return d}return dayOrder[0]}
   function renderSpecialTabs(){
     var tabs=$("day-tabs");
     tabs.innerHTML=dayOrder.map(function(d){
@@ -705,18 +693,13 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     }).join("");
     tabs.addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)showSpecial(+b.dataset.day)});
     keyNav(tabs);
-    showSpecial(NOW.dow);
+    showSpecial(nextSpecialDay());
   }
   function showSpecial(d){
     var s=SPECIALS[d];
     document.querySelectorAll("#day-tabs .tab").forEach(function(b){b.setAttribute("aria-selected",+b.dataset.day===d?"true":"false");b.tabIndex=+b.dataset.day===d?0:-1});
     $("special-panel").setAttribute("aria-labelledby","dt-"+d);
     var html='<div class="special"><div><h3>'+esc(s.t)+'</h3><div class="price">'+esc(s.price)+'</div><p>'+esc(s.d)+'</p>';
-    if(s.platters){
-      var card=function(p){return '<div class="platter"><b>'+esc(p.n)+'<span>'+p.p+'</span></b><p style="color:var(--muted)">'+esc(p.d)+'</p></div>'};
-      html+='<div class="group-label">Game-day drinks</div><div class="platters">'+GAME_DRINKS.map(card).join("")+'</div>';
-      html+='<div class="group-label">Game-day food</div><div class="platters">'+PLATTERS.map(card).join("")+'</div>';
-    }
     html+='</div></div>';
     $("special-panel").innerHTML=html;
   }
@@ -787,12 +770,9 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     if(dow===0&&inRange(d,NFL))ev.push({type:"sports",title:"NFL Sunday",time:"1:00 PM & 4:25 PM kickoffs"});
     if(dow===6&&inRange(d,CFB))ev.push({type:"sports",title:"College Football Saturday",time:"Games from noon to close"});
     var s=SPECIALS[dow];
-    if(dow===1)ev.push({type:"deal",title:"75¢ Wings",time:"All day"});
     if(dow===2)ev.push({type:"deal",title:"$9.99 Nachos",time:"All day"});
     if(dow===3)ev.push({type:"deal",title:"$9.99 Burgers",time:"All day"});
     if(dow===4)ev.push({type:"deal",title:"$9.99 Quesadilla",time:"All day, dine-in only"});
-    if(dow===5)ev.push({type:"deal",title:"$15 Loaded Mac & Cheese",time:"All day"});
-    if((dow===0&&inRange(d,NFL))||(dow===6&&inRange(d,CFB)))ev.push({type:"deal",title:"Game Day Specials",time:"90¢ wings, $14 & $20 buckets. All game-day specials start at pregame."});
     return ev;
   }
   var view={y:NOW.y,m:NOW.m},sel=new Date(NOW.y,NOW.m,NOW.d),active={sports:true,deal:true};
@@ -844,7 +824,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   /* ---------- Ticker ---------- */
   function renderTicker(){
     var hrs=HOURS[NOW.dow],open=NOW.h>=hrs[0]&&NOW.h<hrs[1],hhNow=open&&NOW.h>=14&&NOW.h<18;
-    var sp=SPECIALS[NOW.dow],items=[{l:"Today",t:"<b>"+esc(sp.price)+"</b> "+esc(sp.t)}];
+    var nd=nextSpecialDay(),sp=SPECIALS[nd],items=[{l:nd===NOW.dow?"Today":SHORT[nd],t:"<b>"+esc(sp.price)+"</b> "+esc(sp.t)}];
     if(hhNow)items.push({l:"Live now",live:true,t:"Happy Hour until 6 PM"});
     else items.push({l:"Happy Hour",t:"Today 2–6 PM"});
     var one=items.map(function(i){return '<span class="tk"><span class="lbl'+(i.live?' live':'')+'">'+i.l+'</span>'+i.t+'</span>'}).join("");
