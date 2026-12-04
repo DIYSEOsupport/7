@@ -130,13 +130,6 @@ Topped with lettuce, tomatoes, onions, jalapeños and queso. Served with sour cr
 
 **Menu sections:** every item, price and description above already matches the website. No changes needed.
 
-**Differences to fix during the menu update (confirm with the owner first):**
+**Specials and happy hour:** updated on the website December 4 to match the promos: happy hour Mon–Sun 2–6 PM; Tuesday nachos, Wednesday burgers and Thursday quesadilla, each $9.99. Specials not in the owner's material were removed (Wing Monday, Mac Attack Friday, weekend game-day specials).
 
-| What | Website now | Promo images |
-|---|---|---|
-| Happy hour days | Mon – Fri, 2–6 PM | **Monday–Sunday**, 2–6 PM |
-| Tuesday special | Nacho Tuesday, "$10 beef nachos" | Nachos, **$9.99** |
-| Wednesday special | Burger Wednesday, "$10 burger & fries" | Burger Days, **$9.99** (fries not mentioned) |
-| Thursday special | "Thursday Special: Coming soon" | **Quesadilla Day, $9.99**, dine-in only |
-
-Monday (75¢ wings), Friday (Mac Attack $15) and Saturday/Sunday (90¢ wings, game day) are on the website but not in these promos, so they can't be checked from these images.
+**Kept at the owner's request:** the Kids and Bar menus (not in these photos) and the fan-favorite marks (all are real menu items).
