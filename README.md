@@ -18,7 +18,7 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 | `seven_grill_logo_spec.md` | Exact logo spec: colors, typography, web guide (current) |
 | `7logo.md` | Earlier, shorter logo spec |
 | `seven_grill_logo.png` | Original full-size logo (made in Gemini) |
-| `assets/` | Logo sizes used by the website (medallion, tab icon, link preview) |
+| `assets/` | Website copies of the logo: full image, tab icon, home-screen icon |
 | `menufront.jpeg`, `barmenu.jpeg` | Photos of the printed food and bar menus |
 | `seven_grill_website_blueprint.pdf` | Website plan |
 | `seven_sports_bar_grille_code.md` | Earlier version of the site code (kept for reference) |
