@@ -14,7 +14,10 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 | File | What it is |
 |---|---|
 | `seven_grill_brand_voice.md` | Brand voice guide: tone, audience, key messages |
+| `seven_grill_menu_current.md` | Current menu as text, from the owner's photos, plus specials and happy hour |
 | `seven_grill_menu_copy.md` | Menu descriptions |
+| `images/` | Owner photos, promo images and menu photos (see `NOTES_NEXT_HANDOVER.md`) |
+| `NOTES_NEXT_HANDOVER.md` | Notes saved for the next handover |
 | `seven_grill_logo_spec.md` | Exact logo spec: colors, typography, web guide (current) |
 | `7logo.md` | Earlier, shorter logo spec |
 | `seven_grill_logo.png` | Original full-size logo (made in Gemini) |

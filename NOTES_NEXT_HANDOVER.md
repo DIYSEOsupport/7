@@ -2,11 +2,11 @@
 
 Saved for when the owner asks for the next handover. Not part of `HANDOVER.md` yet.
 
-## Owner photos and promo images (`images/`, not in the repo)
+## Owner photos and promo images (`images/`)
 
 These were saved December 4 and renamed to describe each picture. When the site is updated, **use labeled placeholders that show the image file name** (for example "Photo: burger-sweet-potato-fries.jpg") wherever a photo belongs. Not every image will be used.
 
-> **`images/` is listed in `.gitignore`**, at the owner's request. Files there are **not saved to GitHub** and disappear when the cloud session ends. Confirm with the owner whether to keep them out or commit them.
+> Saved to the repo at the owner's request (about 2.5 MB). Two menu photos are also here; see `seven_grill_menu_current.md` for the menu as text.
 
 | File name | What it shows |
 |---|---|
