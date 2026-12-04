@@ -16,7 +16,8 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 | `seven_grill_brand_voice.md` | Brand voice guide: tone, audience, key messages |
 | `seven_grill_menu_copy.md` | Menu descriptions |
 | `7logo.md` | Logo design spec (aged gold/brass on dark slate, crimson flame) |
-| `seven_grill_logo.png` | Logo image |
+| `seven_grill_logo.png` | Original full-size logo (made in Gemini) |
+| `assets/` | Logo sizes used by the website (medallion, tab icon, link preview) |
 | `menufront.jpeg`, `barmenu.jpeg` | Photos of the printed food and bar menus |
 | `seven_grill_website_blueprint.pdf` | Website plan |
 | `seven_sports_bar_grille_code.md` | Earlier version of the site code (kept for reference) |
