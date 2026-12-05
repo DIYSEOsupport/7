@@ -58,19 +58,19 @@ body {{ font-family: var(--body); color: var(--ink); font-size: 10.8pt; line-hei
 
 /* Cover: light and simple: the owner's logo, the title, and the DIYSEO credit */
 .cover {{ page: cover; height: 10.99in; width: 8.5in; background: var(--cream); color: var(--char); display: flex; flex-direction: column;
-          align-items: center; justify-content: center; text-align: center; padding: 0.8in 0.8in 1.8in; break-after: page; position: relative; }}
+          align-items: center; text-align: center; padding: 1.3in 0.8in 0.8in; break-after: page; position: relative; }}
 .cover::before, .cover::after {{ content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--red-hi); }}
 .cover::before {{ top: 0; }} .cover::after {{ bottom: 0; }}
 .cover .mark {{ width: 1.9in; height: 1.9in; filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }}
 .cover .word {{ width: 3.6in; height: auto; margin-top: .12in; filter: drop-shadow(0 4px 8px rgba(0,0,0,.2)); }}
-.cover h1 {{ font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 50pt; line-height: .95; margin: .6in 0 0; letter-spacing: .01em; color: var(--char); }}
+/* the title sits halfway between the wordmark and the DIYSEO credit */
+.cover .mid {{ flex: 1; display: flex; align-items: center; justify-content: center; }}
+.cover h1 {{ font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 36pt; line-height: 1; margin: 0; letter-spacing: .02em; color: var(--char); }}
 /* DIYSEO credit: logo, slogan and contact in DIYSEO brand colors and Inter */
-.cover .by {{ position: absolute; bottom: .7in; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
-             font-family: Inter, Helvetica, Arial, sans-serif; }}
+.cover .by {{ display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: Inter, Helvetica, Arial, sans-serif; }}
 .cover .by .row {{ display: flex; align-items: center; gap: 20px; }}
 .cover .by .row img {{ height: 52px; width: auto; }}
-.cover .by .contact {{ font-size: 11pt; color: #446386; font-weight: 600; }}
-.cover .by .contact b {{ color: #1c2d3d; font-weight: 700; }}
+.cover .by .contact {{ font-family: Roboto, Arial, sans-serif; font-size: 11pt; color: #446386; font-weight: 500; }}
 .cover .by .contact i {{ font-style: normal; color: #dc763a; padding: 0 6px; }}
 
 .eyebrow {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: 10pt; color: var(--red); }}
@@ -134,10 +134,10 @@ blockquote strong:first-child {{ font-family: var(--util); text-transform: upper
 <section class="cover">
   <img class="mark" src="{asset('logo-mark.png')}" alt="">
   <img class="word" src="{asset('wordmark.webp')}" alt="Seven Grill Sports Bar">
-  <h1>{title.lstrip('# ').strip()}</h1>
+  <div class="mid"><h1>{title.lstrip('# ').strip()}</h1></div>
   <div class="by">
     <div class="row"><img src="{asset('diyseo-logo-wide.png')}" alt="DIYSEO">{slogan_svg(52)}</div>
-    <div class="contact"><b>Website by <span style="color:#446386">DIY</span><span style="color:#dc763a">SEO</span></b><i>·</i>941-500-3707<i>·</i>DIYSEO.support@gmail.com</div>
+    <div class="contact">941-500-3707<i>·</i>DIYSEO.support@gmail.com</div>
   </div>
 </section>
 
@@ -167,8 +167,7 @@ footer = (
     + slogan_svg(40) + '</span>'
     '<span style="flex:1;text-align:right;line-height:1.4">'
     '<span style="font-weight:700;color:#1c2d3d">Website by <span style="color:#446386">DIY</span><span style="color:#dc763a">SEO</span></span><br>'
-    '<span style="font-weight:600;color:#446386">941-500-3707</span> <span style="color:#dc763a">·</span> '
-    '<span style="font-weight:600;color:#446386">DIYSEO.support@gmail.com</span></span></div></div>'
+    '<span style="font-family:Roboto,Arial,sans-serif;font-weight:500;color:#446386">941-500-3707 <span style="color:#dc763a">·</span> DIYSEO.support@gmail.com</span></span></div></div>'
 )
 js = f"""
 const {{ chromium }} = require('playwright');
