@@ -147,7 +147,7 @@ footer{border-top:1px solid var(--line);padding-block:32px}
   <div id="out" aria-live="polite"></div>
 
   <div class="deal">
-    <div><b>Game Day Specials</b><br><span>During every game: 90¢ wings, $18 appetizer sampler, $14 &amp; $20 buckets.</span></div>
+    <div><b id="gd-title">Game Day Specials</b><br><span id="gd-line">During every game: 90¢ wings, $18 appetizer sampler, $14 &amp; $20 buckets.</span></div>
     <a href="index.html#specials">See all specials →</a>
   </div>
 
@@ -275,6 +275,14 @@ footer{border-top:1px solid var(--line);padding-block:32px}
   // Keep live scores fresh while today is showing
   setInterval(function(){if(state.day===0&&!document.hidden)load(true)},60000);
 })();
+</script>
+<script>
+// Game Day Specials text comes from content/specials.json (edited at /admin)
+fetch("content/specials.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(c){
+  var g=c.game_day||{};
+  if(g.title)document.getElementById("gd-title").textContent=g.title;
+  if(g.calendar_line)document.getElementById("gd-line").textContent=g.calendar_line;
+}).catch(function(){});
 </script>
 </body>
 </html>

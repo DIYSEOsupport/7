@@ -5,8 +5,8 @@ This guide is for the owner of Seven Grill Sports Bar. You don't need to know an
 1. What you're getting
 2. The accounts you'll own
 3. Putting the site online with Netlify
-4. Netlify's free plan: what to watch
-5. Making everyday updates
+4. Netlify plan: which one and what to watch
+5. Making everyday updates (the manager login)
 6. Fixing a mistake
 7. Getting your own domain (web address)
 8. Connecting your domain to the site
@@ -23,12 +23,14 @@ This guide is for the owner of Seven Grill Sports Bar. You don't need to know an
 
 ## 1. What you're getting
 
-Your website is a small set of files. Nothing needs to be installed and there's no monthly software to pay for.
+Your website is a small set of files plus a **manager login** at `/admin`, where you or your managers change hours, specials, the menu and photos with simple forms. Nothing needs to be installed.
 
 | Page or file | What it is |
 |---|---|
 | **Home page** (`index.html`) | Menu, Happy Hour, weekly specials, Game Day Specials, the Specials / Game Days calendar, hours and directions. |
 | **Schedule page** (`schedule.html`) | Every NFL, NBA and MLB game for today and the next 7 days, with times, TV channels and live scores. |
+| **Manager login** (`/admin`) | Sign in with GitHub and edit everything with forms. See section 5. |
+| **Content files** (`content/` folder) | The hours, specials, menu, events and photo list the forms save to. You never need to open these. |
 | **Server Playbook** (`server_cheat_sheet.html`) | One-page staff sheet. Print it, laminate it, post it at the server station. |
 | **PDFs** (`pdf/` folder) | `seven-grill-menu.pdf` (printable menu) and `server-playbook.pdf`. The links inside them are clickable. |
 | **Logo files** (`assets/` folder) | Logo images, including the flickering-flame GIFs. Use these anywhere (Facebook, flyers, email). |
@@ -49,8 +51,8 @@ Everything below should be **in your name, with your email**, so you always cont
 
 | Account | What it does | Cost |
 |---|---|---|
-| **GitHub** ([github.com](https://github.com)) | Stores your website files and keeps a history of every change. | Free |
-| **Netlify** ([netlify.com](https://www.netlify.com)) | Puts your website on the internet and republishes it each time you make a change. | Free plan (see section 4) |
+| **GitHub** ([github.com](https://github.com)) | Stores your website files, keeps a history of every change, and is how you and your managers sign in at `/admin`. Each manager makes their own free account. | Free |
+| **Netlify** ([netlify.com](https://www.netlify.com)) | Puts your website on the internet, republishes it each time you save a change, and runs the sign-in for the manager login. | Personal plan recommended, about $9 a month (see section 4) |
 | **Domain registrar** | Where you buy your web address, like sevengrillsportsbar.com. | About $10–$20 a year for a .com |
 | **Email provider** (optional) | Email on your domain, like info@sevengrillsportsbar.com. | Free (forwarding) to a few dollars a month per mailbox |
 | **Google Business Profile** ([business.google.com](https://business.google.com)) | Your listing on Google Search and Maps. | Free |
@@ -74,7 +76,7 @@ Your web person will do most of this with you on delivery day. It takes about 15
 
 1. Go to [netlify.com](https://www.netlify.com) and click **Sign up**.
 2. Choose **Sign up with GitHub** and approve the request. This links the two accounts.
-3. Pick the **Free** plan.
+3. Pick the **Personal** plan (recommended, see section 4). You can start on Free and upgrade later.
 
 ### Step 3: Connect the website to Netlify
 
@@ -92,13 +94,46 @@ Your web person will do most of this with you on delivery day. It takes about 15
 1. In your site's settings, find **Change project name** (or **Change site name**).
 2. Type something like `sevengrill`. Your temporary address becomes **sevengrill.netlify.app** (if the name is free).
 
-From now on, **every change saved in GitHub is published by Netlify automatically**, usually within a minute.
+### Step 5: Turn on the manager login (one time, about 10 minutes)
+
+This lets you and your managers sign in at `/admin` with a GitHub account. Your web person can do it with you.
+
+**A. Create the sign-in key in GitHub**
+
+1. Signed in to GitHub, tap your profile picture, then **Settings**, then **Developer settings** (at the bottom), then **OAuth Apps**, then **New OAuth App**.
+2. Fill in:
+   - **Application name:** `Seven Grill website editor`
+   - **Homepage URL:** your site's address, for example `https://sevengrill.netlify.app`
+   - **Authorization callback URL:** `https://api.netlify.com/auth/done` (type it exactly)
+3. Tap **Register application**.
+4. Copy the **Client ID**. Then tap **Generate a new client secret** and copy the secret. Keep both handy for the next part; the secret is shown only once.
+
+**B. Give the key to Netlify**
+
+1. In Netlify, open your site, then **Project configuration** (or **Site configuration**), then **Access & security**, then **OAuth**.
+2. Under **Authentication providers**, tap **Install provider**, choose **GitHub**, paste the **Client ID** and **Secret**, and tap **Install**.
+
+**C. Point the editor at your project**
+
+Your web person changes one line in `admin/config.yml`, `repo: OWNER/REPO`, to your GitHub username and project name (for example `sevengrill/website`). This only needs doing once, after the transfer in Step 1.
+
+**D. Add your managers**
+
+1. Each manager makes a free account at [github.com](https://github.com) and sends you their username.
+2. In GitHub, open your website project, then **Settings**, then **Collaborators**, then **Add people**, and enter their username.
+3. They get an email invite and tap **Accept**. They can now sign in at `/admin`.
+
+To take someone's access away (for example when a manager leaves), go back to **Collaborators** and tap **Remove** next to their name. Every change keeps the name of who made it.
+
+From now on, **every change saved, at `/admin` or in GitHub, is published by Netlify automatically**, usually within a minute.
 
 ---
 
-## 4. Netlify's free plan: what to watch
+## 4. Netlify plan: which one and what to watch
 
-Netlify's Free plan gives you a monthly allowance of **credits**. Visitors and updates both use credits. The numbers below are from [Netlify's pricing page](https://www.netlify.com/pricing/) and [how credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/); check those pages for current figures.
+**Recommendation: the Personal plan (about $9 a month).** Every save at `/admin` republishes the site, and the Free plan only covers about 20 saves a month before the site pauses. Personal gives more room and lets you buy extra credits, so the site never goes down.
+
+Netlify plans give you a monthly allowance of **credits**. Visitors and updates both use credits. The numbers below are from [Netlify's pricing page](https://www.netlify.com/pricing/) and [how credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/); check those pages for current figures.
 
 | | Uses |
 |---|---|
@@ -109,119 +144,93 @@ Netlify's Free plan gives you a monthly allowance of **credits**. Visitors and u
 
 **What that means for you:**
 
-- A first visit to your site downloads a little under 1 MB, so the free plan comfortably covers **thousands of visitors a month** plus a few updates.
-- **Group your changes.** Make all of the week's edits at once instead of saving ten small edits separately: each save is a publish, and each publish costs 15 credits.
-- If you run out, Netlify **pauses** the site until next month, and visitors see "Site not available." It never charges you on the Free plan.
+- A first visit to your site downloads a little under 1 MB, so visitors use very few credits. **Saves** are what add up: 300 credits ÷ 15 = about **20 saves a month** on Free.
+- **Group your changes.** Make all of a section's edits, then tap **Save** once, instead of saving after every small change: each save is a publish.
+- On the Free plan, running out **pauses** the site until next month (visitors see "Site not available"). On Personal, turn on extra credits (auto-recharge, if offered) so this can't happen.
 - Check your usage now and then: Netlify, then **Team** (or **Billing**), then **Usage**.
-- If the bar gets busy online, Netlify's **Personal** plan (about $9 a month) gives you more credits and lets you buy extra so the site never pauses.
 
 ---
 
-## 5. Making everyday updates
+## 5. Making everyday updates (the manager login)
 
-You'll do all of this in your web browser on GitHub, on a phone or a computer. A computer is easier for longer edits.
+Everything below is done with forms at your website's **`/admin`** page, on a phone or a computer. No code.
 
 ### How to edit, every time
 
-1. Sign in at [github.com](https://github.com) and open your website project.
-2. Tap the file you need, usually **`index.html`**.
-3. Tap the **pencil** icon (**Edit this file**).
-4. Find the text you want to change:
-   - **Computer:** click inside the editor and press **Ctrl+F** (**Cmd+F** on a Mac), then type a word from the text.
-   - **Phone:** use your browser's **Find in page**, or scroll.
-5. Change **only** the words or numbers. Leave the quote marks `"`, commas `,` and brackets `[ ] { }` exactly where they are.
-6. Tap **Commit changes**, type a short note like "Changed Friday hours", and tap **Commit changes** again.
-7. Wait about a minute, then refresh your website to check.
+1. Go to your website address with **/admin** on the end, for example **sevengrill.netlify.app/admin** (later, **yourdomain.com/admin**). Bookmark it.
+2. Tap **Sign In with GitHub** and approve. (The first time, GitHub asks you to allow the editor; tap **Authorize**.)
+3. Under **Website content**, tap the section you want: **Opening hours**, **Happy Hour**, **Weekly & Game Day Specials**, **Events**, **Menu** or **Photos**.
+4. Change what you need in the form.
+5. Tap **Save**. The site republishes itself; wait about a minute, then refresh your website to check.
 
-> **Golden rule:** change what's **inside** the quote marks, never the marks themselves. If something looks wrong after saving, see section 6. You can always go back.
+> **Can't break it.** The forms only let you change words, prices, times and photos, and every save is kept in the history. If something looks wrong, see section 6.
 
 ### Opening hours
 
-Search for `var HOURS`. You'll see:
+Open **Opening hours**. Each day has **Opens** and **Closes** times to pick from a list, and a **Closed all day** switch (for holidays or a day off). Late closing times say "(next day)".
 
-```
-var HOURS = {0:[11,21],1:[11,21],2:[11,21],3:[11,21],4:[11,21],5:[11,22],6:[11,22]};
-```
-
-- The first number in each group is the **day**: `0` = Sunday, `1` = Monday, through `6` = Saturday.
-- Inside the brackets are **opening and closing hours on a 24-hour clock**: `11` = 11 AM, `21` = 9 PM, `22` = 10 PM.
-- Example: to close at 11 PM on Saturday, change `6:[11,22]` to `6:[11,23]`.
-
-The site's "Open now / Closed" sign and the calendar use these hours automatically. Also update your hours on Google (section 10), Facebook and the Server Playbook so they all match.
-
-### Weekly specials (Tuesday to Thursday)
-
-Search for `var SPECIALS`:
-
-```
-2:{t:"Nacho Tuesday",price:"$9.99 nachos",d:"Nachos on tortilla or house chips, ..."},
-```
-
-- `t:` is the name, `price:` is the price line, `d:` is the description.
-- `2` = Tuesday, `3` = Wednesday, `4` = Thursday.
-- Change the words inside the quote marks.
-
-Further down, search for `$9.99 Nachos`, `$9.99 Burgers` and `$9.99 Quesadilla`. These are the short calendar versions; update them to match.
-
-### Game Day Specials
-
-Search for `var FOOTBALL`. Each item looks like this:
-
-```
-{n:"Wings",p:"90¢",d:""}
-```
-
-`n:` is the name, `p:` the price, `d:` an optional description. Change prices or names inside the quotes.
-
-Then search for `During every game:` and update the short calendar line to match.
+The site's "Open now / Closed" sign, the hours table, the calendar and the Server Playbook all update from this. Also update your hours on Google (section 10) and Facebook so they match.
 
 ### Happy Hour
 
-- **Days and time:** search for `Happy Hour</span>`. Change `2–6 PM` and `Mon – Sun`.
-- **Deals:** just below, change `$1` / `off drafts` and the next lines.
-- **Top banner:** search for `Today 2–6 PM` and update it too.
-- **Changing the time** (not just the deals) also needs one small change in the code that shows "Happy Hour live now". Ask your web person for that part.
+Open **Happy Hour**:
 
-### Menu prices and items
+- **Days:** the words shown on the site, like `Mon – Sun`.
+- **Starts** and **Ends:** pick the times. The "Happy Hour live now" banner follows them.
+- **Deals:** each has an **Amount** (`$1`) and the **Deal** (`off drafts`). Tap **Add** for a new one; use the item's menu (⋮ or trash icon) to remove one.
 
-Search for the item's name, for example `Pub Pretzels`:
+### Weekly specials
 
-```
-["Pub Pretzels",14,"3 pretzels, served with beer cheese."],
-```
+Open **Weekly & Game Day Specials**, then **Weekly specials**. Each special has:
 
-The number is the price: change `14` to `15` for $15. The text after it is the description. **Don't** add a `$` sign to the number.
+- **Day**, **Name** (`Nacho Tuesday`), **Price line** (`$9.99 nachos`) and **Description**.
+- **Short calendar title** (`$9.99 Nachos`) and **Calendar note** (`All day, dine-in only`) for the calendar and the top banner.
+- **Photo** (optional, see Photos below).
 
-To **add** a new item, copy an existing line from the same section, paste it right below, and change the name, price and description. Each line ends with a comma.
+To start a special on a new day, tap **Add**. To stop one, remove it.
 
-To **remove** an item, delete its whole line, from `[` to `],`.
+### Game Day Specials
 
-> **After menu changes, update the PDF menu too.** See "Updating the PDFs" below.
-
-### Phone number
-
-The phone number appears in several places. Search for `941-979-8657` **and** `19419798657` (the tap-to-call version) and change every match, in `index.html`, `schedule.html` and `server_cheat_sheet.html`.
+In the same section, scroll to **Game Day Specials**: the title, the drink and food lists (name, price as you want it shown, like `90¢` or `$14`, and an optional description), the days it shows on the calendar, and the short calendar line.
 
 ### One-time events (like Bike Night)
 
-One-time events are written a little differently. For a new event, send your web person the flyer, date, time and details. Old events hide themselves from the Specials section once the date has passed.
+Open **Events** and tap **Add**. Fill in the title, pick the **Date**, then the time, the date line for the card (`Monday, December 7 · 5–8 PM`), the details and an optional flyer photo. The event appears in Specials up to 60 days ahead and on the calendar, and hides itself after the date.
+
+### Menu prices and items
+
+Open **Menu**.
+
+- **Menu sections** lists each section (Starters, Burgers, and so on). Tap one to see its items.
+- Each item has a **Name**, **Price** (numbers only, no `$`; leave empty for items without a price), **Description**, an optional **Extras** line (`+$2 chili & queso`) and a **Fan favorite** switch, which shows the logo mark next to it.
+- **Add** an item with the **Add** button at the bottom of the list. **Remove** or **reorder** with the item's menu or by dragging.
+- **Wings**, **Nachos**, **Sides** and **Bar** (cocktails and beer) have their own settings further down the form: sizes and prices, flavors, proteins, chips, side choices and prices, cocktails and beer lists.
+
+> **After menu changes, update the PDF menu too.** See "Updating the PDFs" below.
 
 ### Photos
 
-Your photos are in the `images/` folder, and the website shows grey boxes labeled with each photo's file name (for example `promo-nachos-tuesday.jpg`). To add or replace photos:
+Every photo spot on the site shows a grey box with a label until a photo is added. To add one:
 
-- **Easiest:** send the photos to your web person.
-- **Do it yourself:** in GitHub, open the `images` folder, tap **Add file**, then **Upload files**. Use the **exact same file name** as the box on the website so the right spot can be filled in. Your web person can then switch the box to show the photo.
+1. Open the section the photo belongs to (a weekly special, Game Day, Happy Hour, an event, or **Photos** for the big top photo, the photo row and the wing styles photo).
+2. In the **Photo** field, tap to choose a file. You can upload a new photo from your phone or computer, or pick one already in your photo library (the `images` folder).
+3. **Save.** The grey box is replaced by the photo.
+
+To go back to the grey box, clear the photo field and save. Photos from a phone can be large; the site works best with photos under about 1 MB.
+
+### Phone number and address
+
+These aren't in the forms because they almost never change. Ask your web person, or in GitHub search the files for `941-979-8657` **and** `19419798657` (the tap-to-call version) and change every match in `index.html`, `schedule.html` and `server_cheat_sheet.html`.
 
 ### Updating the PDFs
 
-The PDF menu and Playbook don't change by themselves when you edit the website. After menu changes:
+The Server Playbook web page updates itself (specials strip, Happy Hour and hours). The **PDF** files don't. After menu or specials changes:
 
 1. Open your website, go to the **Menu**, and tap **View paper menu**.
 2. Tap **Print**, choose **Save as PDF**, and name it `seven-grill-menu.pdf`.
-3. In GitHub, open the `pdf` folder, tap **Add file**, then **Upload files**, upload it, and **Commit changes**. It replaces the old one.
+3. At `/admin` you can't upload PDFs, so in GitHub open the `pdf` folder, tap **Add file**, then **Upload files**, upload it, and **Commit changes**. It replaces the old one.
 
-The links inside the PDF still work when you save it this way. For the Server Playbook, open `server_cheat_sheet.html` on your website and do the same, naming the file `server-playbook.pdf`.
+The links inside the PDF still work when you save it this way. For the Server Playbook, open `server_cheat_sheet.html` on your website and do the same, naming the file `server-playbook.pdf`. (Your web person can also rebuild both automatically with `node tools/make_pdfs.js`.)
 
 ---
 
@@ -234,7 +243,9 @@ Nothing you do here is permanent. Two ways to undo:
 1. In Netlify, open your site and go to **Deploys**.
 2. Tap the last version that looked right (the list shows dates and your commit notes).
 3. Tap **Publish deploy**. Your site goes back to that version right away.
-4. Then fix the file in GitHub, or ask your web person.
+4. Then make the fix at `/admin` and save, or ask your web person.
+
+Note: rolling back changes what visitors see, but the forms at `/admin` still show your latest save. The next save publishes everything as it is in the forms.
 
 **In GitHub:** every file has a **History** button showing each change and who made it. Your web person can restore any earlier version.
 
@@ -364,13 +375,16 @@ You never need to touch these:
 - **Game schedule, TV channels and live scores** on the Schedule page, the red banner at the top, and the calendar's **Game Days** view. They come from ESPN's free public sports data. If ESPN ever changes it, the site shows "couldn't load" with your phone number instead of breaking; tell your web person.
 - **"Open now / Closed"** and **today's special** in the banner, from your hours and specials.
 - **Bike Night and other one-time events** disappear from the Specials section after their date.
+- **The Server Playbook web page** follows the Happy Hour, specials and hours you set at `/admin`.
 
 ---
 
 ## 13. Handover checklist
 
 - [ ] GitHub account created and website transferred to it
-- [ ] Netlify account created, site connected, name set (sevengrill.netlify.app)
+- [ ] Netlify account created (Personal plan), site connected, name set (sevengrill.netlify.app)
+- [ ] Manager login turned on (section 3, Step 5) and tested: sign in at `/admin`, change something small, save, check the site
+- [ ] Each manager added as a GitHub collaborator and able to sign in
 - [ ] Site checked on a phone and a computer
 - [ ] Domain bought in the bar's name, auto-renew on
 - [ ] Domain connected and the padlock (HTTPS) is active
