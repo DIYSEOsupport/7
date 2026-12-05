@@ -28,11 +28,11 @@ html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 /* Website colors: charcoal, red, bronze, cream (light theme of the site) */
-:root {{ --char:#1C1C1C; --char2:#242022; --red:#D62F3C; --red-hi:#E63946; --bronze:#8C5A2B; --bronze-hi:#C9915E;
+:root {{ --char:#3B3839; --char2:#454142; --red:#D62F3C; --red-hi:#E63946; --bronze:#8C5A2B; --bronze-hi:#C9915E;
         --cream:#F7F1E3; --card:#FFFBF2; --line:#DDD2BC; --ink:#1C1C1C; --muted:#5F5557;
         --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif; --body:"Barlow",system-ui,sans-serif;
         --util:"Barlow Condensed","Arial Narrow",sans-serif; }}
-@page {{ size: Letter; margin: 0.65in 0.7in 0.75in; }}
+@page {{ size: Letter; margin: 0.65in 0.7in 1in; }}
 @page cover {{ margin: 0; }}
 * {{ box-sizing: border-box; }}
 body {{ font-family: var(--body); color: var(--ink); font-size: 10.8pt; line-height: 1.55; margin: 0; }}
@@ -42,7 +42,8 @@ body {{ font-family: var(--body); color: var(--ink); font-size: 10.8pt; line-hei
           align-items: center; justify-content: center; text-align: center; padding: 0.8in; break-after: page; position: relative; }}
 .cover::before, .cover::after {{ content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--red-hi); }}
 .cover::before {{ top: 0; }} .cover::after {{ bottom: 0; }}
-.cover .logo {{ width: 5.1in; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.6); }}
+.cover .mark {{ width: 2.6in; height: 2.6in; filter: drop-shadow(0 8px 16px rgba(0,0,0,.45)); }}
+.cover .word {{ width: 4.6in; height: auto; margin-top: .15in; filter: drop-shadow(0 6px 12px rgba(0,0,0,.45)); }}
 .cover .eyebrow {{ color: var(--red-hi); margin-top: .55in; }}
 .cover h1 {{ font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 54pt; line-height: .92; margin: 8px 0 14px; letter-spacing: .01em; }}
 .cover .tag {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--bronze-hi); font-size: 12pt; }}
@@ -97,7 +98,8 @@ blockquote strong:first-child {{ font-family: var(--util); text-transform: upper
 </style></head><body>
 
 <section class="cover">
-  <img class="logo" src="{asset('logo-full.jpg')}" alt="Seven Grill Sports Bar">
+  <img class="mark" src="{asset('logo-mark.png')}" alt="">
+  <img class="word" src="{asset('wordmark.webp')}" alt="Seven Grill Sports Bar">
   <div class="eyebrow">Your neighborhood bar, online</div>
   <h1>{title.lstrip('# ').strip()}</h1>
   <div class="tag">Run it · Update it · Grow it</div>
@@ -119,6 +121,18 @@ out_cover.write_text(start + '<section class="cover">' + cover + '</section>' + 
 out_html.write_text(start + main, encoding="utf-8")
 out_pdf = ROOT / "pdf" / "owner-guide.pdf"
 tmp_cover, tmp_main = ROOT / "tools" / ".cover.pdf", ROOT / "tools" / ".main.pdf"
+# Page footer: guide name, DIYSEO logo, slogan and contact (DIYSEO brand colors), page number
+import base64
+logo64 = base64.b64encode((ROOT / "assets" / "diyseo-logo.png").read_bytes()).decode()
+footer = (
+    '<div style="width:100%;margin:0 0.7in;padding-top:6px;border-top:2px solid #E63946;display:flex;align-items:center;'
+    'justify-content:space-between;gap:10px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:9.5px;color:#1c2d3d">'
+    '<span style="flex:1;text-transform:uppercase;letter-spacing:.1em;color:#5F5557">Owner\'s Guide</span>'
+    f'<span style="display:flex;align-items:center;gap:6px"><img src="data:image/png;base64,{logo64}" style="height:44px;width:44px">'
+    '<span style="line-height:1.35"><b style="color:#dc763a">No budget.</b> <b style="color:#446386">No tech skills.</b> <b style="color:#1c2d3d">No problem.</b><br>'
+    'Website by DIYSEO · diyseosupport.gumroad.com · DIYSEO.support@gmail.com</span></span>'
+    '<span style="flex:1;text-align:right;color:#5F5557"><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
+)
 js = f"""
 const {{ chromium }} = require('playwright');
 (async () => {{
@@ -128,10 +142,11 @@ const {{ chromium }} = require('playwright');
   await p.goto({json.dumps(out_html.as_uri())}); await p.waitForTimeout(1500);
   await p.pdf({{ path: {json.dumps(str(tmp_main))}, printBackground: true, preferCSSPageSize: true,
     displayHeaderFooter: true, headerTemplate: '<span></span>',
-    footerTemplate: '<div style="width:100%;margin:0 0.7in;padding-top:4px;border-top:2px solid #E63946;display:flex;justify-content:space-between;font-family:Arial Narrow,Arial,sans-serif;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#5F5557"><span>Seven Grill Sports Bar · Website Owner\\'s Guide</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>' }});
+    footerTemplate: FOOTER }});
   await b.close();
 }})();
 """
+js = js.replace("FOOTER", json.dumps(footer))
 subprocess.run(["node", "-e", js], check=True)
 import pypdf                                       # pip install pypdf
 w = pypdf.PdfWriter()
