@@ -147,6 +147,7 @@
    - remove the Bike Night card after Dec 7;
    - the owner's response to the owner guide PDF.
 8. **Still unknown:** the story behind the name, owner names, opening date, and Instagram and TikTok handles.
+9. **Delete the old branch** `claude/wonderful-goldberg-4pk25d` on GitHub when possible. It is an exact copy of `website-update-dec-2026` from before the rename and is not live. Deleting it from here was refused (403), and the owner could not delete it from their phone either.
 
 ---
 
