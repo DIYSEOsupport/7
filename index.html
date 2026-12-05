@@ -565,7 +565,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   var SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
-  // Football specials, during every football game (promo: images/promo-football-specials.jpg)
+  // Game day specials, during every game (any sport) (promo: images/promo-football-specials.jpg)
   var FOOTBALL = {
     drinks:[{n:"Buckets",p:"$14",d:"Budweiser, Bud Light & Michelob Ultra."},{n:"Buckets",p:"$20",d:"NÜTRL or Surfside."}],
     food:[{n:"Wings",p:"90¢",d:""},{n:"Appetizer Sampler",p:"$18",d:"Mozzarella sticks, onion rings, fried mushrooms & jalapeño poppers. Served with marinara, chipotle ranch & ranch."},{n:"Spinach & Artichoke Dip",p:"$10",d:""},{n:"Chili Cheese Fries",p:"$10",d:""}]
@@ -574,7 +574,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   function renderFootball(){
     var card=function(x){return '<div class="platter"><b>'+esc(x.n)+'<span>'+esc(x.p)+'</span></b>'+(x.d?'<p style="color:var(--muted)">'+esc(x.d)+'</p>':'')+'</div>'};
     $("football").className="special football has-ph";
-    $("football").innerHTML='<div><h3>Football Is Here!</h3><div class="price">During every football game</div><p>Cold drinks, great food, football on the TVs. What more do you need?</p>'
+    $("football").innerHTML='<div><h3>Game Day Specials</h3><div class="price">During every game</div><p>Cold drinks, great food, the game on the TVs. What more do you need?</p>'
       +'<div class="group-label">Drink specials</div><div class="platters">'+FOOTBALL.drinks.map(card).join("")+'</div>'
       +'<div class="group-label">Food specials</div><div class="platters">'+FOOTBALL.food.map(card).join("")+'</div></div>'
       +'<div class="ph" aria-label="Photo placeholder"><span>'+FOOTBALL_IMG+'</span></div>';
@@ -802,7 +802,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     if(dow===2)ev.push({type:"deal",title:"$9.99 Nachos",time:"All day",img:SPECIALS[2].img});
     if(dow===3)ev.push({type:"deal",title:"$9.99 Burgers",time:"All day",img:SPECIALS[3].img});
     if(dow===4)ev.push({type:"deal",title:"$9.99 Quesadilla",time:"All day, dine-in only",img:SPECIALS[4].img});
-    if((dow===0&&inRange(d,NFL))||(dow===6&&inRange(d,CFB)))ev.push({type:"deal",title:"Football Specials",time:"During the games: 90¢ wings, $18 appetizer sampler, $14 & $20 buckets.",img:FOOTBALL_IMG});
+    if((dow===0&&inRange(d,NFL))||(dow===6&&inRange(d,CFB)))ev.push({type:"deal",title:"Game Day Specials",time:"During every game: 90¢ wings, $18 appetizer sampler, $14 & $20 buckets.",img:FOOTBALL_IMG});
     // One-time event (promo: images/event-bike-night-dec-7.jpg)
     if(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===7)ev.push({type:"deal",title:"Bike Night",time:"5–8 PM in the parking lot. Bike show, 75¢ wings, $14 buckets of Bud Light & Ultra.",img:BIKE_NIGHT.img});
     return ev;
