@@ -36,7 +36,7 @@ These were saved December 4 and renamed to describe each picture. When the site 
 
 ## To include in the next handover
 
-- **Create instructions for new clients to take over the site after completion.** For example: how to edit hours, menu items, prices and specials; how to swap photos; how changes go live on GitHub Pages; and who to contact for help. *(Requested by the owner, December 4.)*
+- **Done December 5: client takeover instructions** are in `OWNER_GUIDE.md` and `pdf/owner-guide.pdf` (Netlify hosting chosen by DIYSEO). The support contact is still a placeholder. Originally requested as: **Create instructions for new clients to take over the site after completion.** For example: how to edit hours, menu items, prices and specials; how to swap photos; how changes go live on GitHub Pages; and who to contact for help. *(Requested by the owner, December 4.)*
 - **Ask clarifying questions throughout** rather than guessing (owner's standing request).
 - **Save credits:** don't process or optimize the `images/` files until they're actually placed on the site.
 - **Done December 5: full-logo GIFs.** `assets/logo-lockup-flicker.gif` (medallion + lettering, transparent) and `assets/logo-full-flicker.gif` (whole original image), built by `tools/make_flame_gif.py`. Not placed on the site yet.

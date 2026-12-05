@@ -23,7 +23,8 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 | `7logo.md` | Earlier, shorter logo spec |
 | `seven_grill_logo.png` | Original full-size logo (made in Gemini) |
 | `assets/` | Website copies of the logo: full image, tab icon, home-screen icon, and `logo-mark-flicker.gif` (header medallion with the flame flickering) |
-| `pdf/` | `seven-grill-menu.pdf` and `server-playbook.pdf`, with clickable links (website, specials, schedule, call, directions, Facebook). Rebuild with `node tools/make_pdfs.js` after menu changes |
+| `OWNER_GUIDE.md` | Website owner's guide: Netlify hosting, everyday updates, domain, business email, Google Business Profile. PDF copy in `pdf/owner-guide.pdf` (rebuild with `python3 tools/make_owner_guide.py`) |
+| `pdf/` | `seven-grill-menu.pdf`, `server-playbook.pdf` and `owner-guide.pdf`, with clickable links (website, specials, schedule, call, directions, Facebook). Rebuild with `node tools/make_pdfs.js` after menu changes |
 | `tools/make_flame_gif.py` | Rebuilds the flame GIFs from the exact logo images (only the flame moves): `assets/logo-mark-flicker.gif` (medallion, used in header), `assets/logo-lockup-flicker.gif` (medallion + lettering, transparent), `assets/logo-full-flicker.gif` (whole original image) |
 | `menufront.jpeg`, `barmenu.jpeg` | Photos of the printed food and bar menus |
 | `seven_grill_website_blueprint.pdf` | Website plan |
