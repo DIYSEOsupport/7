@@ -57,11 +57,13 @@ body {{ font-family: var(--body); color: var(--ink); font-size: 10.8pt; line-hei
 .cover h1 {{ font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 54pt; line-height: .92; margin: 8px 0 14px; letter-spacing: .01em; }}
 .cover .tag {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--bronze-hi); font-size: 12pt; }}
 .cover .addr {{ margin-top: .5in; color: #bdb1b3; font-size: 10pt; letter-spacing: .04em; }}
-/* DIYSEO slogan (the image exactly as made) on a cream card so its navy line shows on the dark cover */
+/* DIYSEO logo and slogan on a cream card so its navy line shows on the dark cover */
 .cover .by {{ position: absolute; bottom: .55in; left: 50%; transform: translateX(-50%); background: #f6efd9; border-radius: 12px;
              padding: 10px 18px; display: flex; align-items: center; gap: 14px; }}
 .cover .by img:first-child {{ height: 64px; width: 64px; }}
-.cover .by img:last-child {{ height: 64px; width: auto; }}
+.cover .by .slogan {{ font-family: Inter, Helvetica, Arial, sans-serif; font-weight: 800; font-size: 19px; line-height: 1.12; letter-spacing: -.01em;
+                     text-align: left; white-space: nowrap; }}
+.cover .by .slogan span {{ display: block; }}
 
 .eyebrow {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: 10pt; color: var(--red); }}
 
@@ -128,7 +130,7 @@ blockquote strong:first-child {{ font-family: var(--util); text-transform: upper
   <h1>{title.lstrip('# ').strip()}</h1>
   <div class="tag">Run it · Update it · Grow it</div>
   <div class="addr">Seven Grill Sports Bar · Port Charlotte, FL · Seven.com</div>
-  <div class="by"><img src="{asset('diyseo-logo.png')}" alt="DIYSEO"><img src="{asset('diyseo-slogan.png')}" alt="No budget. No tech skills. No problem."></div>
+  <div class="by"><img src="{asset('diyseo-logo.png')}" alt="DIYSEO"><div class="slogan"><span style="color:#dc763a">No budget.</span><span style="color:#446386">No tech skills.</span><span style="color:#1c2d3d">No problem.</span></div></div>
 </section>
 
 <div class="runhead"><img src="{asset('logo-mark.png')}" alt=""><img src="{asset('wordmark.webp')}" alt="Seven Grill Sports Bar"><span>Owner's Guide</span></div>
@@ -146,20 +148,25 @@ out_cover.write_text(start + '<section class="cover">' + cover + '</section>' + 
 main_tpl = start + main
 out_pdf = ROOT / "pdf" / "owner-guide.pdf"
 tmp_cover, tmp_main = ROOT / "tools" / ".cover.pdf", ROOT / "tools" / ".main.pdf"
-# Page footer: DIYSEO logo and slogan left, page number centered, contact right-aligned (DIYSEO brand colors, Inter)
+# Page footer: page number centered above the red line; DIYSEO logo and slogan left, contact right-aligned (DIYSEO brand colors, Inter)
 import base64
-slogan64 = base64.b64encode((ROOT / "assets" / "diyseo-slogan.png").read_bytes()).decode()
 wide64 = base64.b64encode((ROOT / "assets" / "diyseo-logo-wide.png").read_bytes()).decode()
+# DIYSEO slogan, recreated as text so the three lines sit perfectly level
+def slogan(px):
+    st = f'display:block;font-family:Inter,Helvetica,Arial,sans-serif;font-weight:800;font-size:{px}px;line-height:1.12;letter-spacing:-.01em;white-space:nowrap;text-align:left'
+    return (f'<span style="{st}"><span style="display:block;color:#dc763a">No budget.</span>'
+            '<span style="display:block;color:#446386">No tech skills.</span>'
+            '<span style="display:block;color:#1c2d3d">No problem.</span></span>')
 footer = (
-    '<div style="width:100%;margin:0 0.7in;padding-top:6px;border-top:2px solid #E63946;display:flex;align-items:center;'
-    'gap:10px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:9.5px;color:#1c2d3d">'
+    '<div style="-webkit-print-color-adjust:exact;print-color-adjust:exact;width:100%;margin:0 0.7in;font-family:Inter,Helvetica,Arial,sans-serif;font-size:9.5px;color:#1c2d3d">'
+    '<div style="text-align:center;color:#446386;font-weight:600;padding-bottom:4px"><span class="pageNumber"></span> / <span class="totalPages"></span></div>'
+    '<div style="padding-top:6px;border-top:2px solid #E63946;display:flex;align-items:center;gap:10px">'
     f'<span style="flex:1;display:flex;align-items:center;gap:10px"><img src="data:image/png;base64,{wide64}" alt="DIYSEO" style="height:40px;width:auto">'
-    f'<img src="data:image/png;base64,{slogan64}" alt="No budget. No tech skills. No problem." style="height:40px;width:auto"></span>'
-    '<span style="color:#446386;font-weight:600"><span class="pageNumber"></span> / <span class="totalPages"></span></span>'
+    + slogan(12) + '</span>'
     '<span style="flex:1;text-align:right;line-height:1.4">'
     '<span style="font-weight:700;color:#1c2d3d">Website by <span style="color:#446386">DIY</span><span style="color:#dc763a">SEO</span></span><br>'
     '<span style="font-weight:600;color:#446386">941-500-3707</span> <span style="color:#dc763a">·</span> '
-    '<span style="font-weight:600;color:#446386">DIYSEO.support@gmail.com</span></span></div>'
+    '<span style="font-weight:600;color:#446386">DIYSEO.support@gmail.com</span></span></div></div>'
 )
 js = f"""
 const {{ chromium }} = require('playwright');
