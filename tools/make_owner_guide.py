@@ -32,6 +32,16 @@ toc = ('<nav class="toc"><div class="eyebrow">Contents</div><ol>' + "".join(
 intro = intro.replace("TOC_HERE", toc)
 
 asset = lambda f: (ROOT / "assets" / f).as_uri()
+# DIYSEO slogan drawn as SVG: every line starts at x=0 on a fixed baseline, 16 units apart,
+# so the three lines are perfectly level and evenly spaced at any size
+def slogan_svg(h):
+    w = round(h * 104 / 48, 2)
+    t = 'font-family="Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="-0.14"'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 48" width="{w}" height="{h}" role="img" '
+            f'aria-label="No budget. No tech skills. No problem." style="display:block;overflow:visible;text-rendering:geometricPrecision">'
+            f'<text {t} x="0" y="13" fill="#dc763a">No budget.</text>'
+            f'<text {t} x="0" y="29" fill="#446386">No tech skills.</text>'
+            f'<text {t} x="0" y="45" fill="#1c2d3d">No problem.</text></svg>')
 html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <title>Seven Grill Sports Bar: Website Owner's Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap">
@@ -61,9 +71,6 @@ body {{ font-family: var(--body); color: var(--ink); font-size: 10.8pt; line-hei
 .cover .by {{ position: absolute; bottom: .55in; left: 50%; transform: translateX(-50%); background: #f6efd9; border-radius: 12px;
              padding: 10px 18px; display: flex; align-items: center; gap: 14px; }}
 .cover .by img:first-child {{ height: 64px; width: 64px; }}
-.cover .by .slogan {{ font-family: Inter, Helvetica, Arial, sans-serif; font-weight: 800; font-size: 19px; line-height: 1.12; letter-spacing: -.01em;
-                     text-align: left; white-space: nowrap; }}
-.cover .by .slogan span {{ display: block; }}
 
 .eyebrow {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: 10pt; color: var(--red); }}
 
@@ -130,7 +137,7 @@ blockquote strong:first-child {{ font-family: var(--util); text-transform: upper
   <h1>{title.lstrip('# ').strip()}</h1>
   <div class="tag">Run it · Update it · Grow it</div>
   <div class="addr">Seven Grill Sports Bar · Port Charlotte, FL · Seven.com</div>
-  <div class="by"><img src="{asset('diyseo-logo.png')}" alt="DIYSEO"><div class="slogan"><span style="color:#dc763a">No budget.</span><span style="color:#446386">No tech skills.</span><span style="color:#1c2d3d">No problem.</span></div></div>
+  <div class="by"><img src="{asset('diyseo-logo.png')}" alt="DIYSEO">{slogan_svg(64)}</div>
 </section>
 
 <div class="runhead"><img src="{asset('logo-mark.png')}" alt=""><img src="{asset('wordmark.webp')}" alt="Seven Grill Sports Bar"><span>Owner's Guide</span></div>
@@ -151,18 +158,12 @@ tmp_cover, tmp_main = ROOT / "tools" / ".cover.pdf", ROOT / "tools" / ".main.pdf
 # Page footer: page number centered above the red line; DIYSEO logo and slogan left, contact right-aligned (DIYSEO brand colors, Inter)
 import base64
 wide64 = base64.b64encode((ROOT / "assets" / "diyseo-logo-wide.png").read_bytes()).decode()
-# DIYSEO slogan, recreated as text so the three lines sit perfectly level
-def slogan(px):
-    st = f'display:block;font-family:Inter,Helvetica,Arial,sans-serif;font-weight:800;font-size:{px}px;line-height:1.12;letter-spacing:-.01em;white-space:nowrap;text-align:left'
-    return (f'<span style="{st}"><span style="display:block;color:#dc763a">No budget.</span>'
-            '<span style="display:block;color:#446386">No tech skills.</span>'
-            '<span style="display:block;color:#1c2d3d">No problem.</span></span>')
 footer = (
     '<div style="-webkit-print-color-adjust:exact;print-color-adjust:exact;width:100%;margin:0 0.7in;font-family:Inter,Helvetica,Arial,sans-serif;font-size:9.5px;color:#1c2d3d">'
     '<div style="text-align:center;color:#446386;font-weight:600;padding-bottom:4px"><span class="pageNumber"></span> / <span class="totalPages"></span></div>'
     '<div style="padding-top:6px;border-top:2px solid #E63946;display:flex;align-items:center;gap:10px">'
     f'<span style="flex:1;display:flex;align-items:center;gap:10px"><img src="data:image/png;base64,{wide64}" alt="DIYSEO" style="height:40px;width:auto">'
-    + slogan(12) + '</span>'
+    + slogan_svg(40) + '</span>'
     '<span style="flex:1;text-align:right;line-height:1.4">'
     '<span style="font-weight:700;color:#1c2d3d">Website by <span style="color:#446386">DIY</span><span style="color:#dc763a">SEO</span></span><br>'
     '<span style="font-weight:600;color:#446386">941-500-3707</span> <span style="color:#dc763a">·</span> '
@@ -204,6 +205,8 @@ assert check == pages, ("page numbers moved", pages, check)
 w = pypdf.PdfWriter()
 w.append(str(tmp_cover), pages=(0, 1))
 w.append(str(tmp_main))
+w.set_page_label(0, 0, prefix="Cover")
+w.set_page_label(1, len(w.pages) - 1, style="/D", start=1)
 w.add_metadata({"/Title": "Seven Grill Sports Bar: Website Owner's Guide"})
 with open(out_pdf, "wb") as f:
     w.write(f)
