@@ -56,21 +56,22 @@ html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 * {{ box-sizing: border-box; }}
 body {{ font-family: var(--body); color: var(--ink); font-size: 10.8pt; line-height: 1.55; margin: 0; }}
 
-/* Cover: dark like the website, with the owner's full logo */
-.cover {{ page: cover; height: 10.99in; width: 8.5in; background: var(--char); color: #fff; display: flex; flex-direction: column;
-          align-items: center; justify-content: center; text-align: center; padding: 0.8in; break-after: page; position: relative; }}
+/* Cover: light and simple: the owner's logo, the title, and the DIYSEO credit */
+.cover {{ page: cover; height: 10.99in; width: 8.5in; background: var(--cream); color: var(--char); display: flex; flex-direction: column;
+          align-items: center; justify-content: center; text-align: center; padding: 0.8in 0.8in 1.8in; break-after: page; position: relative; }}
 .cover::before, .cover::after {{ content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--red-hi); }}
 .cover::before {{ top: 0; }} .cover::after {{ bottom: 0; }}
-.cover .mark {{ width: 2.6in; height: 2.6in; filter: drop-shadow(0 8px 16px rgba(0,0,0,.45)); }}
-.cover .word {{ width: 4.6in; height: auto; margin-top: .15in; filter: drop-shadow(0 6px 12px rgba(0,0,0,.45)); }}
-.cover .eyebrow {{ color: var(--red-hi); margin-top: .55in; }}
-.cover h1 {{ font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 54pt; line-height: .92; margin: 8px 0 14px; letter-spacing: .01em; }}
-.cover .tag {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--bronze-hi); font-size: 12pt; }}
-.cover .addr {{ margin-top: .5in; color: #bdb1b3; font-size: 10pt; letter-spacing: .04em; }}
-/* DIYSEO logo and slogan on a cream card so its navy line shows on the dark cover */
-.cover .by {{ position: absolute; bottom: .55in; left: 50%; transform: translateX(-50%); background: #f6efd9; border-radius: 12px;
-             padding: 10px 18px; display: flex; align-items: center; gap: 14px; }}
-.cover .by img:first-child {{ height: 64px; width: 64px; }}
+.cover .mark {{ width: 1.9in; height: 1.9in; filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }}
+.cover .word {{ width: 3.6in; height: auto; margin-top: .12in; filter: drop-shadow(0 4px 8px rgba(0,0,0,.2)); }}
+.cover h1 {{ font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 50pt; line-height: .95; margin: .6in 0 0; letter-spacing: .01em; color: var(--char); }}
+/* DIYSEO credit: logo, slogan and contact in DIYSEO brand colors and Inter */
+.cover .by {{ position: absolute; bottom: .7in; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
+             font-family: Inter, Helvetica, Arial, sans-serif; }}
+.cover .by .row {{ display: flex; align-items: center; gap: 20px; }}
+.cover .by .row img {{ height: 52px; width: auto; }}
+.cover .by .contact {{ font-size: 11pt; color: #446386; font-weight: 600; }}
+.cover .by .contact b {{ color: #1c2d3d; font-weight: 700; }}
+.cover .by .contact i {{ font-style: normal; color: #dc763a; padding: 0 6px; }}
 
 .eyebrow {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: 10pt; color: var(--red); }}
 
@@ -133,11 +134,11 @@ blockquote strong:first-child {{ font-family: var(--util); text-transform: upper
 <section class="cover">
   <img class="mark" src="{asset('logo-mark.png')}" alt="">
   <img class="word" src="{asset('wordmark.webp')}" alt="Seven Grill Sports Bar">
-  <div class="eyebrow">Your neighborhood bar, online</div>
   <h1>{title.lstrip('# ').strip()}</h1>
-  <div class="tag">Run it · Update it · Grow it</div>
-  <div class="addr">Seven Grill Sports Bar · Port Charlotte, FL · Seven.com</div>
-  <div class="by"><img src="{asset('diyseo-logo.png')}" alt="DIYSEO">{slogan_svg(64)}</div>
+  <div class="by">
+    <div class="row"><img src="{asset('diyseo-logo-wide.png')}" alt="DIYSEO">{slogan_svg(52)}</div>
+    <div class="contact"><b>Website by <span style="color:#446386">DIY</span><span style="color:#dc763a">SEO</span></b><i>·</i>941-500-3707<i>·</i>DIYSEO.support@gmail.com</div>
+  </div>
 </section>
 
 <div class="runhead"><img src="{asset('logo-mark.png')}" alt=""><img src="{asset('wordmark.webp')}" alt="Seven Grill Sports Bar"><span>Owner's Guide</span></div>
