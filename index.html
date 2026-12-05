@@ -316,6 +316,12 @@ section.alt{background:var(--bg-2)}
 .filter i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .t-sports{background:var(--red)}
 .t-deal{background:var(--fg)}
+.cal-mode{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.cal-mode button{font-family:var(--util);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;padding:.55em 1.1em;border:0;background:var(--bg);color:var(--muted);cursor:pointer}
+.cal-mode button+button{border-left:1px solid var(--line)}
+.cal-mode button[aria-pressed="true"]{background:var(--bronze);color:var(--on-bronze)}
+.ev .lg{display:inline-block;font-family:var(--util);font-weight:700;font-size:.75rem;letter-spacing:.1em;color:var(--red);margin-right:6px}
+.agenda .evs{max-height:420px;overflow-y:auto}
 .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .dow{font-family:var(--util);text-transform:uppercase;letter-spacing:.02em;font-size:clamp(.85rem,2.6vw,1.05rem);color:var(--fg);text-align:center;padding:4px 0;font-weight:600}
 .day{aspect-ratio:1/1;max-width:100%;border-radius:var(--r);border:1px solid transparent;background:var(--bg-2);color:var(--fg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--util);font-weight:600;font-size:1rem;padding:0}
@@ -465,10 +471,14 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     <div class="wrap">
       <div class="sec-head">
         <div><div class="eyebrow">On the big screens</div><h2>Games &amp; Events</h2></div>
-        <p class="note">Football weekends, weekday specials and everything in between. Pick a day to see what's on.</p>
+        <p class="note">Weekday specials, game days and events. Turn on <b>With Games</b> to see every NFL, NBA &amp; MLB game. Pick a day to see what's on.</p>
+      </div>
+      <div class="cal-mode" id="cal-mode" role="group" aria-label="Calendar view">
+        <button type="button" data-mode="regular" aria-pressed="true">Specials &amp; Events</button>
+        <button type="button" data-mode="games" aria-pressed="false">With Games</button>
       </div>
       <div class="filters" id="filters">
-        <button class="filter" aria-pressed="true" data-type="sports"><i class="t-sports"></i>Sports</button>
+        <button class="filter" aria-pressed="true" data-type="sports" id="f-sports"><i class="t-sports"></i>NFL · NBA · MLB</button>
         <button class="filter" aria-pressed="true" data-type="deal"><i class="t-deal"></i>Food Deals</button>
       </div>
       <div class="cal-wrap">
@@ -486,7 +496,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
           <div class="ph" id="cal-ph" aria-label="Photo placeholder"><span>promo-happy-hour-2-6pm.jpg</span></div>
         </div>
       </div>
-      <p class="cal-note">Shows our regular football schedule. Specific matchups vary week to week, so call 941-979-8657 to check that your game is on. <a href="schedule.html">See the full NFL, NBA &amp; MLB schedule →</a></p>
+      <p class="cal-note" id="cal-note">Specials, deals and events. Switch to <b>With Games</b> to add every NFL, NBA &amp; MLB game. Want a game that's not on? Call 941-979-8657. <a href="schedule.html">See the full NFL, NBA &amp; MLB schedule →</a></p>
       <div class="tunity-cta">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 9h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19 30v-5a5 5 0 0 1 10 0v5" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/><rect x="17" y="28" width="4" height="6" rx="1.5" fill="var(--red)"/><rect x="27" y="28" width="4" height="6" rx="1.5" fill="var(--red)"/><path d="M39 17c2.5 2.5 2.5 9.5 0 12M43 13c4.5 4.5 4.5 15.5 0 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         <div><h3>TV on mute? <span>Hear the game.</span></h3><p>Download the free Tunity app, point your phone at any of our TVs, and listen through your headphones.</p></div>
@@ -803,10 +813,38 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   var NFL=[new Date(2026,8,13),new Date(2027,0,10)];
   var CFB=[new Date(2026,7,29),new Date(2026,11,12)];
   function inRange(d,r){return d>=r[0]&&d<=r[1]}
+  /* Calendar view: "regular" = specials & events only; "games" = plus live NFL/NBA/MLB games (ESPN public feed) */
+  var CAL_MODE=store("sg-cal")==="games"?"games":"regular";
+  var GAMES={},GAME_MONTHS={};   // GAMES["2026-12-06"]=[...]; GAME_MONTHS["2026-11"]="loading"|"ok"|"err"
+  var LEAGUES=[["NFL","football/nfl"],["NBA","basketball/nba"],["MLB","baseball/mlb"]];
+  function dkey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function loadGameMonth(y,m){
+    var mk=y+"-"+m;if(GAME_MONTHS[mk])return;
+    GAME_MONTHS[mk]="loading";
+    var pad=function(n){return(n<10?"0":"")+n};
+    var range=y+pad(m+1)+"01-"+y+pad(m+1)+pad(new Date(y,m+1,0).getDate());
+    Promise.all(LEAGUES.map(function(l){
+      return fetch("https://site.api.espn.com/apis/site/v2/sports/"+l[1]+"/scoreboard?limit=1000&dates="+range)
+        .then(function(r){if(!r.ok)throw 0;return r.json()})
+        .then(function(j){return {l:l[0],ev:j.events||[]}},function(){return {l:l[0],err:true}});
+    })).then(function(res){
+      GAME_MONTHS[mk]=res.every(function(x){return x.err})?"err":"ok";
+      res.forEach(function(x){(x.ev||[]).forEach(function(ev){
+        var c=(ev.competitions||[])[0]||{},tm=(c.competitors||[]).slice().sort(function(a){return a.homeAway==="away"?-1:1});
+        if(tm.length!==2)return;
+        var st=(ev.status||{}).type||{},dt=new Date(ev.date);
+        var et=new Date(dt.toLocaleString("en-US",{timeZone:"America/New_York"}));
+        var ab=function(t){return (t.team||{}).abbreviation||(t.team||{}).shortDisplayName||""};
+        var tv=((c.broadcasts||[])[0]||{}).names||[];
+        var when=st.state==="post"?"Final "+ab(tm[0])+" "+tm[0].score+" – "+ab(tm[1])+" "+tm[1].score:st.state==="in"?"Live: "+(st.shortDetail||""):dt.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
+        var k=dkey(et);(GAMES[k]=GAMES[k]||[]).push({type:"sports",lg:x.l,t:+dt,title:ab(tm[0])+" @ "+ab(tm[1]),time:when+(tv.length&&st.state==="pre"?" · "+tv[0]:"")});
+      })});
+      Object.keys(GAMES).forEach(function(k){GAMES[k].sort(function(a,b){return a.t-b.t})});
+      renderCal();
+    });
+  }
   function eventsFor(d){
     var dow=d.getDay(),ev=[];
-    if(dow===0&&inRange(d,NFL))ev.push({type:"sports",title:"NFL Sunday",time:"1:00 PM & 4:25 PM kickoffs"});
-    if(dow===6&&inRange(d,CFB))ev.push({type:"sports",title:"College Football Saturday",time:"Games from noon to close"});
     var s=SPECIALS[dow];
     if(dow===2)ev.push({type:"deal",title:"$9.99 Nachos",time:"All day",img:SPECIALS[2].img});
     if(dow===3)ev.push({type:"deal",title:"$9.99 Burgers",time:"All day",img:SPECIALS[3].img});
@@ -815,11 +853,13 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     if(dow===0||dow===6)ev.push({type:"deal",title:"Game Day Specials",time:"During every game: 90¢ wings, $18 appetizer sampler, $14 & $20 buckets.",img:FOOTBALL_IMG});
     // One-time event (promo: images/event-bike-night-dec-7.jpg)
     if(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===7)ev.push({type:"deal",title:"Bike Night",time:"5–8 PM in the parking lot. Bike show, 75¢ wings, $14 buckets of Bud Light & Ultra.",img:BIKE_NIGHT.img});
+    if(CAL_MODE==="games")ev=ev.concat(GAMES[dkey(d)]||[]);
     return ev;
   }
   var view={y:NOW.y,m:NOW.m},sel=new Date(NOW.y,NOW.m,NOW.d),active={sports:true,deal:true};
   var COLORS={sports:"t-sports",deal:"t-deal"};
   function renderCal(){
+    if(CAL_MODE==="games")loadGameMonth(view.y,view.m);
     $("cal-dow").innerHTML=SHORT.map(function(s){return '<div class="dow">'+s+'</div>'}).join("");
     $("cal-title").textContent=MONTHS[view.m]+" "+view.y;
     var first=new Date(view.y,view.m,1),start=first.getDay(),days=new Date(view.y,view.m+1,0).getDate(),h="";
@@ -838,7 +878,10 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     var isToday=+sel===+new Date(NOW.y,NOW.m,NOW.d);
     var hrs=HOURS[sel.getDay()];
     var h='<h3>'+(isToday?'Today':DAYS[sel.getDay()])+'</h3><div class="sub">'+MONTHS[sel.getMonth()]+' '+sel.getDate()+' · Open '+fmtH(hrs[0])+' – '+fmtH(hrs[1])+'</div>';
-    if(ev.length){h+=ev.map(function(e){return '<div class="ev"><span class="bar-c '+COLORS[e.type]+'"></span><div><b>'+esc(e.title)+'</b><span>'+esc(e.time)+'</span></div></div>'}).join("")}
+    var mk=sel.getFullYear()+"-"+sel.getMonth(),gs=GAME_MONTHS[mk];
+    if(CAL_MODE==="games"&&active.sports&&gs==="loading")h+='<div class="empty">Loading NFL, NBA &amp; MLB games…</div>';
+    if(CAL_MODE==="games"&&active.sports&&gs==="err")h+='<div class="empty">Games couldn\'t load right now. See the <a href="schedule.html">Schedule</a> page or call 941-979-8657.</div>';
+    if(ev.length){h+='<div class="evs">'+ev.map(function(e){return '<div class="ev"><span class="bar-c '+COLORS[e.type]+'"></span><div><b>'+(e.lg?'<span class="lg">'+e.lg+'</span>':'')+esc(e.title)+'</b><span>'+esc(e.time)+'</span></div></div>'}).join("")+'</div>'}
     else if(!active.sports&&!active.deal){h+='<div class="empty">Turn on Sports or Food Deals to see what\'s happening.</div>'}
     else h+='<div class="empty">No games or deals posted for this day.</div>';
     $("agenda").innerHTML=h;
@@ -849,6 +892,14 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   $("cal-grid").addEventListener("click",function(e){var b=e.target.closest(".day:not(.out)");if(!b)return;sel=new Date(view.y,view.m,+b.dataset.d);renderCal()});
   $("prev").addEventListener("click",function(){view.m--;if(view.m<0){view.m=11;view.y--}renderCal()});
   $("next").addEventListener("click",function(){view.m++;if(view.m>11){view.m=0;view.y++}renderCal()});
+  function setCalMode(m){
+    CAL_MODE=m;store("sg-cal",m);
+    [].forEach.call(document.querySelectorAll("#cal-mode button"),function(b){b.setAttribute("aria-pressed",b.dataset.mode===m)});
+    $("f-sports").hidden=m!=="games";
+    if(m==="games"){loadGameMonth(view.y,view.m);if(sel.getMonth()!==view.m||sel.getFullYear()!==view.y)loadGameMonth(sel.getFullYear(),sel.getMonth())}
+    renderCal();
+  }
+  $("cal-mode").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setCalMode(b.dataset.mode)});
   $("filters").addEventListener("click",function(e){var b=e.target.closest(".filter");if(!b)return;var t=b.dataset.type;active[t]=!active[t];b.setAttribute("aria-pressed",active[t]);renderCal()});
 
   /* ---------- Hours table ---------- */
@@ -960,7 +1011,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   })();
 
   renderSpecialTabs();
-  renderFootball();renderBikeNight();renderMenu();renderCal();renderHours();renderStatus();renderTicker();initReveal();
+  renderFootball();renderBikeNight();renderMenu();setCalMode(CAL_MODE);renderHours();renderStatus();renderTicker();initReveal();
   loadScores();
   setInterval(function(){NOW=nowET();renderStatus();if(!document.hidden)loadScores();else renderTicker()},60000);
 })();
