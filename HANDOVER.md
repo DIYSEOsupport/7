@@ -147,7 +147,6 @@
    - remove the Bike Night card after Dec 7;
    - the owner's response to the owner guide PDF.
 8. **Still unknown:** the story behind the name, owner names, opening date, and Instagram and TikTok handles.
-9. **Fix `README.md`:** "Quick facts" still says 11 AM–9 PM, 7 days. It should be Fri–Sat until 10 PM.
 
 ---
 

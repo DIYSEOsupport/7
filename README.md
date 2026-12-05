@@ -32,7 +32,8 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 
 ## Quick facts
 
-- **Hours:** 11 AM – 9 PM, 7 days a week
+- **Hours:** Sun–Thu 11 AM – 9 PM, Fri–Sat 11 AM – 10 PM
+- **Happy hour:** every day, 2 – 6 PM
 - **Price range:** $10–20 per person
 - **Seating:** 130 seats plus a private room (~10)
 - **Screens:** 10 large-screen TVs
