@@ -390,6 +390,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
       <a href="#happy-hour">Happy Hour</a>
       <a href="#specials">Specials</a>
       <a href="#games">Games</a>
+      <a href="schedule.html">Schedule</a>
       <a href="#visit">Visit</a>
     </nav>
     <div class="bar-actions">
@@ -404,6 +405,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     <a href="#happy-hour">Happy Hour</a>
     <a href="#specials">Specials</a>
     <a href="#games">Games</a>
+    <a href="schedule.html">Schedule</a>
     <a href="#visit">Visit</a>
     <a class="btn btn-red" href="tel:+19419798657">Call 941-979-8657</a>
   </div>
@@ -477,7 +479,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
           <div class="ph" id="cal-ph" aria-label="Photo placeholder"><span>promo-happy-hour-2-6pm.jpg</span></div>
         </div>
       </div>
-      <p class="cal-note">Shows our regular football schedule. Specific matchups vary week to week, so call 941-979-8657 to check that your game is on.</p>
+      <p class="cal-note">Shows our regular football schedule. Specific matchups vary week to week, so call 941-979-8657 to check that your game is on. <a href="schedule.html">See the full NFL, NBA &amp; MLB schedule →</a></p>
       <div class="tunity-cta">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M20 9h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19 30v-5a5 5 0 0 1 10 0v5" fill="none" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/><rect x="17" y="28" width="4" height="6" rx="1.5" fill="var(--red)"/><rect x="27" y="28" width="4" height="6" rx="1.5" fill="var(--red)"/><path d="M39 17c2.5 2.5 2.5 9.5 0 12M43 13c4.5 4.5 4.5 15.5 0 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         <div><h3>TV on mute? <span>Hear the game.</span></h3><p>Download the free Tunity app, point your phone at any of our TVs, and listen through your headphones.</p></div>
@@ -802,7 +804,8 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     if(dow===2)ev.push({type:"deal",title:"$9.99 Nachos",time:"All day",img:SPECIALS[2].img});
     if(dow===3)ev.push({type:"deal",title:"$9.99 Burgers",time:"All day",img:SPECIALS[3].img});
     if(dow===4)ev.push({type:"deal",title:"$9.99 Quesadilla",time:"All day, dine-in only",img:SPECIALS[4].img});
-    if((dow===0&&inRange(d,NFL))||(dow===6&&inRange(d,CFB)))ev.push({type:"deal",title:"Game Day Specials",time:"During every game: 90¢ wings, $18 appetizer sampler, $14 & $20 buckets.",img:FOOTBALL_IMG});
+    // Every weekend is a game day for now; the full NFL/NBA/MLB schedule is on schedule.html
+    if(dow===0||dow===6)ev.push({type:"deal",title:"Game Day Specials",time:"During every game: 90¢ wings, $18 appetizer sampler, $14 & $20 buckets.",img:FOOTBALL_IMG});
     // One-time event (promo: images/event-bike-night-dec-7.jpg)
     if(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===7)ev.push({type:"deal",title:"Bike Night",time:"5–8 PM in the parking lot. Bike show, 75¢ wings, $14 buckets of Bud Light & Ultra.",img:BIKE_NIGHT.img});
     return ev;

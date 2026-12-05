@@ -8,6 +8,7 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 |---|---|
 | `index.html` | The main website. Open it in a browser to view. |
 | `server_cheat_sheet.html` | Server Playbook, a quick reference for staff |
+| `schedule.html` | Game Schedule page (Schedule tab): NFL, NBA and MLB games for today + 7 days, live from ESPN's free public feed (no key) |
 
 ## Brand and content
 
