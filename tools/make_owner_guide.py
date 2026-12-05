@@ -1,7 +1,7 @@
-"""Build pdf/owner-guide.pdf from OWNER_GUIDE.md, styled like the website (links stay clickable).
+"""Build pdf/owner-guide.pdf and the webpage owner-guide.html from OWNER_GUIDE.md, styled like the website.
 
 Needs: pip install markdown pypdf   (and Playwright, which this machine already has)
-Run from the repo root:  python3 tools/make_owner_guide.py
+Run from the repo root:  python3 tools/make_owner_guide.py   (add --web-only to rebuild just the webpage)
 """
 import json
 import pathlib
@@ -145,6 +145,88 @@ blockquote strong:first-child {{ font-family: var(--util); text-transform: upper
 <div class="intro">{intro}</div>
 {rest}
 </body></html>"""
+
+# ---------------------------------------------------------------------------------------------
+# Webpage version: owner-guide.html at the repo root, same look as the PDF, for reading online.
+# Animated logos for both brands, clickable phone and email, contents that jump to each section.
+import sys
+style = html.split("<style>", 1)[1].split("</style>", 1)[0]
+style = style.split("/* Running header", 1)[0]
+style = re.sub(r"@page[^}]*\}\s*", "", style)                      # print-only page rules
+style = style.replace("break-before: page;", "")
+web_css = style + """
+/* Webpage layout */
+html {{ scroll-behavior: smooth; }}
+body {{ background: var(--cream); font-size: 17px; }}
+.cover {{ height: auto; min-height: 100vh; width: auto; padding: 56px 24px 40px; }}
+.cover .mark {{ width: 170px; height: 170px; }}
+.cover .word {{ width: min(340px, 80vw); }}
+.cover .mid {{ padding: 40px 0; }}
+.cover h1 {{ font-size: clamp(30px, 7vw, 48px); }}
+.cover .by .row {{ flex-wrap: wrap; justify-content: center; }}
+.cover .by .row img {{ height: 120px; width: 120px; }}
+.cover .by .contact {{ font-size: 16px; }}
+.cover .start {{ margin-top: 26px; font-family: var(--util); text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: 14px; color: var(--red); border: 0; }}
+.dlink, .cover .by .contact a {{ color: #446386; border: 0; font-weight: 600; white-space: nowrap; }}
+a[href^="tel:"], a[href^="mailto:"] {{ white-space: nowrap; }}
+main {{ max-width: 860px; margin: 0 auto; padding: 32px 22px 24px; background: var(--card); }}
+h2 {{ font-size: 34px; margin-top: 56px; scroll-margin-top: 16px; }}
+h2 .sec-num {{ font-size: 40px; }}
+h3 {{ font-size: 16px; }}
+table {{ display: block; overflow-x: auto; font-size: 15px; }}
+code {{ font-size: .88em; overflow-wrap: anywhere; }}
+pre {{ font-size: 14px; }}
+.toc {{ margin-top: 22px; }}
+.toc-t {{ font-size: 16px; }}
+.toc-n {{ font-size: 20px; width: 40px; }}
+.toc-dots, .toc-p {{ display: none; }}
+.toc a {{ padding: 8px 2px; }}
+.top {{ display: block; text-align: right; margin-top: 10px; font-family: var(--util); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; border: 0; }}
+.site-foot {{ max-width: 860px; margin: 0 auto 40px; padding: 18px 22px; border-top: 3px solid var(--red-hi); background: var(--card);
+             display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-family: Inter, Helvetica, Arial, sans-serif; }}
+.site-foot .brand {{ display: flex; align-items: center; gap: 14px; }}
+.site-foot .brand img {{ width: 96px; height: 96px; }}
+.site-foot .contact {{ text-align: right; font-size: 15px; line-height: 1.8; }}
+.site-foot .contact i {{ font-style: normal; color: #dc763a; padding: 0 6px; }}
+@media (max-width: 600px) {{ .site-foot {{ justify-content: center; text-align: center; }} .site-foot .contact {{ text-align: center; }} }}
+""".replace("{{", "{").replace("}}", "}")
+web_intro = re.sub(r'<span class="toc-dots"></span><span class="toc-p">\{PAGE_\d+\}</span>', "", intro)
+web_rest = re.sub(r"(<h2 id=\"s\d+\">)", r'<a class="top" href="#contents">Back to contents ↑</a>\1', rest)
+web_rest = web_rest.replace('<a class="top" href="#contents">Back to contents ↑</a>', "", 1) + '<a class="top" href="#contents">Back to contents ↑</a>'
+web_intro = web_intro.replace('<nav class="toc">', '<nav class="toc" id="contents">', 1)
+contact = ('<a class="dlink" href="tel:+19415003707">941-500-3707</a><i>·</i>'
+           '<a class="dlink" href="mailto:DIYSEO.support@gmail.com">DIYSEO.support@gmail.com</a>')
+web = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seven Grill Sports Bar: Website Owner's Guide</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&family=Inter:wght@600;800&display=swap">
+<style>{web_css}</style></head><body>
+<!-- Built by tools/make_owner_guide.py from OWNER_GUIDE.md. Edit the guide there, then rerun the script. -->
+<header class="cover">
+  <img class="mark" src="assets/logo-mark-flicker.gif" alt="">
+  <img class="word" src="assets/wordmark.webp" alt="Seven Grill Sports Bar">
+  <div class="mid"><h1>{title.lstrip('# ').strip()}</h1></div>
+  <div class="by">
+    <div class="row"><img src="assets/diyseo-logo-small.gif" alt="DIYSEO">{slogan_svg(72)}</div>
+    <div class="contact">{contact}</div>
+  </div>
+  <a class="start" href="#contents">Start reading ↓</a>
+</header>
+<main><div class="intro">{web_intro}</div>
+{web_rest}</main>
+<footer class="site-foot">
+  <div class="brand"><img src="assets/diyseo-logo-small.gif" alt="DIYSEO">{slogan_svg(56)}</div>
+  <div class="contact">{contact}</div>
+</footer>
+</body></html>
+"""
+(ROOT / "owner-guide.html").write_text(web, encoding="utf-8")
+print("wrote owner-guide.html")
+if "--web-only" in sys.argv:
+    sys.exit()
 
 # The cover is printed on its own (no page footer), then joined to the rest
 start, _, after = html.partition('<section class="cover">')

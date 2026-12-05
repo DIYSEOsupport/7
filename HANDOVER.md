@@ -56,6 +56,7 @@
 | File | What it is |
 |---|---|
 | `index.html`, `schedule.html`, `server_cheat_sheet.html` | The three pages |
+| `owner-guide.html` | Owner's guide as a webpage (built from `OWNER_GUIDE.md`, don't edit by hand) |
 | `admin/index.html`, `admin/config.yml` | Manager login and its settings |
 | `content/` | Editable content (see section 2) |
 | `assets/site-text.js` | Applies the editable wording and business info. `NAP0` holds the defaults written into the pages. |
@@ -68,14 +69,15 @@
 | `wordmark.webp` | "SEVEN GRILL / SPORTS BAR" lettering |
 | `logo-full.jpg` | Whole logo: footer, link previews |
 | `favicon.png`, `apple-touch-icon.png` | Browser tab and phone home-screen icons |
-| `diyseo-logo-wide.png` | DIYSEO logo with a transparent background, used in the owner guide. It is an exact copy of `form-header-logo.png` from the DIYSEOsupport/intake-form repo. |
+| `diyseo-logo-small.gif` | Animated DIYSEO logo (spinning arrow) on the owner guide webpage |
+| `diyseo-logo-wide.png` | DIYSEO logo with a transparent background, used in the owner guide PDF. It is an exact copy of `form-header-logo.png` from the DIYSEOsupport/intake-form repo. |
 
 ### Tools (`tools/`)
 | File | What it does |
 |---|---|
 | `build_text.js` | Rebuilds `content/text/*.json` from the pages. **Run it after any change to page text in code.** Edits made at `/admin` are kept, and any edit whose original text is gone is listed. |
 | `make_pdfs.js` | Rebuilds the menu and Server Playbook PDFs |
-| `make_owner_guide.py` | Rebuilds `pdf/owner-guide.pdf` from `OWNER_GUIDE.md` |
+| `make_owner_guide.py` | Rebuilds `pdf/owner-guide.pdf` and `owner-guide.html` from `OWNER_GUIDE.md` |
 | `make_flame_gif.py` | Rebuilds the flame GIFs from `seven_grill_logo.png`, `logo-mark.png`, `wordmark.webp` and `flame-mask.png` |
 
 ### Documents
@@ -125,11 +127,12 @@
 
 **Guide wording rules:** the business pays for everything. Recommend only paid plans, and never suggest free options, but don't say in the guide who pays. Netlify Pro was chosen.
 
-**Later:** a coded webpage version of the guide.
-- Keep the same look.
-- Use the animated GIF logos for both brands: `assets/logo-mark-flicker.gif` and the DIYSEO spinning-arrow `logo-small.gif` from Drive.
-- Make the phone and email clickable links.
-- Don't link the DIYSEO website, because it's changing.
+**Webpage version (built December 5):** `owner-guide.html` at the repo root, made by the same script from `OWNER_GUIDE.md`. Add `--web-only` to rebuild just the webpage.
+- It keeps the PDF look: a full-screen cream cover with the same layout, a linked table of contents, and "Back to contents" after each section.
+- It uses the animated logos for both brands: `assets/logo-mark-flicker.gif` and `assets/diyseo-logo-small.gif` (the DIYSEO spinning arrow, an exact copy of `logo-small.gif` from Drive).
+- The phone and email are clickable on the cover and in the footer. There is no DIYSEO website link.
+- It works on phones, and it's marked `noindex` so Google won't list it.
+- Once `main` is merged and live, it will be at `/owner-guide.html`.
 
 ---
 
