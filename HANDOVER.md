@@ -90,6 +90,7 @@
 | `seven_grill_logo_spec.md` | Current logo spec (colors, typography, web guide) |
 | `seven_grill_logo.png` | Master logo: the owner's original, with only the Gemini watermark covered |
 | `images/` | Owner photos and promo images (section 6) |
+| `archive/` | History only: the old project log, the earlier site code and the original website plan (section 7) |
 
 ---
 
@@ -172,19 +173,19 @@ There is also an original line-art logo (a circle with a crossed knife and fork,
 
 ---
 
-## 7. Suggested for deletion or archiving
+## 7. Cleanup (deleted and archived files)
 
 Everything stays in git history, so anything removed can be restored.
 
 ### Deleted December 5 (owner approved)
 `assets/diyseo-logo.png`, `menufront.jpeg`, `barmenu.jpeg`, `7logo.md` and `NOTES_NEXT_HANDOVER.md`. They're still in git history if ever needed. Start a new notes file when there's something to save for the next handover.
 
-### Archive (move to an `archive/` folder: history only, not needed to run the site)
-| File | Why |
+### Archived December 5 (moved to `archive/`)
+| File | What it is |
 |---|---|
-| `SESSION_UPDATES.md` | March 2026 log. It lists about 20 files that aren't in this repo, and its placeholders are now in section 5. |
-| `seven_sports_bar_grille_code.md` (76 KB) | Older version of the site code, kept only for reference |
-| `seven_grill_website_blueprint.pdf` | Original website plan. The site has moved past it. |
+| `archive/SESSION_UPDATES.md` | March 2026 log. It lists about 20 files that aren't in this repo, and its placeholders are now in section 5. |
+| `archive/seven_sports_bar_grille_code.md` | Older version of the site code |
+| `archive/seven_grill_website_blueprint.pdf` | Original website plan |
 
 ### Keep, but note
 | File | Why |
