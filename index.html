@@ -95,6 +95,8 @@ header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgrou
 .bar-actions{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:16px}
 .brand-mark{height:104px;width:104px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .brand-word{height:124px;width:auto;max-width:100%;min-width:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.brand-mark image{will-change:filter}
+@media (prefers-reduced-motion:reduce){.brand-mark image{filter:none}}
 header.site .brand{min-width:0;gap:20px}
 nav.links{grid-column:1/-1;justify-content:center;padding-left:124px;border-top:1px solid var(--line);padding-top:4px}
 @media (max-width:860px){.brand-mark{height:60px;width:60px}.brand-word{height:72px}header.site .brand{gap:10px}}
@@ -382,7 +384,29 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Seven Grill Sports Bar home">
-      <img class="brand-mark" src="assets/logo-mark.png" alt="" width="256" height="256">
+      <svg class="brand-mark" viewBox="0 0 256 256" width="256" height="256" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- Flicker for the logo's own flame: moves and brightens only the red enamel pixels (flame-mask.png) -->
+          <filter id="flame-flicker" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed="7" result="n">
+              <animate attributeName="baseFrequency" dur="2.6s" repeatCount="indefinite" values="0.035 0.09;0.045 0.13;0.03 0.08;0.04 0.11;0.035 0.09"/>
+            </feTurbulence>
+            <feColorMatrix in="n" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 1" result="n1"/>
+            <feImage href="assets/flame-mask.png" x="0" y="0" width="256" height="256" preserveAspectRatio="none" result="m"/>
+            <feComposite in="n1" in2="m" operator="in" result="nm"/>
+            <feFlood flood-color="rgb(128,128,128)" result="g"/>
+            <feComposite in="nm" in2="g" operator="over" result="d"/>
+            <feDisplacementMap in="SourceGraphic" in2="d" scale="7" xChannelSelector="R" yChannelSelector="G" result="moved"/>
+            <feComponentTransfer in="moved" result="hot">
+              <feFuncR type="linear" slope="1.4"><animate attributeName="slope" dur="1.7s" repeatCount="indefinite" values="1.2;1.75;1.35;1.95;1.25;1.6;1.2"/></feFuncR>
+              <feFuncG type="linear" slope="1.15"><animate attributeName="slope" dur="1.7s" repeatCount="indefinite" values="1.05;1.45;1.15;1.6;1.1;1.35;1.05"/></feFuncG>
+            </feComponentTransfer>
+            <feComposite in="hot" in2="m" operator="in" result="hotm"/>
+            <feComposite in="hotm" in2="moved" operator="over"/>
+          </filter>
+        </defs>
+        <image href="assets/logo-mark.png" width="256" height="256" filter="url(#flame-flicker)"/>
+      </svg>
       <img class="brand-word" src="assets/wordmark.webp" alt="Seven Grill Sports Bar" width="1540" height="615">
     </a>
     <nav class="links" aria-label="Main">
