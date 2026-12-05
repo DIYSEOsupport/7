@@ -107,7 +107,7 @@ main{padding-block:clamp(32px,6vw,64px)}
 .fine{color:var(--muted);font-size:.85rem;margin-top:24px}
 footer{border-top:1px solid var(--line);padding-block:32px}
 .foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.9rem}
-.foot img{height:96px;width:auto;border-radius:4px;display:block}
+.foot-brand{display:flex;align-items:center;gap:12px;text-decoration:none}.foot-mark{height:72px;width:72px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}.foot-word{height:80px;width:auto;max-width:100%;min-width:0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}@media (max-width:400px){.foot-mark{height:56px;width:56px}.foot-word{height:62px}}
 </style>
 </head>
 <body>
@@ -156,7 +156,13 @@ footer{border-top:1px solid var(--line);padding-block:32px}
 
 <footer>
   <div class="wrap foot">
-    <a href="index.html" aria-label="Seven Grill Sports Bar home"><img src="assets/logo-full.jpg" alt="Seven Grill Sports Bar" width="1148" height="928"></a>
+    <a class="foot-brand" href="index.html" aria-label="Seven Grill Sports Bar home">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/logo-mark.png">
+        <img class="foot-mark" src="assets/logo-mark-flicker.gif" alt="" width="256" height="256">
+      </picture>
+      <img class="foot-word" src="assets/wordmark.webp" alt="Seven Grill Sports Bar" width="1540" height="615">
+    </a>
     <span>1100 El Jobean Rd Unit 128, Port Charlotte, FL 33948 · <span class="num">941-979-8657</span></span>
   </div>
 </footer>
