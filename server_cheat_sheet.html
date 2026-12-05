@@ -297,6 +297,13 @@
   .specials-strip { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 8px 28px; background: #fff5f5; border-bottom: 1px solid #f0d0d3; font-size: 11px; color: #333; }
   .specials-strip b { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #CC1F2D; margin-right: 4px; }
   .specials-strip small { color: #888; }
+  .header-logo, .foot-logo { display: flex; align-items: center; gap: 8px; flex: none; }
+  .header-logo img:first-child { height: 58px; width: 58px; }
+  .header-logo img:last-child { height: 62px; width: auto; }
+  .sheet-header { gap: 18px; }
+  .header-left { flex: 1; min-width: 0; }
+  .foot-logo img:first-child { height: 30px; width: 30px; }
+  .foot-logo img:last-child { height: 32px; width: auto; }
   .sheet a { color: inherit; text-decoration: none; }
   .link-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; padding: 8px 16px; border-top: 1px solid #e5e5e5; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 11px; }
   .link-strip a { color: #CC1F2D; text-decoration: underline; }
@@ -331,8 +338,9 @@
 
 <div class="sheet">
   <div class="sheet-header">
+    <div class="header-logo"><img src="assets/logo-mark.png" alt="" width="256" height="256"><img src="assets/wordmark.webp" alt="Seven Grill Sports Bar" width="1540" height="615"></div>
     <div class="header-left">
-      <h1>Seven Grill — Server Playbook</h1>
+      <h1>Server Playbook</h1>
       <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Grill+Sports+Bar+1100+El+Jobean+Rd+Unit+128+Port+Charlotte+FL+33948">1100 El Jobean Rd · Port Charlotte</a> · <a href="tel:+19419798657">941-979-8657</a> · Sun–Thu 11 AM–9 PM · Fri–Sat 11 AM–10 PM</p>
     </div>
     <div class="goal-badge">
@@ -572,7 +580,7 @@
     </div>
     <div class="footer-divider"></div>
     <div class="footer-stat">
-      <div class="stat-num" style="font-size:14px; color:#888;">Seven Grill Sports Bar</div>
+      <div class="foot-logo"><img src="assets/logo-mark.png" alt="" width="256" height="256"><img src="assets/wordmark.webp" alt="Seven Grill Sports Bar" width="1540" height="615"></div>
       <div class="stat-label">1100 El Jobean Rd · 941-979-8657</div>
     </div>
   </div>

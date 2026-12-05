@@ -250,6 +250,8 @@ section.alt{background:var(--bg-2)}
 .paper-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;background:var(--bg);border-bottom:3px double var(--bronze)}
 .paper-brand{display:flex;align-items:center;gap:14px;min-width:0}
 .paper-brand svg{width:56px;height:56px;flex:none}
+.paper-mark{height:76px;width:76px;flex:none}.paper-word{height:84px;width:auto;flex:none}
+@media (max-width:600px){.paper-mark{height:52px;width:52px}.paper-word{height:58px}.paper-brand{flex-wrap:wrap}}
 .paper-brand .brand-name{background-image:linear-gradient(180deg,#A8794A 0%,#7A5030 50%,#5C3A1F 58%,#8E6238 100%);font-size:clamp(1.5rem,4vw,2rem)}
 .paper-brand address a{color:inherit;text-decoration:underline;text-decoration-color:var(--bronze);text-underline-offset:2px}
 .paper-brand address{font-style:normal;font-family:var(--util);font-weight:600;letter-spacing:.04em;color:var(--muted);font-size:.9rem;margin-top:6px}
@@ -589,7 +591,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
 <div class="paper" id="paper" role="dialog" aria-modal="true" aria-labelledby="paper-title" hidden>
   <div class="paper-sheet">
     <div class="paper-top">
-      <div class="paper-brand"><img class="brand-logo" src="assets/logo-full.jpg" alt="" width="1148" height="928"><div><span class="brand-name sr-only" id="paper-title">Seven Grill Sports Bar</span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Grill+Sports+Bar+1100+El+Jobean+Rd+Unit+128+Port+Charlotte+FL+33948" target="_blank" rel="noopener">1100 El Jobean Rd Unit 128, Port Charlotte, FL 33948</a> · <a class="num" href="tel:+19419798657">941-979-8657</a></address></div></div>
+      <div class="paper-brand"><img class="paper-mark" src="assets/logo-mark.png" alt="" width="256" height="256"><img class="paper-word" src="assets/wordmark.webp" alt="" width="1540" height="615"><div><span class="brand-name sr-only" id="paper-title">Seven Grill Sports Bar</span><address><a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Grill+Sports+Bar+1100+El+Jobean+Rd+Unit+128+Port+Charlotte+FL+33948" target="_blank" rel="noopener">1100 El Jobean Rd Unit 128, Port Charlotte, FL 33948</a> · <a class="num" href="tel:+19419798657">941-979-8657</a></address></div></div>
       <div class="paper-actions">
         <a class="btn" href="pdf/seven-grill-menu.pdf" download>Download PDF</a>
         <button class="btn" type="button" id="paper-print">Print</button>
