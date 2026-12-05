@@ -1,6 +1,10 @@
-# Seven Grill Sports Bar: Website Owner's Guide
+# Website Owner's Guide
 
-This guide is for the owner of Seven Grill Sports Bar. You don't need to know any code. It covers:
+Your website is how Port Charlotte finds its spot. This guide walks you through running it: putting it online, keeping the menu and specials fresh, and getting your own web address. No code, no tech talk, just the steps.
+
+> **About the examples.** This guide uses **Seven.com** as a stand-in for your web address. Wherever you see it, use the address you actually buy.
+
+**What's inside:**
 
 1. What you're getting
 2. The accounts you'll own
@@ -47,14 +51,14 @@ Your website is a small set of files plus a **manager login** at `/admin`, where
 
 ## 2. The accounts you'll own
 
-Everything below should be **in the bar's name, with the bar's email, paid with the bar's card**, so the business owns and controls its website. Your web person doesn't hold any of these accounts or pay for any of them. Save every username and password in one safe place (a password manager, or a notebook kept at the office).
+Everything below should be **in the bar's name, with the bar's email**, so the business always owns and controls its website. Save every username and password in one safe place (a password manager, or a notebook kept at the office).
 
 | Account | What it does | Cost |
 |---|---|---|
 | **GitHub** ([github.com](https://github.com)) | Stores your website files, keeps a history of every change, and is how you and your managers sign in at `/admin`. Each manager makes their own GitHub account. | Included |
 | **Netlify** ([netlify.com](https://www.netlify.com)) | Puts your website on the internet, republishes it each time you save a change, and runs the sign-in for the manager login. | **Pro plan**, about $20 a month (see section 4) |
-| **Domain registrar** | Where you buy your web address, like sevengrillsportsbar.com. | About $10–$20 a year for a .com |
-| **Email provider** (optional) | Email on your domain, like info@sevengrillsportsbar.com. | A few dollars a month per mailbox (section 9) |
+| **Domain registrar** | Where you buy your web address, like Seven.com. | About $10–$20 a year for a .com |
+| **Email provider** (optional) | Email on your domain, like info@Seven.com. | A few dollars a month per mailbox (section 9) |
 | **Google Business Profile** ([business.google.com](https://business.google.com)) | Your listing on Google Search and Maps. | Included with Google |
 
 **Tip:** use the bar's main email, **SevenGrillPortCharlotte@gmail.com**, for all of these accounts, and turn on two-step verification wherever it's offered.
@@ -135,7 +139,7 @@ From now on, **every change you publish at `/admin` (or save in GitHub) goes liv
 
 ## 4. Netlify plan: which one and what to watch
 
-**Recommendation: the Pro plan (about $20 a month).** It's the plan for businesses: 5,000 credits a month (about 330 publishes), and extra credits can be bought so the site never pauses. Pro is billed per team member, so keep the bar's account as the only member unless you choose to add someone. Managers don't need Netlify seats: they sign in at `/admin` with GitHub.
+**Recommendation: the Pro plan (about $20 a month).** It's the plan for businesses: 5,000 credits a month (about 330 publishes), and extra credits can be added so the site never pauses. Managers don't need their own Netlify accounts: they sign in at `/admin` with GitHub.
 
 Netlify plans give you a monthly allowance of **credits**. Visitors and updates both use credits. The numbers below are from [Netlify's pricing page](https://www.netlify.com/pricing/) and [how credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/); check those pages for current figures.
 
@@ -162,7 +166,7 @@ Everything below is done with forms at your website's **`/admin`** page, on a ph
 
 ### How to edit, every time
 
-1. Go to your website address with **/admin** on the end, for example **sevengrill.netlify.app/admin** (later, **yourdomain.com/admin**). Bookmark it.
+1. Go to your website address with **/admin** on the end, for example **sevengrill.netlify.app/admin** (later, **Seven.com/admin**). Bookmark it.
 2. Tap **Sign In with GitHub** and approve. (The first time, GitHub asks you to allow the editor; tap **Authorize**.)
 3. Pick an area:
    - **Website content:** **Opening hours**, **Happy Hour**, **Weekly & Game Day Specials**, **Events**, **Menu** or **Photos**.
@@ -289,13 +293,13 @@ Note: rolling back changes what visitors see, but the forms at `/admin` still sh
 
 ### Pick a name
 
-- Short, easy to say, easy to spell: for example **sevengrillsportsbar.com** or **sevengrillpc.com**.
+- Short, easy to say, easy to spell: for example **Seven.com**.
 - Get a **.com** if you can. It's what customers type by habit.
 - Avoid hyphens and odd spellings.
 
 ### Where to buy
 
-**Recommended: buy it in Netlify**, on the bar's account, so the domain, hosting and HTTPS are on one bill and renew together. Other registrars work too; a .com is usually about $10–$20 a year.
+**Recommended: buy it in Netlify**, so the domain, hosting and the padlock (HTTPS) are managed in one place and renew together. Other registrars work too; a .com is usually about $10–$20 a year.
 
 - **Netlify** itself. **Easiest**, because it connects automatically with no settings to type. Buy it under **Domains** in Netlify.
 - **Cloudflare** ([cloudflare.com](https://www.cloudflare.com/products/registrar/)): sells domains at cost.
@@ -317,7 +321,7 @@ Note: rolling back changes what visitors see, but the forms at `/admin` still sh
 
 **If you bought it somewhere else:**
 
-1. In Netlify, open your site, then **Domain management**, then **Add a domain**. Type your domain (for example `sevengrillsportsbar.com`) and confirm.
+1. In Netlify, open your site, then **Domain management**, then **Add a domain**. Type your domain (for example `Seven.com`) and confirm.
 2. Netlify asks how to connect it. Pick **one** option.
 
 **Option A (recommended): let Netlify handle it ("Netlify DNS")**
@@ -348,7 +352,7 @@ Netlify adds a security certificate (HTTPS) automatically once your domain is co
 
 ## 9. Business email on your domain
 
-Customers trust **info@sevengrillsportsbar.com** more than a Gmail address. **Recommended: Google Workspace**, since the bar already uses Gmail.
+Customers trust **info@Seven.com** more than a Gmail address. **Recommended: Google Workspace**, since the bar already uses Gmail.
 
 | Option | What you get | Cost |
 |---|---|---|
@@ -379,7 +383,7 @@ This is what people see when they search "Seven Grill" or "sports bar near me" o
    - **Website:** your new domain (or the Netlify address until you have one)
    - **Hours:** exactly the same as on the website
    - **Phone:** 941-979-8657
-   - **Menu:** link to your website menu, for example `yourdomain.com/#menu`
+   - **Menu:** link to your website menu, for example `Seven.com/#menu`
    - **Categories:** "Sports bar" first, then "Bar & grill"
    - **Photos:** food, drinks, the bar, the TVs, the outside sign
 5. **Post your specials** (Nacho Tuesday, Game Day Specials, events) as Google **Posts** each week.
@@ -395,7 +399,7 @@ Also add your website address to your **Facebook page**.
 A few links still point to the old test address (**diyseosupport.github.io/7**). Your web person will update them, or you can:
 
 1. In GitHub, open each of these files: `index.html`, `schedule.html`, `server_cheat_sheet.html`.
-2. Search for `diyseosupport.github.io/7` and replace each one with your domain, for example `sevengrillsportsbar.com`.
+2. Search for `diyseosupport.github.io/7` and replace each one with your domain, for example `Seven.com`.
 3. Re-save both PDFs (section 5, "Updating the PDFs") so their links use the new address.
 4. Ask your web person to turn off the old test site.
 
