@@ -8,8 +8,9 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 |---|---|
 | `index.html` | The main website. It loads its menu and specials from `content/`, so view it through the live site or a local web server (`python3 -m http.server`), not by double-clicking the file. |
 | `server_cheat_sheet.html` | Server Playbook, a quick reference for staff |
-| `admin/` | Manager login at `/admin` (Sveltia CMS). Managers sign in with GitHub and edit hours, Happy Hour, specials, Game Day, events, the menu and photos. Settings in `admin/config.yml`; setup steps in `OWNER_GUIDE.md` section 3, Step 5 |
+| `admin/` | Manager login at `/admin` (Sveltia CMS). Managers sign in with GitHub and edit hours, Happy Hour, specials, Game Day, events, the menu, photos, business info and all page wording. Saves are drafts with a Netlify deploy preview until published. Settings in `admin/config.yml`; setup steps in `OWNER_GUIDE.md` section 3, Step 5 |
 | `content/` | The site's editable content as JSON (`hours`, `happy-hour`, `specials`, `events`, `menu`, `photos`). The pages read these on load; `/admin` saves to them |
+| `content/business.json`, `content/text/` | Business info (name, address, phone, Facebook) and every other piece of page wording, applied by `assets/site-text.js`. Empty or missing = the original wording in the page. After changing page text in code, run `node tools/build_text.js` to refresh the wording lists (edits are kept) |
 | `schedule.html` | Game Schedule page (Schedule tab): NFL, NBA and MLB games for today + 7 days, live from ESPN's free public feed (no key) |
 
 ## Brand and content

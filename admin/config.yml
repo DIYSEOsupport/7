@@ -13,6 +13,12 @@ backend:
 logo_url: /assets/logo-mark.png
 locale: en
 
+# Safeguard: each save becomes a draft with its own preview copy of the site.
+# Check the preview, then press Publish. Nothing reaches the live site until then.
+publish_mode:
+  type: preview
+  direct_publish: false
+
 media_folder: images
 public_folder: /images
 
@@ -462,3 +468,223 @@ collections:
             fields:
               - { label: "Photo", name: photo, widget: image, required: false }
               - { label: "Placeholder text", name: label, widget: string, required: false }
+
+  - name: business
+    label: "Business info"
+    description: "Name, address, phone and Facebook. Change them once here and every page, link and the Server Playbook update."
+    editor: { preview: false }
+    files:
+      - name: business
+        label: "Name, address & phone"
+        file: content/business.json
+        format: json
+        fields:
+          - { label: "Business name", name: name, widget: string, pattern: ['^[^<>]{2,80}$', "2 to 80 characters, no < or > signs."], hint: "Used in page titles and text. The logo image itself doesn't change." }
+          - { label: "Street address", name: street, widget: string, pattern: ['^[^<>]{3,80}$', "Enter the street address."], hint: "e.g. 1100 El Jobean Rd" }
+          - { label: "Unit / suite", name: unit, widget: string, required: false, pattern: ['^[^<>]{0,30}$', "Keep it short, e.g. Unit 128."], hint: "e.g. Unit 128. Leave empty if there isn't one." }
+          - { label: "City", name: city, widget: string, pattern: ['^[A-Za-z .''-]{2,40}$', "Letters only, e.g. Port Charlotte."] }
+          - { label: "State", name: state, widget: string, pattern: ['^[A-Z]{2}$', "Two capital letters, e.g. FL."] }
+          - { label: "ZIP code", name: zip, widget: string, pattern: ['^[0-9]{5}$', "Five digits, e.g. 33948."] }
+          - { label: "Phone", name: phone, widget: string, pattern: ['^[0-9]{3}-[0-9]{3}-[0-9]{4}$', "Use this format: 941-979-8657"], hint: "Tap-to-call buttons update too." }
+          - { label: "Facebook page link", name: facebook, widget: string, pattern: ['^https://(www\.)?facebook\.com/.+', "Paste the full link, starting with https://www.facebook.com/"] }
+
+  - name: wording
+    label: "Page wording"
+    description: "Every word on the site. Each piece shows its original wording; empty a field to go back to it."
+    editor: { preview: false }
+    files:
+      - name: shared
+        label: "Header, footer & shared messages (all pages)"
+        file: content/text/shared.json
+        format: json
+        fields:
+          - { label: "Page", name: page, widget: hidden }
+          - label: "Sections"
+            name: sections
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Section", name: name, widget: string, readonly: true }
+              - label: "Text"
+                name: items
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                collapsed: true
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Original wording", name: original, widget: string, readonly: true }
+                  - label: "Wording"
+                    name: text
+                    widget: text
+                    required: false
+                    pattern: ['^[^<>]{0,600}$', "Use at most 600 characters, with no < or > signs."]
+                    hint: "Change the words here. Leave it empty to go back to the original wording."
+          - label: "Messages the page shows at certain times"
+            name: messages
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Original wording", name: original, widget: string, readonly: true }
+              - label: "Wording"
+                name: text
+                widget: text
+                required: false
+                pattern: ['^[^<>]{0,600}$', "Use at most 600 characters, with no < or > signs."]
+                hint: "Words in {curly brackets} are filled in by the site (a time, a day, a league). Keep them. Leave empty for the original wording."
+
+      - name: home
+        label: "Home page"
+        file: content/text/home.json
+        format: json
+        fields:
+          - { label: "Page", name: page, widget: hidden }
+          - label: "Sections"
+            name: sections
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Section", name: name, widget: string, readonly: true }
+              - label: "Text"
+                name: items
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                collapsed: true
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Original wording", name: original, widget: string, readonly: true }
+                  - label: "Wording"
+                    name: text
+                    widget: text
+                    required: false
+                    pattern: ['^[^<>]{0,600}$', "Use at most 600 characters, with no < or > signs."]
+                    hint: "Change the words here. Leave it empty to go back to the original wording."
+          - label: "Messages the page shows at certain times"
+            name: messages
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Original wording", name: original, widget: string, readonly: true }
+              - label: "Wording"
+                name: text
+                widget: text
+                required: false
+                pattern: ['^[^<>]{0,600}$', "Use at most 600 characters, with no < or > signs."]
+                hint: "Words in {curly brackets} are filled in by the site (a time, a day, a league). Keep them. Leave empty for the original wording."
+
+      - name: schedule
+        label: "Schedule page"
+        file: content/text/schedule.json
+        format: json
+        fields:
+          - { label: "Page", name: page, widget: hidden }
+          - label: "Sections"
+            name: sections
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Section", name: name, widget: string, readonly: true }
+              - label: "Text"
+                name: items
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                collapsed: true
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Original wording", name: original, widget: string, readonly: true }
+                  - label: "Wording"
+                    name: text
+                    widget: text
+                    required: false
+                    pattern: ['^[^<>]{0,600}$', "Use at most 600 characters, with no < or > signs."]
+                    hint: "Change the words here. Leave it empty to go back to the original wording."
+          - label: "Messages the page shows at certain times"
+            name: messages
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Original wording", name: original, widget: string, readonly: true }
+              - label: "Wording"
+                name: text
+                widget: text
+                required: false
+                pattern: ['^[^<>]{0,600}$', "Use at most 600 characters, with no < or > signs."]
+                hint: "Words in {curly brackets} are filled in by the site (a time, a day, a league). Keep them. Leave empty for the original wording."
+
+      - name: playbook
+        label: "Server Playbook"
+        file: content/text/playbook.json
+        format: json
+        fields:
+          - { label: "Page", name: page, widget: hidden }
+          - label: "Sections"
+            name: sections
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Section", name: name, widget: string, readonly: true }
+              - label: "Text"
+                name: items
+                widget: list
+                allow_add: false
+                allow_remove: false
+                allow_reorder: false
+                collapsed: true
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Original wording", name: original, widget: string, readonly: true }
+                  - label: "Wording"
+                    name: text
+                    widget: text
+                    required: false
+                    pattern: ['^[^<>]{0,600}$', "Use at most 600 characters, with no < or > signs."]
+                    hint: "Change the words here. Leave it empty to go back to the original wording."
+          - label: "Messages the page shows at certain times"
+            name: messages
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            collapsed: true
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Original wording", name: original, widget: string, readonly: true }
+              - label: "Wording"
+                name: text
+                widget: text
+                required: false
+                pattern: ['^[^<>]{0,600}$', "Use at most 600 characters, with no < or > signs."]
+                hint: "Words in {curly brackets} are filled in by the site (a time, a day, a league). Keep them. Leave empty for the original wording."

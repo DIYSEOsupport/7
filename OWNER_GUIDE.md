@@ -52,7 +52,7 @@ Everything below should be **in your name, with your email**, so you always cont
 | Account | What it does | Cost |
 |---|---|---|
 | **GitHub** ([github.com](https://github.com)) | Stores your website files, keeps a history of every change, and is how you and your managers sign in at `/admin`. Each manager makes their own free account. | Free |
-| **Netlify** ([netlify.com](https://www.netlify.com)) | Puts your website on the internet, republishes it each time you save a change, and runs the sign-in for the manager login. | Personal plan recommended, about $9 a month (see section 4) |
+| **Netlify** ([netlify.com](https://www.netlify.com)) | Puts your website on the internet, republishes it each time you save a change, and runs the sign-in for the manager login. | **Pro plan**, about $20 a month (see section 4) |
 | **Domain registrar** | Where you buy your web address, like sevengrillsportsbar.com. | About $10–$20 a year for a .com |
 | **Email provider** (optional) | Email on your domain, like info@sevengrillsportsbar.com. | Free (forwarding) to a few dollars a month per mailbox |
 | **Google Business Profile** ([business.google.com](https://business.google.com)) | Your listing on Google Search and Maps. | Free |
@@ -76,7 +76,7 @@ Your web person will do most of this with you on delivery day. It takes about 15
 
 1. Go to [netlify.com](https://www.netlify.com) and click **Sign up**.
 2. Choose **Sign up with GitHub** and approve the request. This links the two accounts.
-3. Pick the **Personal** plan (recommended, see section 4). You can start on Free and upgrade later.
+3. Pick the **Pro** plan (recommended for a business, see section 4).
 
 ### Step 3: Connect the website to Netlify
 
@@ -125,28 +125,33 @@ Your web person changes one line in `admin/config.yml`, `repo: OWNER/REPO`, to y
 
 To take someone's access away (for example when a manager leaves), go back to **Collaborators** and tap **Remove** next to their name. Every change keeps the name of who made it.
 
-From now on, **every change saved, at `/admin` or in GitHub, is published by Netlify automatically**, usually within a minute.
+**E. Make sure draft previews are on**
+
+In Netlify, open **Project configuration**, then **Build & deploy**, then **Deploy Previews**, and check it's set to build previews for pull requests (this is the default). That's what makes the private preview copy of each draft.
+
+From now on, **every change you publish at `/admin` (or save in GitHub) goes live automatically**, usually within a minute.
 
 ---
 
 ## 4. Netlify plan: which one and what to watch
 
-**Recommendation: the Personal plan (about $9 a month).** Every save at `/admin` republishes the site, and the Free plan only covers about 20 saves a month before the site pauses. Personal gives more room and lets you buy extra credits, so the site never goes down.
+**Recommendation: the Pro plan (about $20 a month).** It's the plan for businesses: 5,000 credits a month (about 330 publishes), room for more than one team member (the owner, and your web person if you like), and extra credits can be bought so the site never pauses. The Free plan only covers about 20 publishes a month.
 
 Netlify plans give you a monthly allowance of **credits**. Visitors and updates both use credits. The numbers below are from [Netlify's pricing page](https://www.netlify.com/pricing/) and [how credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/); check those pages for current figures.
 
 | | Uses |
 |---|---|
-| Monthly allowance (Free plan) | **300 credits** |
+| Monthly allowance | **5,000 credits** on Pro (300 on Free) |
 | Each time you publish a change | **15 credits** |
 | Each GB of visitor traffic | **20 credits** |
 | Rolling back to an earlier version | Free |
 
 **What that means for you:**
 
-- A first visit to your site downloads a little under 1 MB, so visitors use very few credits. **Saves** are what add up: 300 credits ÷ 15 = about **20 saves a month** on Free.
-- **Group your changes.** Make all of a section's edits, then tap **Save** once, instead of saving after every small change: each save is a publish.
-- On the Free plan, running out **pauses** the site until next month (visitors see "Site not available"). On Personal, turn on extra credits (auto-recharge, if offered) so this can't happen.
+- A first visit to your site downloads a little under 1 MB, so visitors use very few credits. **Publishes** are what add up: 5,000 ÷ 15 = about **330 a month** on Pro.
+- **Group your changes.** Make the week's edits, check the preview, then publish once. Each publish uses credits.
+- The preview copies made for drafts (section 5) may use credits too; the **Usage** page shows it.
+- If a plan runs out of credits, Netlify **pauses** the site (visitors see "Site not available"). On Pro, turn on extra credits (auto-recharge, if offered) so this can't happen.
 - Check your usage now and then: Netlify, then **Team** (or **Billing**), then **Usage**.
 
 ---
@@ -159,11 +164,16 @@ Everything below is done with forms at your website's **`/admin`** page, on a ph
 
 1. Go to your website address with **/admin** on the end, for example **sevengrill.netlify.app/admin** (later, **yourdomain.com/admin**). Bookmark it.
 2. Tap **Sign In with GitHub** and approve. (The first time, GitHub asks you to allow the editor; tap **Authorize**.)
-3. Under **Website content**, tap the section you want: **Opening hours**, **Happy Hour**, **Weekly & Game Day Specials**, **Events**, **Menu** or **Photos**.
+3. Pick an area:
+   - **Website content:** **Opening hours**, **Happy Hour**, **Weekly & Game Day Specials**, **Events**, **Menu** or **Photos**.
+   - **Business info:** name, address, phone and Facebook link.
+   - **Page wording:** every other word on the site, page by page.
 4. Change what you need in the form.
-5. Tap **Save**. The site republishes itself; wait about a minute, then refresh your website to check.
+5. Tap **Save**. This saves a **draft**. The live site doesn't change yet.
+6. Wait a minute or two, then open the draft's **preview** (the editor shows a preview link once it's ready). This is a private copy of the whole site with your change in it.
+7. If it looks right, tap **Publish**. The live site updates in about a minute. If it doesn't look right, keep editing and save again, or delete the draft.
 
-> **Can't break it.** The forms only let you change words, prices, times and photos, and every save is kept in the history. If something looks wrong, see section 6.
+> **The safety net.** Nothing reaches the live site until you press **Publish**, and you see it in the preview first. The forms check what you type (a phone number must look like 941-979-8657, a ZIP code must be 5 digits, and so on). Every published change is kept in the history and can be undone in seconds (section 6).
 
 ### Opening hours
 
@@ -218,9 +228,28 @@ Every photo spot on the site shows a grey box with a label until a photo is adde
 
 To go back to the grey box, clear the photo field and save. Photos from a phone can be large; the site works best with photos under about 1 MB.
 
-### Phone number and address
+### Business info (name, address, phone)
 
-These aren't in the forms because they almost never change. Ask your web person, or in GitHub search the files for `941-979-8657` **and** `19419798657` (the tap-to-call version) and change every match in `index.html`, `schedule.html` and `server_cheat_sheet.html`.
+Open **Business info**, then **Name, address & phone**. Change it **once** here and it updates everywhere: all pages, the tap-to-call buttons, the **Get Directions** links (they search Google Maps for the new address), the footer and the Server Playbook.
+
+- **Phone** must be written like `941-979-8657`.
+- **Unit / suite** can be left empty if the new place doesn't have one.
+- **Business name** changes the name in page titles and text. The logo images stay as they are; ask your web person for new logo files.
+- After a move, also update Google (section 10), Facebook and the PDFs.
+
+### Any other wording
+
+Open **Page wording** and pick a page: **Header, footer & shared messages** (used on every page), **Home page**, **Schedule page** or **Server Playbook**.
+
+- Each page is split into sections in the order they appear (for example **Top of page**, **Menu section**, **Visit Us**). Tap a section to see its text.
+- Every piece shows the **Original wording** (grey, can't be changed) above the **Wording** box you edit.
+- **To go back to the original, empty the Wording box** and save. The site then shows the original wording again.
+- Some sentences are split into pieces around bold words or links (for example "Turn on", **Game Days**, "to see every game"). Edit each piece; they're shown in order.
+- **Messages the page shows at certain times** are things like "Open now · until {time}" or "No {league} games this day." The words in **{curly brackets}** are filled in by the site. Keep them.
+- **Hidden labels** are read aloud to blind visitors and describe images to Google. Keep them short and accurate.
+- The phone number and address inside sentences update from **Business info**, so you don't need to change them here.
+
+What isn't in the forms: the logo images, colors and layout, and the names of weekdays and months. Ask your web person for those.
 
 ### Updating the PDFs
 
@@ -236,16 +265,21 @@ The links inside the PDF still work when you save it this way. For the Server Pl
 
 ## 6. Fixing a mistake
 
-Nothing you do here is permanent. Two ways to undo:
+Nothing you do here is permanent. Ways to undo, from smallest to biggest:
+
+**Before you publish:** in the editor, use **Revert changes** (in the ⋮ menu at the top of the form) to throw away unsaved edits, or delete the draft. The live site never saw it.
+
+**One piece of wording:** empty its **Wording** box and publish. The original wording comes back.
+
 
 **Quickest: roll back in Netlify (free, about 30 seconds)**
 
 1. In Netlify, open your site and go to **Deploys**.
 2. Tap the last version that looked right (the list shows dates and your commit notes).
 3. Tap **Publish deploy**. Your site goes back to that version right away.
-4. Then make the fix at `/admin` and save, or ask your web person.
+4. Then make the fix at `/admin` and publish it, or ask your web person.
 
-Note: rolling back changes what visitors see, but the forms at `/admin` still show your latest save. The next save publishes everything as it is in the forms.
+Note: rolling back changes what visitors see, but the forms at `/admin` still show your latest publish. The next publish sends everything as it is in the forms, so fix the mistake there too.
 
 **In GitHub:** every file has a **History** button showing each change and who made it. Your web person can restore any earlier version.
 
@@ -382,8 +416,8 @@ You never need to touch these:
 ## 13. Handover checklist
 
 - [ ] GitHub account created and website transferred to it
-- [ ] Netlify account created (Personal plan), site connected, name set (sevengrill.netlify.app)
-- [ ] Manager login turned on (section 3, Step 5) and tested: sign in at `/admin`, change something small, save, check the site
+- [ ] Netlify account created (Pro plan), site connected, name set (sevengrill.netlify.app), **Deploy Previews** turned on (the default)
+- [ ] Manager login turned on (section 3, Step 5) and tested: sign in at `/admin`, change something small, save, open the preview, publish, check the site
 - [ ] Each manager added as a GitHub collaborator and able to sign in
 - [ ] Site checked on a phone and a computer
 - [ ] Domain bought in the bar's name, auto-renew on

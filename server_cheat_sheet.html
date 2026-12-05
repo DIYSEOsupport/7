@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="playbook">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html.st-wait body{visibility:hidden}</style><script>document.documentElement.classList.add("st-wait");setTimeout(function(){document.documentElement.classList.remove("st-wait")},1500)</script>
 <title>Seven Grill — Server Playbook</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;600&display=swap');
@@ -334,21 +335,21 @@
 </head>
 <body>
 
-<div class="print-note">Print on cardstock · Laminate · Post in kitchen and server station</div>
+<div class="print-note" data-section="Print notes">Print on cardstock · Laminate · Post in kitchen and server station</div>
 
 <div class="sheet">
-  <div class="sheet-header">
+  <div class="sheet-header" data-section="Top of sheet">
     <div class="header-logo"><img src="assets/logo-mark.png" alt="" width="256" height="256"><img src="assets/wordmark.webp" alt="Seven Grill Sports Bar" width="1540" height="615"></div>
     <div class="header-left">
       <h1>Server Playbook</h1>
-      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Grill+Sports+Bar+1100+El+Jobean+Rd+Unit+128+Port+Charlotte+FL+33948">1100 El Jobean Rd · Port Charlotte</a> · <a href="tel:+19419798657">941-979-8657</a> · <span id="pb-hours">Sun–Thu 11 AM–9 PM · Fri–Sat 11 AM–10 PM</span></p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Grill+Sports+Bar+1100+El+Jobean+Rd+Unit+128+Port+Charlotte+FL+33948">1100 El Jobean Rd · Port Charlotte</a> · <a href="tel:+19419798657">941-979-8657</a> · <span id="pb-hours" data-notext>Sun–Thu 11 AM–9 PM · Fri–Sat 11 AM–10 PM</span></p>
     </div>
     <div class="goal-badge">
       TONIGHT'S GOAL<br>$__ AVG CHECK
     </div>
   </div>
 
-  <div class="specials-strip" id="specials-strip">
+  <div class="specials-strip" id="specials-strip" data-notext>
     <div><b>Happy Hour</b> Daily 2–6 PM · $1 off drafts &amp; wells · $3 off buckets</div>
     <div><b>Tue</b> $9.99 Nachos</div>
     <div><b>Wed</b> $9.99 Burgers</div>
@@ -359,7 +360,7 @@
   <div class="sheet-body">
 
     <!-- Column 1: Greeting + Drink Upgrade -->
-    <div class="column">
+    <div class="column" data-section="Column 1: First Greeting &amp; Drink Upgrade">
       <div class="col-header">
         <div class="col-num">1</div>
         <div>
@@ -408,7 +409,7 @@
     </div>
 
     <!-- Column 2: Food + Second Round -->
-    <div class="column">
+    <div class="column" data-section="Column 2: Food Add-Ons &amp; Second Round">
       <div class="col-header">
         <div class="col-num">3</div>
         <div>
@@ -468,7 +469,7 @@
     </div>
 
     <!-- Column 3: Check Drop + Reminders -->
-    <div class="column">
+    <div class="column" data-section="Column 3: Check Drop &amp; Handling Pushback &amp; Quick Reminders">
       <div class="col-header">
         <div class="col-num">5</div>
         <div>
@@ -544,7 +545,7 @@
 
   </div>
 
-  <div class="link-strip">
+  <div class="link-strip" data-section="Links strip">
     <a href="https://diyseosupport.github.io/7/">Website</a>
     <a href="https://diyseosupport.github.io/7/#specials">Specials</a>
     <a href="https://diyseosupport.github.io/7/#menu">Menu</a>
@@ -553,7 +554,7 @@
     <a href="https://www.google.com/maps/search/?api=1&amp;query=Seven+Grill+Sports+Bar+1100+El+Jobean+Rd+Unit+128+Port+Charlotte+FL+33948">Directions</a>
   </div>
 
-  <div class="sheet-footer">
+  <div class="sheet-footer" data-section="Bottom of sheet">
     <div class="footer-stat">
       <div class="stat-num">$35</div>
       <div class="stat-label">Off-peak target</div>
@@ -586,21 +587,23 @@
   </div>
 </div>
 
-<div class="print-note">⚠️ Fill in tonight's avg check goal before each shift · Post in kitchen + server station</div>
+<div class="print-note" data-section="Print notes">⚠️ Fill in tonight's avg check goal before each shift · Post in kitchen + server station</div>
 
+<script src="assets/site-text.js"></script>
 <script>
 // The specials strip is rebuilt from content/*.json (edited at /admin); the text above is the fallback.
 (function(){
+  var T=(window.SITE&&SITE.T)||function(s){return s};
   function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function fmt(v){var m=/^(\d{1,2}):(\d{2})/.exec(v||"");if(!m)return "";var h=+m[1]%24,ap=h>=12?"PM":"AM";return (h%12||12)+(m[2]!=="00"?":"+m[2]:"")+" "+ap}
   var J=function(f){return fetch("content/"+f+".json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()})};
-  Promise.all([J("happy-hour"),J("specials")]).then(function(x){
+  Promise.all([J("happy-hour"),J("specials"),window.SITE&&SITE.ready]).then(function(x){
     var hh=x[0],sp=x[1],a=fmt(hh.start),b=fmt(hh.end);
     if(a.slice(-2)===b.slice(-2))a=a.slice(0,-3);
-    var h='<div><b>Happy Hour</b> '+esc(hh.days_label)+' '+esc(a+"–"+b)+' · '+(hh.deals||[]).map(function(d){return esc(d.amount+" "+d.label)}).join(" · ")+'</div>';
+    var h='<div><b>'+esc(T("Happy Hour"))+'</b> '+esc(hh.days_label)+' '+esc(a+"–"+b)+' · '+(hh.deals||[]).map(function(d){return esc(d.amount+" "+d.label)}).join(" · ")+'</div>';
     (sp.weekly||[]).forEach(function(w){h+='<div><b>'+esc((w.day||"").slice(0,3))+'</b> '+esc(w.calendar_title||w.price)+(w.calendar_note&&w.calendar_note!=="All day"?' <small>('+esc(w.calendar_note)+')</small>':'')+'</div>'});
     var g=sp.game_day||{},items=(g.food||[]).concat(g.drinks||[]);
-    if(items.length)h+='<div><b>Every game</b> '+items.map(function(i){return esc(i.price+" "+i.name)}).join(" · ")+'</div>';
+    if(items.length)h+='<div><b>'+esc(T("Every game"))+'</b> '+items.map(function(i){return esc(i.price+" "+i.name)}).join(" · ")+'</div>';
     document.getElementById("specials-strip").innerHTML=h;
   }).catch(function(){});
   // Footer hours, grouping days with the same times (e.g. "Sun–Thu 11 AM–9 PM")
