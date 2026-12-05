@@ -399,7 +399,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span></button>
     </div>
   </div>
-  <div class="ticker" role="region" aria-label="Today's special and Happy Hour"><div class="ticker-track" id="ticker-track"></div></div>
+  <div class="ticker" role="region" aria-label="Today's special, Happy Hour and live scores"><div class="ticker-track" id="ticker-track"></div></div>
   <div class="wrap mnav" id="mnav" hidden>
     <a href="#menu">Menu</a>
     <a href="#happy-hour">Happy Hour</a>
@@ -860,14 +860,42 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   window.addEventListener("resize",function(){if(window.innerWidth>860)setNav(false)});
 
   /* ---------- Ticker ---------- */
+  /* ---------- Live scores for the ticker (ESPN public feed, same as schedule.html) ---------- */
+  var SCORES=[];
+  function loadScores(){
+    var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    var day=p.year+p.month+p.day;
+    var L=[["NFL","football/nfl"],["NBA","basketball/nba"],["MLB","baseball/mlb"]];
+    Promise.all(L.map(function(l){
+      return fetch("https://site.api.espn.com/apis/site/v2/sports/"+l[1]+"/scoreboard?dates="+day).then(function(r){return r.ok?r.json():{events:[]}}).then(function(j){
+        return (j.events||[]).map(function(ev){
+          var c=(ev.competitions||[])[0]||{},st=(ev.status||{}).type||{};
+          var tm=(c.competitors||[]).slice().sort(function(a){return a.homeAway==="away"?-1:1});
+          if(tm.length!==2)return null;
+          var tv=((c.broadcasts||[])[0]||{}).names||[];
+          var ab=function(x){return esc((x.team||{}).abbreviation||(x.team||{}).shortDisplayName||"")};
+          var sc=function(x){var t=ab(x)+" "+esc(x.score);return x.winner?"<b>"+t+"</b>":t};
+          if(st.state==="in")return {o:0,t:+new Date(ev.date),l:l[0]+" Live",live:true,h:sc(tm[0])+" – "+sc(tm[1])+" · "+esc(st.shortDetail||"")};
+          if(st.state==="post")return {o:2,t:+new Date(ev.date),l:l[0]+" Final",h:sc(tm[0])+" – "+sc(tm[1])};
+          return {o:1,t:+new Date(ev.date),l:l[0]+" "+new Date(ev.date).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}),h:ab(tm[0])+" @ "+ab(tm[1])+(tv.length?" · "+esc(tv[0]):"")};
+        }).filter(Boolean);
+      }).catch(function(){return []});
+    })).then(function(all){
+      // Live games first, then upcoming, then finals; at most 10 so the ticker stays readable
+      SCORES=[].concat.apply([],all).sort(function(a,b){return a.o-b.o||a.t-b.t}).slice(0,10);
+      renderTicker();
+    });
+  }
+
   function renderTicker(){
     var hrs=HOURS[NOW.dow],open=NOW.h>=hrs[0]&&NOW.h<hrs[1],hhNow=open&&NOW.h>=14&&NOW.h<18;
     var nd=nextSpecialDay(),sp=SPECIALS[nd],items=[{l:nd===NOW.dow?"Today":SHORT[nd],t:"<b>"+esc(sp.price)+"</b> "+esc(sp.t)}];
     if(hhNow)items.push({l:"Live now",live:true,t:"Happy Hour until 6 PM"});
     else items.push({l:"Happy Hour",t:"Today 2–6 PM"});
+    SCORES.forEach(function(g){items.push({l:g.l,live:g.live,t:g.h})});
     var one=items.map(function(i){return '<span class="tk"><span class="lbl'+(i.live?' live':'')+'">'+i.l+'</span>'+i.t+'</span>'}).join("");
     // 7 hidden copies so 1–3 short items still fill a desktop screen; track scrolls one copy (1/8) per loop, ~5s per item
-    var tr=$("ticker-track");tr.innerHTML=one+'<span aria-hidden="true" style="display:inline-flex">'+one.repeat(7)+'</span>';
+    var tr=$("ticker-track");if(tr.dataset.one===one)return;tr.dataset.one=one;tr.innerHTML=one+'<span aria-hidden="true" style="display:inline-flex">'+one.repeat(7)+'</span>';
     tr.style.animationDuration=items.length*5+"s";
   }
 
@@ -926,7 +954,8 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
 
   renderSpecialTabs();
   renderFootball();renderBikeNight();renderMenu();renderCal();renderHours();renderStatus();renderTicker();initReveal();
-  setInterval(function(){NOW=nowET();renderStatus();renderTicker()},60000);
+  loadScores();
+  setInterval(function(){NOW=nowET();renderStatus();if(!document.hidden)loadScores();else renderTicker()},60000);
 })();
 </script>
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
