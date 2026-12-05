@@ -57,6 +57,11 @@ body {{ font-family: var(--body); color: var(--ink); font-size: 10.8pt; line-hei
 .cover h1 {{ font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 54pt; line-height: .92; margin: 8px 0 14px; letter-spacing: .01em; }}
 .cover .tag {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: var(--bronze-hi); font-size: 12pt; }}
 .cover .addr {{ margin-top: .5in; color: #bdb1b3; font-size: 10pt; letter-spacing: .04em; }}
+/* DIYSEO slogan (the image exactly as made) on a cream card so its navy line shows on the dark cover */
+.cover .by {{ position: absolute; bottom: .55in; left: 50%; transform: translateX(-50%); background: #f6efd9; border-radius: 12px;
+             padding: 10px 18px; display: flex; align-items: center; gap: 14px; }}
+.cover .by img:first-child {{ height: 64px; width: 64px; }}
+.cover .by img:last-child {{ height: 64px; width: auto; }}
 
 .eyebrow {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: 10pt; color: var(--red); }}
 
@@ -123,6 +128,7 @@ blockquote strong:first-child {{ font-family: var(--util); text-transform: upper
   <h1>{title.lstrip('# ').strip()}</h1>
   <div class="tag">Run it · Update it · Grow it</div>
   <div class="addr">Seven Grill Sports Bar · Port Charlotte, FL · Seven.com</div>
+  <div class="by"><img src="{asset('diyseo-logo.png')}" alt="DIYSEO"><img src="{asset('diyseo-slogan.png')}" alt="No budget. No tech skills. No problem."></div>
 </section>
 
 <div class="runhead"><img src="{asset('logo-mark.png')}" alt=""><img src="{asset('wordmark.webp')}" alt="Seven Grill Sports Bar"><span>Owner's Guide</span></div>
@@ -143,13 +149,14 @@ tmp_cover, tmp_main = ROOT / "tools" / ".cover.pdf", ROOT / "tools" / ".main.pdf
 # Page footer: guide name, DIYSEO logo, slogan and contact (DIYSEO brand colors), page number
 import base64
 logo64 = base64.b64encode((ROOT / "assets" / "diyseo-logo.png").read_bytes()).decode()
+slogan64 = base64.b64encode((ROOT / "assets" / "diyseo-slogan.png").read_bytes()).decode()
 footer = (
     '<div style="width:100%;margin:0 0.7in;padding-top:6px;border-top:2px solid #E63946;display:flex;align-items:center;'
     'justify-content:space-between;gap:10px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:9.5px;color:#1c2d3d">'
     '<span style="flex:1;text-transform:uppercase;letter-spacing:.1em;color:#5F5557">Owner\'s Guide</span>'
     f'<span style="display:flex;align-items:center;gap:6px"><img src="data:image/png;base64,{logo64}" style="height:44px;width:44px">'
-    '<span style="line-height:1.35"><b style="color:#dc763a">No budget.</b> <b style="color:#446386">No tech skills.</b> <b style="color:#1c2d3d">No problem.</b><br>'
-    'Website by DIYSEO · 941-500-3707 · DIYSEO.support@gmail.com</span></span>'
+    f'<img src="data:image/png;base64,{slogan64}" alt="No budget. No tech skills. No problem." style="height:40px;width:auto">'
+    '<span style="line-height:1.35">Website by DIYSEO<br>941-500-3707 · DIYSEO.support@gmail.com</span></span>'
     '<span style="flex:1;text-align:right;color:#5F5557"><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
 )
 js = f"""
