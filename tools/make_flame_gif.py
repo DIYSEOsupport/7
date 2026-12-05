@@ -15,7 +15,6 @@ import numpy as np
 from PIL import Image
 
 FRAMES, MS = 54, 45                     # 54 frames x 45 ms = ~2.4 s seamless loop
-MATTE = (0x1C, 0x1C, 0x1C)              # header background, used for the soft round edge
 
 src = np.asarray(Image.open("assets/logo-mark.png").convert("RGBA")).astype(np.float32)
 red = np.asarray(Image.open("assets/flame-mask.png").convert("RGBA"))[..., 3]   # red enamel only
@@ -97,9 +96,8 @@ for i in range(FRAMES):
     frames.append(np.clip(out, 0, 255))
 
 def flatten(f):
-    a = f[..., 3:4] / 255
-    rgb = f[..., :3] * a + np.array(MATTE, np.float32) * (1 - a)
-    return Image.fromarray(rgb.astype(np.uint8)), f[..., 3] < 128
+    # Transparent background: no matte color, so the edge has no dark ring on any background
+    return Image.fromarray(f[..., :3].astype(np.uint8)), f[..., 3] < 128
 
 # One shared palette (255 colors + 1 transparent) so the still parts never shimmer
 flat = [flatten(f) for f in frames]
