@@ -19,8 +19,17 @@ body = markdown.markdown(md, extensions=["tables", "fenced_code", "sane_lists"])
 # "## 5. Making everyday updates" -> big number + heading, like the site's section heads
 body = re.sub(r"<h2>(\d+)\. (.*?)</h2>",
               lambda m: f'<h2><span class="sec-num">{int(m.group(1)):02d}</span><span>{m.group(2)}</span></h2>', body)
-# The intro (everything before the first section) sits on the cover's facing page
+# Each section gets an id so the table of contents can link to it
+body = re.sub(r'<h2><span class="sec-num">(\d+)</span>', lambda m: f'<h2 id="s{int(m.group(1))}"><span class="sec-num">{m.group(1)}</span>', body)
+sections = re.findall(r'<h2 id="s(\d+)"><span class="sec-num">\d+</span><span>(.*?)</span></h2>', body)
+# The intro (everything before the first section) shares page 1 with the table of contents
 intro, _, rest = body.partition('<hr />')
+# Swap the plain "What's inside" list for a linked table of contents with page numbers (filled in below)
+intro = re.sub(r"<p><strong>What's inside:</strong></p>\s*<ol>.*?</ol>", "TOC_HERE", intro, flags=re.S)
+toc = ('<nav class="toc"><div class="eyebrow">Contents</div><ol>' + "".join(
+    f'<li><a href="#s{n}"><span class="toc-n">{int(n):02d}</span><span class="toc-t">{t}</span>'
+    f'<span class="toc-dots"></span><span class="toc-p">{{PAGE_{n}}}</span></a></li>' for n, t in sections) + '</ol></nav>')
+intro = intro.replace("TOC_HERE", toc)
 
 asset = lambda f: (ROOT / "assets" / f).as_uri()
 html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -53,14 +62,24 @@ body {{ font-family: var(--body); color: var(--ink); font-size: 10.8pt; line-hei
 
 /* Intro page */
 .intro h1 {{ display: none; }}
-.intro > p:first-of-type {{ font-size: 13pt; line-height: 1.5; }}
-.intro ol {{ columns: 2; column-gap: 28px; padding-left: 1.4em; font-family: var(--util); font-weight: 600; font-size: 11.5pt; text-transform: uppercase; letter-spacing: .04em; }}
+.intro > p:first-of-type {{ font-size: 12pt; line-height: 1.45; margin-top: 0; }}
+.intro-unused ol {{ columns: 2; column-gap: 28px; padding-left: 1.4em; font-family: var(--util); font-weight: 600; font-size: 11.5pt; text-transform: uppercase; letter-spacing: .04em; }}
 .intro ol li {{ margin: 3px 0; break-inside: avoid; }}
 .intro ol li::marker {{ color: var(--red); }}
 
+/* Table of contents */
+.toc {{ margin: 14px 0 4px; }}
+.toc ol {{ list-style: none; margin: 8px 0 0; padding: 0; border-top: 2px solid var(--bronze); }}
+.toc li {{ border-bottom: 1px solid var(--line); margin: 0; }}
+.toc a {{ display: flex; align-items: baseline; gap: 10px; padding: 3px 2px; border: 0; color: var(--ink); font-weight: 600; }}
+.toc-n {{ font-family: var(--display); font-weight: 900; color: var(--red); font-size: 13pt; width: 30px; }}
+.toc-t {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .05em; font-size: 11.5pt; }}
+.toc-dots {{ flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }}
+.toc-p {{ font-family: var(--util); font-weight: 700; color: var(--bronze); font-size: 11.5pt; min-width: 22px; text-align: right; }}
+
 /* Section heads, like the site's: big number, uppercase display type, bronze rule */
 h2 {{ font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 25pt; line-height: .95; letter-spacing: .01em;
-      margin: 30px 0 10px; padding-bottom: 8px; border-bottom: 3px solid var(--bronze); display: flex; align-items: baseline; gap: 12px; break-after: avoid; }}
+      margin: 0 0 10px; padding-bottom: 8px; border-bottom: 3px solid var(--bronze); display: flex; align-items: baseline; gap: 12px; break-after: avoid; break-before: page; }}
 h2 .sec-num {{ color: var(--red); font-size: 30pt; }}
 h3 {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; font-size: 12.5pt; color: var(--red);
       margin: 18px 0 4px; break-after: avoid; }}
@@ -90,8 +109,8 @@ blockquote p {{ margin: 0; }}
 blockquote strong:first-child {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .08em; color: var(--red); }}
 
 /* Running header on every page after the cover */
-.runhead {{ display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--char); border-bottom: 4px solid var(--red-hi);
-            border-radius: 8px; margin-bottom: 18px; }}
+.runhead {{ display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: var(--char); border-bottom: 4px solid var(--red-hi);
+            border-radius: 8px; margin-bottom: 12px; }}
 .runhead img:first-child {{ height: 52px; width: 52px; }}
 .runhead img:nth-child(2) {{ height: 56px; width: auto; }}
 .runhead span {{ margin-left: auto; color: var(--bronze-hi); font-family: var(--util); text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: 10pt; }}
@@ -118,7 +137,7 @@ end = "</body></html>"
 out_cover = ROOT / "tools" / ".owner-guide-cover.html"
 out_html = ROOT / "tools" / ".owner-guide.html"
 out_cover.write_text(start + '<section class="cover">' + cover + '</section>' + end, encoding="utf-8")
-out_html.write_text(start + main, encoding="utf-8")
+main_tpl = start + main
 out_pdf = ROOT / "pdf" / "owner-guide.pdf"
 tmp_cover, tmp_main = ROOT / "tools" / ".cover.pdf", ROOT / "tools" / ".main.pdf"
 # Page footer: guide name, DIYSEO logo, slogan and contact (DIYSEO brand colors), page number
@@ -130,7 +149,7 @@ footer = (
     '<span style="flex:1;text-transform:uppercase;letter-spacing:.1em;color:#5F5557">Owner\'s Guide</span>'
     f'<span style="display:flex;align-items:center;gap:6px"><img src="data:image/png;base64,{logo64}" style="height:44px;width:44px">'
     '<span style="line-height:1.35"><b style="color:#dc763a">No budget.</b> <b style="color:#446386">No tech skills.</b> <b style="color:#1c2d3d">No problem.</b><br>'
-    'Website by DIYSEO · diyseosupport.gumroad.com · DIYSEO.support@gmail.com</span></span>'
+    'Website by DIYSEO · DIYSEO.support@gmail.com</span></span>'
     '<span style="flex:1;text-align:right;color:#5F5557"><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
 )
 js = f"""
@@ -147,8 +166,25 @@ const {{ chromium }} = require('playwright');
 }})();
 """
 js = js.replace("FOOTER", json.dumps(footer))
-subprocess.run(["node", "-e", js], check=True)
 import pypdf                                       # pip install pypdf
+
+def render(pages):
+    html = main_tpl
+    for n, _ in sections:
+        html = html.replace("{PAGE_%s}" % n, str(pages.get(n, "00")))
+    out_html.write_text(html, encoding="utf-8")
+    subprocess.run(["node", "-e", js], check=True)
+    r = pypdf.PdfReader(str(tmp_main))
+    found = {}
+    for name, dest in r.named_destinations.items():
+        m = re.fullmatch(r"/?s(\d+)", str(name))
+        if m:
+            found[m.group(1)] = r.get_destination_page_number(dest) + 1   # same numbering as the footer
+    return found
+
+pages = render({})
+check = render(pages)
+assert check == pages, ("page numbers moved", pages, check)
 w = pypdf.PdfWriter()
 w.append(str(tmp_cover), pages=(0, 1))
 w.append(str(tmp_main))
