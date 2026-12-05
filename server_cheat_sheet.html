@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seven Grill — Server Playbook</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;600&display=swap');
@@ -293,6 +294,25 @@
     background: #333;
   }
 
+  .specials-strip { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 8px 28px; background: #fff5f5; border-bottom: 1px solid #f0d0d3; font-size: 11px; color: #333; }
+  .specials-strip b { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: #CC1F2D; margin-right: 4px; }
+  .specials-strip small { color: #888; }
+
+  /* Phones and small tablets: one column, full width */
+  @media screen and (max-width: 860px) {
+    body { padding: 0; gap: 10px; }
+    .sheet { width: 100%; min-height: 0; border-radius: 0; border-left: 0; border-right: 0; }
+    .sheet-header { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; }
+    .header-left h1 { font-size: 26px; }
+    .specials-strip { padding: 10px 16px; flex-direction: column; font-size: 13px; }
+    .sheet-body { grid-template-columns: 1fr; }
+    .column { border-right: 0; border-bottom: 1px solid #e5e5e5; }
+    .sheet-footer { flex-wrap: wrap; gap: 12px; justify-content: center; padding: 14px 16px; }
+    .footer-divider { display: none; }
+    .footer-stat { flex: 1 1 30%; }
+    .stat-label { font-size: 10px; }
+  }
+
   @media print {
     body { background: white; padding: 0; }
     .print-note { display: none; }
@@ -310,11 +330,19 @@
   <div class="sheet-header">
     <div class="header-left">
       <h1>Seven Grill — Server Playbook</h1>
-      <p>1100 El Jobean Rd · Port Charlotte · (239) 560-3435 · Sun–Thu 11 AM–9 PM · Fri–Sat 11 AM–10 PM</p>
+      <p>1100 El Jobean Rd · Port Charlotte · 941-979-8657 · Sun–Thu 11 AM–9 PM · Fri–Sat 11 AM–10 PM</p>
     </div>
     <div class="goal-badge">
       TONIGHT'S GOAL<br>$__ AVG CHECK
     </div>
+  </div>
+
+  <div class="specials-strip">
+    <div><b>Happy Hour</b> Daily 2–6 PM · $1 off drafts &amp; wells · $3 off buckets</div>
+    <div><b>Tue</b> $9.99 Nachos</div>
+    <div><b>Wed</b> $9.99 Burgers</div>
+    <div><b>Thu</b> $9.99 Quesadilla <small>(dine-in only)</small></div>
+    <div><b>Every game</b> 90¢ wings · $18 app sampler · $10 spinach dip · $10 chili cheese fries · $14 / $20 buckets</div>
   </div>
 
   <div class="sheet-body">
@@ -380,12 +408,12 @@
 
       <div class="script-block">
         <div class="script-label">✓ Burger Order</div>
-        <div class="script-text">"Have you tried the <span class="key-phrase">Smash Burger</span>? Two smashed patties, cheddar, bacon — that's our signature. Most people start there."</div>
+        <div class="script-text">"Have you tried the <span class="key-phrase">Smash Burger</span>? Two smashed patties, cheddar, bacon, caramelized onions &amp; 1000 Island — that's our signature. Most people start there."</div>
       </div>
 
       <div class="script-block">
         <div class="script-label">✓ Wings Order</div>
-        <div class="script-text">"We've got <span class="key-phrase">8 sauces</span> — want to split them? Half <span class="key-phrase">garlic parm</span>, half <span class="key-phrase">BBQ</span> is the most popular combo."</div>
+        <div class="script-text">"We've got <span class="key-phrase">15 flavors</span> — want to split them? Half <span class="key-phrase">garlic parm</span>, half <span class="key-phrase">BBQ</span> is the most popular combo."</div>
       </div>
 
       <div class="script-block">
@@ -399,14 +427,14 @@
           <div class="bt-price" style="color:#CC1F2D; font-size:10px;">PRICE</div>
           <div class="bt-note" style="color:#888; font-size:10px;">PUSH WHEN</div>
         </div>
-        <div class="bt-row"><div class="bt-item">Smash Burger</div><div class="bt-price">$15</div><div class="bt-note">First-timers</div></div>
+        <div class="bt-row"><div class="bt-item">Smash Burger</div><div class="bt-price">$16</div><div class="bt-note">First-timers</div></div>
         <div class="bt-row"><div class="bt-item">Bang Bang Shrimp</div><div class="bt-price">$14</div><div class="bt-note">Any order</div></div>
         <div class="bt-row"><div class="bt-item">Nachos (loaded)</div><div class="bt-price">$16</div><div class="bt-note">Groups 3+</div></div>
-        <div class="bt-row"><div class="bt-item">Pub Pretzels</div><div class="bt-price">$12</div><div class="bt-note">With beers</div></div>
+        <div class="bt-row"><div class="bt-item">Pub Pretzels</div><div class="bt-price">$14</div><div class="bt-note">With beers</div></div>
         <div class="bt-row"><div class="bt-item">Don Julio Marg</div><div class="bt-price">$12</div><div class="bt-note">Undecided</div></div>
         <div class="bt-row"><div class="bt-item">Maker's Old Fashioned</div><div class="bt-price">$12</div><div class="bt-note">Whiskey drinkers</div></div>
         <div class="bt-row"><div class="bt-item">Rum Runner</div><div class="bt-price">$12</div><div class="bt-note">First visit/warm days</div></div>
-        <div class="bt-row"><div class="bt-item">Side upgrade (onion strings)</div><div class="bt-price">+$1</div><div class="bt-note">Every burger/handheld</div></div>
+        <div class="bt-row"><div class="bt-item">Premium side upgrade</div><div class="bt-price">+$2</div><div class="bt-note">Every burger/handheld</div></div>
       </div>
 
       <div class="col-header" style="margin-top:4px;">
@@ -468,7 +496,7 @@
 
       <div class="objection-row">
         <div class="obj-q">"What's your best deal?"</div>
-        <div class="obj-a">"Happy hour every day — drafts from $5, cocktails from $10. And wings are $10 for 6."</div>
+        <div class="obj-a">"Happy hour every day 2–6 — $1 off drafts and wells, $3 off buckets. Tue–Thu we've got $9.99 specials, and during every game: 90¢ wings."</div>
       </div>
 
       <div class="tip-block" style="margin-top:4px;">
@@ -491,7 +519,8 @@
       <div class="script-block" style="background:#fff5f5;">
         <div class="script-label" style="color:#1A1A1A;">Daily checklist</div>
         <div class="script-text" style="color:#333; font-size:11px; line-height:1.6;">
-          → Mention happy hour early to every table<br>
+          → Mention happy hour (daily 2–6) early to every table<br>
+          → Game on? Push Game Day Specials (90¢ wings, buckets)<br>
           → Nachos + pitchers for groups<br>
           → Private room seats ~10 — mention for events<br>
           → 10 screens — seat guests with game view<br>
@@ -532,7 +561,7 @@
     <div class="footer-divider"></div>
     <div class="footer-stat">
       <div class="stat-num" style="font-size:14px; color:#888;">Seven Grill Sports Bar</div>
-      <div class="stat-label">1100 El Jobean Rd · (239) 560-3435</div>
+      <div class="stat-label">1100 El Jobean Rd · 941-979-8657</div>
     </div>
   </div>
 </div>

@@ -48,7 +48,7 @@ header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--
 .brand-word{height:124px;width:auto;max-width:100%;min-width:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .bar-actions{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:16px}
 nav.links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding-left:124px;border-top:1px solid var(--line);padding-top:4px}
-nav.links a{position:relative;font-family:var(--util);text-transform:uppercase;letter-spacing:.08em;font-weight:600;text-decoration:none;padding:.5em .75em;border-radius:var(--r);color:var(--muted)}
+nav.links a{white-space:nowrap;position:relative;font-family:var(--util);text-transform:uppercase;letter-spacing:.08em;font-weight:600;text-decoration:none;padding:.5em .75em;border-radius:var(--r);color:var(--muted)}
 nav.links a:hover{color:var(--fg);background:var(--bg-3)}
 nav.links a[aria-current]{color:var(--fg)}
 nav.links a[aria-current]::after{content:"";position:absolute;left:.75em;right:.75em;bottom:.15em;height:2px;background:var(--bronze)}
@@ -59,12 +59,13 @@ nav.links a[aria-current]::after{content:"";position:absolute;left:.75em;right:.
 :root[data-sg="light"] .theme-btn .sun{display:block}
 :root[data-sg="light"] .theme-btn .moon{display:none}
 @media (max-width:860px){
-  .brand-mark{height:60px;width:60px}.brand-word{height:72px}.brand{gap:10px}
+  .brand-mark{height:56px;width:56px}.brand-word{height:64px}.brand{gap:8px}.bar-actions{gap:10px}
   .bar{grid-template-columns:auto minmax(0,1fr)}
   .brand{grid-column:1}.bar-actions{grid-column:2}
   nav.links{padding-left:0;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
   .call-top{display:none}
 }
+@media (max-width:400px){.brand-mark{height:48px;width:48px}.brand-word{height:54px}}
 
 /* Schedule */
 main{padding-block:clamp(32px,6vw,64px)}
