@@ -4,7 +4,7 @@ Written out from the owner's menu photos, December 4, 2026:
 - `images/menu-photo-starters-wings-nachos-salads.jpg`
 - `images/menu-photo-burgers-handhelds-sides-entrees.jpg`
 
-These photos don't show the **Kids** or **Bar** menus; those are on the website from earlier sources (`menufront.jpeg`, `barmenu.jpeg`).
+These photos don't show the **Kids** or **Bar** menus; those are on the website from earlier sources (two small menu photos, since removed; they're in git history).
 
 **Seven Grill Sports Bar** · 1100 El Jobean Rd Unit 128, Port Charlotte, FL 33948 · 941-979-8657
 

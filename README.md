@@ -20,16 +20,13 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 | `seven_grill_brand_voice.md` | Brand voice guide: tone, audience, key messages |
 | `seven_grill_menu_current.md` | Current menu as text, from the owner's photos, plus specials and happy hour |
 | `seven_grill_menu_copy.md` | Menu descriptions |
-| `images/` | Owner photos, promo images and menu photos (see `NOTES_NEXT_HANDOVER.md`) |
-| `NOTES_NEXT_HANDOVER.md` | Notes saved for the next handover |
+| `images/` | Owner photos, promo images and menu photos (see `HANDOVER.md` section 6) |
 | `seven_grill_logo_spec.md` | Exact logo spec: colors, typography, web guide (current) |
-| `7logo.md` | Earlier, shorter logo spec |
 | `seven_grill_logo.png` | Original full-size logo (made in Gemini) |
 | `assets/` | Website copies of the logo: full image, tab icon, home-screen icon, and `logo-mark-flicker.gif` (header medallion with the flame flickering) |
 | `OWNER_GUIDE.md` | Website owner's guide: Netlify hosting, everyday updates, domain, business email, Google Business Profile. PDF copy in `pdf/owner-guide.pdf` (rebuild with `python3 tools/make_owner_guide.py`) |
 | `pdf/` | `seven-grill-menu.pdf`, `server-playbook.pdf` and `owner-guide.pdf`, with clickable links (website, specials, schedule, call, directions, Facebook). Rebuild with `node tools/make_pdfs.js` after menu changes |
 | `tools/make_flame_gif.py` | Rebuilds the flame GIFs from the exact logo images (only the flame moves): `assets/logo-mark-flicker.gif` (medallion, used in header), `assets/logo-lockup-flicker.gif` (medallion + lettering, transparent), `assets/logo-full-flicker.gif` (whole original image) |
-| `menufront.jpeg`, `barmenu.jpeg` | Photos of the printed food and bar menus |
 | `seven_grill_website_blueprint.pdf` | Website plan |
 | `seven_sports_bar_grille_code.md` | Earlier version of the site code (kept for reference) |
 | `HANDOVER.md` | Detailed handover: files, changes, open items |

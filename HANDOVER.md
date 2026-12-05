@@ -146,9 +146,7 @@
    - remove the Bike Night card after Dec 7;
    - the owner's response to the owner guide PDF.
 8. **Still unknown:** the story behind the name, owner names, opening date, and Instagram and TikTok handles.
-9. **Fix `README.md`:**
-   - "Quick facts" still says 11 AM–9 PM, 7 days. It should be Fri–Sat until 10 PM.
-   - Its file list names files suggested for removal (section 7).
+9. **Fix `README.md`:** "Quick facts" still says 11 AM–9 PM, 7 days. It should be Fri–Sat until 10 PM.
 
 ---
 
@@ -176,15 +174,10 @@ There is also an original line-art logo (a circle with a crossed knife and fork,
 
 ## 7. Suggested for deletion or archiving
 
-Nothing has been removed yet, and **each item needs the owner's OK**. Everything stays in git history, so anything removed can be restored.
+Everything stays in git history, so anything removed can be restored.
 
-### Delete (not used anywhere)
-| File | Why |
-|---|---|
-| `assets/diyseo-logo.png` | Round DIYSEO logo. It was replaced by `diyseo-logo-wide.png` and no page or tool uses it. |
-| `menufront.jpeg`, `barmenu.jpeg` | Tiny, low-quality menu photos, replaced by the two full menu photos in `images/` and by `seven_grill_menu_current.md`. Nothing uses them. |
-| `7logo.md` | Earlier logo spec, now out of date (it describes a slate background). It's replaced by `seven_grill_logo_spec.md`. |
-| `NOTES_NEXT_HANDOVER.md` | Everything in it is now in this document. It has been emptied to a stub, and can be deleted or kept for future notes. |
+### Deleted December 5 (owner approved)
+`assets/diyseo-logo.png`, `menufront.jpeg`, `barmenu.jpeg`, `7logo.md` and `NOTES_NEXT_HANDOVER.md`. They're still in git history if ever needed. Start a new notes file when there's something to save for the next handover.
 
 ### Archive (move to an `archive/` folder: history only, not needed to run the site)
 | File | Why |
