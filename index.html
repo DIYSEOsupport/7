@@ -194,7 +194,7 @@ section.alt{background:var(--bg-2)}
 .special>*{min-width:0}
 .special.football{margin-top:18px}
 .special.has-ph{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
-.special .ph span{text-transform:none;letter-spacing:.02em}
+.special .ph span,#cal-ph span{text-transform:none;letter-spacing:.02em}
 @media (max-width:700px){.special.has-ph{grid-template-columns:1fr}}
 .special h3{font-size:clamp(2rem,5vw,2.8rem)}
 .special .price{font-family:var(--display);font-weight:900;color:var(--red);font-size:1.4em}
@@ -448,6 +448,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
       <div class="tabs" role="tablist" aria-label="Day of the week" id="day-tabs"></div>
       <div id="special-panel" role="tabpanel"></div>
       <div class="special football" id="football"></div>
+      <div class="special football has-ph" id="bike-night" hidden></div>
     </div>
   </section>
 
@@ -473,7 +474,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
         </div>
         <div class="cal-side">
           <div class="agenda" id="agenda" aria-live="polite"></div>
-          <div class="ph"><span>Photo: today's special</span></div>
+          <div class="ph" id="cal-ph" aria-label="Photo placeholder"><span>promo-happy-hour-2-6pm.jpg</span></div>
         </div>
       </div>
       <p class="cal-note">Shows our regular football schedule. Specific matchups vary week to week, so call 941-979-8657 to check that your game is on.</p>
@@ -577,6 +578,15 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
       +'<div class="group-label">Drink specials</div><div class="platters">'+FOOTBALL.drinks.map(card).join("")+'</div>'
       +'<div class="group-label">Food specials</div><div class="platters">'+FOOTBALL.food.map(card).join("")+'</div></div>'
       +'<div class="ph" aria-label="Photo placeholder"><span>'+FOOTBALL_IMG+'</span></div>';
+  }
+  // One-time event, shown in Specials until the day has passed
+  var BIKE_NIGHT={date:new Date(2026,11,7),img:"event-bike-night-dec-7.jpg"};
+  function renderBikeNight(){
+    var el=$("bike-night");
+    if(new Date(NOW.y,NOW.m,NOW.d)>BIKE_NIGHT.date){el.hidden=true;return}
+    el.hidden=false;
+    el.innerHTML='<div><h3>Bike Night</h3><div class="price">Monday, December 7 · 5–8 PM</div><p>Bike show in the parking lot, with 75¢ wings and $14 buckets of Bud Light &amp; Ultra.</p></div>'
+      +'<div class="ph" aria-label="Photo placeholder"><span>'+BIKE_NIGHT.img+'</span></div>';
   }
   var SPECIALS = {
     2:{t:"Nacho Tuesday",price:"$9.99 nachos",d:"Nachos on tortilla or house chips, topped with lettuce, tomatoes, onions, jalapeños and queso. Served with sour cream and salsa. All day.",img:"promo-nachos-tuesday.jpg"},
@@ -789,12 +799,12 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     if(dow===0&&inRange(d,NFL))ev.push({type:"sports",title:"NFL Sunday",time:"1:00 PM & 4:25 PM kickoffs"});
     if(dow===6&&inRange(d,CFB))ev.push({type:"sports",title:"College Football Saturday",time:"Games from noon to close"});
     var s=SPECIALS[dow];
-    if(dow===2)ev.push({type:"deal",title:"$9.99 Nachos",time:"All day"});
-    if(dow===3)ev.push({type:"deal",title:"$9.99 Burgers",time:"All day"});
-    if(dow===4)ev.push({type:"deal",title:"$9.99 Quesadilla",time:"All day, dine-in only"});
-    if((dow===0&&inRange(d,NFL))||(dow===6&&inRange(d,CFB)))ev.push({type:"deal",title:"Football Specials",time:"During the games: 90¢ wings, $18 appetizer sampler, $14 & $20 buckets."});
+    if(dow===2)ev.push({type:"deal",title:"$9.99 Nachos",time:"All day",img:SPECIALS[2].img});
+    if(dow===3)ev.push({type:"deal",title:"$9.99 Burgers",time:"All day",img:SPECIALS[3].img});
+    if(dow===4)ev.push({type:"deal",title:"$9.99 Quesadilla",time:"All day, dine-in only",img:SPECIALS[4].img});
+    if((dow===0&&inRange(d,NFL))||(dow===6&&inRange(d,CFB)))ev.push({type:"deal",title:"Football Specials",time:"During the games: 90¢ wings, $18 appetizer sampler, $14 & $20 buckets.",img:FOOTBALL_IMG});
     // One-time event (promo: images/event-bike-night-dec-7.jpg)
-    if(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===7)ev.push({type:"deal",title:"Bike Night",time:"5–8 PM in the parking lot. Bike show, 75¢ wings, $14 buckets of Bud Light & Ultra."});
+    if(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===7)ev.push({type:"deal",title:"Bike Night",time:"5–8 PM in the parking lot. Bike show, 75¢ wings, $14 buckets of Bud Light & Ultra.",img:BIKE_NIGHT.img});
     return ev;
   }
   var view={y:NOW.y,m:NOW.m},sel=new Date(NOW.y,NOW.m,NOW.d),active={sports:true,deal:true};
@@ -822,6 +832,9 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     else if(!active.sports&&!active.deal){h+='<div class="empty">Turn on Sports or Food Deals to see what\'s happening.</div>'}
     else h+='<div class="empty">No games or deals posted for this day.</div>';
     $("agenda").innerHTML=h;
+    // Photo box: the day's flyer (one-time event first), else the daily happy hour flyer
+    var withImg=eventsFor(sel).filter(function(e){return e.img}).reverse();
+    $("cal-ph").querySelector("span").textContent=withImg.length?withImg[0].img:"promo-happy-hour-2-6pm.jpg";
   }
   $("cal-grid").addEventListener("click",function(e){var b=e.target.closest(".day:not(.out)");if(!b)return;sel=new Date(view.y,view.m,+b.dataset.d);renderCal()});
   $("prev").addEventListener("click",function(){view.m--;if(view.m<0){view.m=11;view.y--}renderCal()});
@@ -909,7 +922,7 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
   })();
 
   renderSpecialTabs();
-  renderFootball();renderMenu();renderCal();renderHours();renderStatus();renderTicker();initReveal();
+  renderFootball();renderBikeNight();renderMenu();renderCal();renderHours();renderStatus();renderTicker();initReveal();
   setInterval(function(){NOW=nowET();renderStatus();renderTicker()},60000);
 })();
 </script>
