@@ -22,7 +22,8 @@ Website and marketing materials for **Seven Grill Sports Bar**, an independently
 | `seven_grill_logo_spec.md` | Exact logo spec: colors, typography, web guide (current) |
 | `7logo.md` | Earlier, shorter logo spec |
 | `seven_grill_logo.png` | Original full-size logo (made in Gemini) |
-| `assets/` | Website copies of the logo: full image, tab icon, home-screen icon |
+| `assets/` | Website copies of the logo: full image, tab icon, home-screen icon, and `logo-mark-flicker.gif` (header medallion with the flame flickering) |
+| `tools/make_flame_gif.py` | Rebuilds the flicker GIF from `assets/logo-mark.png` + `assets/flame-mask.png` (only the flame pixels change) |
 | `menufront.jpeg`, `barmenu.jpeg` | Photos of the printed food and bar menus |
 | `seven_grill_website_blueprint.pdf` | Website plan |
 | `seven_sports_bar_grille_code.md` | Earlier version of the site code (kept for reference) |
