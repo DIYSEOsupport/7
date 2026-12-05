@@ -146,16 +146,15 @@ out_cover.write_text(start + '<section class="cover">' + cover + '</section>' + 
 main_tpl = start + main
 out_pdf = ROOT / "pdf" / "owner-guide.pdf"
 tmp_cover, tmp_main = ROOT / "tools" / ".cover.pdf", ROOT / "tools" / ".main.pdf"
-# Page footer: guide name, DIYSEO logo, slogan and contact (DIYSEO brand colors), page number
+# Page footer: DIYSEO logo (transparent) on the left, slogan and contact, page number
 import base64
-logo64 = base64.b64encode((ROOT / "assets" / "diyseo-logo.png").read_bytes()).decode()
 slogan64 = base64.b64encode((ROOT / "assets" / "diyseo-slogan.png").read_bytes()).decode()
+wide64 = base64.b64encode((ROOT / "assets" / "diyseo-logo-wide.png").read_bytes()).decode()
 footer = (
     '<div style="width:100%;margin:0 0.7in;padding-top:6px;border-top:2px solid #E63946;display:flex;align-items:center;'
     'justify-content:space-between;gap:10px;font-family:Inter,Helvetica,Arial,sans-serif;font-size:9.5px;color:#1c2d3d">'
-    '<span style="flex:1;text-transform:uppercase;letter-spacing:.1em;color:#5F5557">Owner\'s Guide</span>'
-    f'<span style="display:flex;align-items:center;gap:6px"><img src="data:image/png;base64,{logo64}" style="height:44px;width:44px">'
-    f'<img src="data:image/png;base64,{slogan64}" alt="No budget. No tech skills. No problem." style="height:40px;width:auto">'
+    f'<span style="flex:1;display:flex;align-items:center"><img src="data:image/png;base64,{wide64}" alt="DIYSEO" style="height:40px;width:auto"></span>'
+    f'<span style="display:flex;align-items:center;gap:8px"><img src="data:image/png;base64,{slogan64}" alt="No budget. No tech skills. No problem." style="height:40px;width:auto">'
     '<span style="line-height:1.35">Website by DIYSEO<br>941-500-3707 · DIYSEO.support@gmail.com</span></span>'
     '<span style="flex:1;text-align:right;color:#5F5557"><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
 )
