@@ -1,0 +1,43 @@
+# Notes for the next handover
+
+Saved for when the owner asks for the next handover. Not part of `HANDOVER.md` yet.
+
+## Owner photos and promo images (`images/`)
+
+These were saved December 4 and renamed to describe each picture. When the site is updated, **use labeled placeholders that show the image file name** (for example "Photo: burger-sweet-potato-fries.jpg") wherever a photo belongs. Not every image will be used.
+
+> Saved to the repo at the owner's request (about 2.5 MB). Two menu photos are also here; see `seven_grill_menu_current.md` for the menu as text.
+
+| File name | What it shows |
+|---|---|
+| `facebook-profile-bio.jpg` | Facebook profile: "Seven Grill", 1.2K followers, bio "EAT. DRINK. CHEER. REPEAT. Your go-to neighborhood sports bar! Tasty drinks, great food and even better company." |
+| `burger-sweet-potato-fries.jpg` | Burger with grilled onions and sweet potato fries on a long plate, in the kitchen. |
+| `promo-quesadilla-day-thursday.jpg` | Promo: Quesadilla Day, Thursdays all day, $9.99, chicken, cheddar and chipotle ranch, dine-in only. |
+| `promo-burger-days-wednesday.jpg` | Promo: Special Burger Days, all day Wednesdays, only $9.99. |
+| `promo-happy-hour-2-6pm.jpg` | Promo: Happy Hour, Monday–Sunday 2–6 PM. $1 off drafts, $1 off wells, $3 off buckets. |
+| `cocktail-grapefruit-logo-glass.jpg` | Orange cocktail with grapefruit slice in a glass printed with the **original line-art logo** (circle, knife, fork, flame, "Seven GRILL Sports Bar"). |
+| `buffalo-chicken-wrap-fries.jpg` | Buffalo chicken wrap cut in half, with seasoned fries. |
+| `nachos-burger-onion-rings.jpg` | Loaded nachos in front, with a burger and onion rings and salsa/sour cream/jalapeños behind. |
+| `flyer-great-food-full-bar.jpg` | Flyer with the original line-art logo: great food, full bar, friendly staff, live sports on 10 TVs, private room available, Facebook QR code, phone and address. |
+| `promo-nachos-tuesday.jpg` | Promo: Delicious Nachos, all day Tuesdays, $9.99. |
+| `promo-football-specials.jpg` | Football Is Here! $14 buckets (Bud, Bud Light, Ultra), $20 buckets (NÜTRL/Surfside), 90¢ wings, $18 appetizer sampler, $10 spinach & artichoke dip, $10 chili cheese fries. Owner: runs during **any football game**. |
+| `event-bike-night-dec-7.jpg` | Bike Night, Monday Dec 7, 5–8 PM, parking lot: bike show, 75¢ wings, $14 Bud Light & Ultra buckets. Owner: **one-time** event. |
+
+### Facts found in these images
+
+- **Happy hour:** Monday–Sunday, 2–6 PM. $1 off drafts, $1 off wells, $3 off buckets. This fills the `[HAPPY HOUR START]` / `[HAPPY HOUR END]` placeholders.
+- **Weekly specials:** Tuesday Nachos $9.99 · Wednesday Burger Day $9.99 · Thursday Quesadilla Day $9.99 (dine-in only). Check these against `SPECIALS` in `index.html` during the menu update.
+- **Social handle:** @SevenGrillSportsBar (on the happy hour promo).
+- **Email:** SevenGrillPortCharlotte@gmail.com (on the nachos promo).
+- **Phone:** 941-979-8657 on every promo, which supports it over the (239) number in the Server Playbook.
+- **Original logo:** a simple line-art version (circle, crossed knife and fork, flame, "Seven GRILL Sports Bar") appears on the glassware and flyer. It's different from the brass medallion and is likely the faint logo on the printed menus.
+
+---
+
+## To include in the next handover
+
+- **Create instructions for new clients to take over the site after completion.** For example: how to edit hours, menu items, prices and specials; how to swap photos; how changes go live on GitHub Pages; and who to contact for help. *(Requested by the owner, December 4.)*
+- **Ask clarifying questions throughout** rather than guessing (owner's standing request).
+- **Save credits:** don't process or optimize the `images/` files until they're actually placed on the site.
+- **Upcoming (not started): GIF of the full logo with the lettering.** The owner will eventually want the whole text logo animated, like `assets/logo-mark-flicker.gif` (the medallion's own flame sways and flickers; built by `tools/make_flame_gif.py`). Wait until the owner asks. *(Noted December 5.)*
+- **Built December 5:** Schedule tab (`schedule.html`, live NFL/NBA/MLB from ESPN's free public feed), live scores in the red ticker, photo placeholders on every special, a Bike Night card, and "Game Day Specials" (every game, not just football; every weekend is marked on the calendar for now).

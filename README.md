@@ -1,2 +1,42 @@
-# cuddly-octo-barnacle
-seven site
+# Seven Grill Sports Bar
+
+Website and marketing materials for **Seven Grill Sports Bar**, an independently owned sports bar and grill in Port Charlotte, FL.
+
+## Website
+
+| File | What it is |
+|---|---|
+| `index.html` | The main website. Open it in a browser to view. |
+| `server_cheat_sheet.html` | Server Playbook, a quick reference for staff |
+| `schedule.html` | Game Schedule page (Schedule tab): NFL, NBA and MLB games for today + 7 days, live from ESPN's free public feed (no key) |
+
+## Brand and content
+
+| File | What it is |
+|---|---|
+| `seven_grill_brand_voice.md` | Brand voice guide: tone, audience, key messages |
+| `seven_grill_menu_current.md` | Current menu as text, from the owner's photos, plus specials and happy hour |
+| `seven_grill_menu_copy.md` | Menu descriptions |
+| `images/` | Owner photos, promo images and menu photos (see `NOTES_NEXT_HANDOVER.md`) |
+| `NOTES_NEXT_HANDOVER.md` | Notes saved for the next handover |
+| `seven_grill_logo_spec.md` | Exact logo spec: colors, typography, web guide (current) |
+| `7logo.md` | Earlier, shorter logo spec |
+| `seven_grill_logo.png` | Original full-size logo (made in Gemini) |
+| `assets/` | Website copies of the logo: full image, tab icon, home-screen icon, and `logo-mark-flicker.gif` (header medallion with the flame flickering) |
+| `tools/make_flame_gif.py` | Rebuilds the flicker GIF from `assets/logo-mark.png` + `assets/flame-mask.png` (only the flame pixels change) |
+| `menufront.jpeg`, `barmenu.jpeg` | Photos of the printed food and bar menus |
+| `seven_grill_website_blueprint.pdf` | Website plan |
+| `seven_sports_bar_grille_code.md` | Earlier version of the site code (kept for reference) |
+| `HANDOVER.md` | Detailed handover: files, changes, open items |
+| `SESSION_UPDATES.md` | Project log, confirmed facts and open placeholders |
+
+## Quick facts
+
+- **Hours:** 11 AM – 9 PM, 7 days a week
+- **Price range:** $10–20 per person
+- **Seating:** 130 seats plus a private room (~10)
+- **Screens:** 10 large-screen TVs
+
+## License
+
+See `LICENSE`.
