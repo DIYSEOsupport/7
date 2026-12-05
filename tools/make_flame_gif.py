@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-FRAMES, MS = 72, 40                     # 72 frames x 40 ms = ~2.9 s seamless loop
+FRAMES, MS = 54, 45                     # 54 frames x 45 ms = ~2.4 s seamless loop
 MATTE = (0x1C, 0x1C, 0x1C)              # header background, used for the soft round edge
 
 src = np.asarray(Image.open("assets/logo-mark.png").convert("RGBA")).astype(np.float32)
