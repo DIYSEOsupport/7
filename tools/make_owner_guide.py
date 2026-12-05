@@ -149,7 +149,7 @@ footer = (
     '<span style="flex:1;text-transform:uppercase;letter-spacing:.1em;color:#5F5557">Owner\'s Guide</span>'
     f'<span style="display:flex;align-items:center;gap:6px"><img src="data:image/png;base64,{logo64}" style="height:44px;width:44px">'
     '<span style="line-height:1.35"><b style="color:#dc763a">No budget.</b> <b style="color:#446386">No tech skills.</b> <b style="color:#1c2d3d">No problem.</b><br>'
-    'Website by DIYSEO · DIYSEO.support@gmail.com</span></span>'
+    'Website by DIYSEO · 941-500-3707 · DIYSEO.support@gmail.com</span></span>'
     '<span style="flex:1;text-align:right;color:#5F5557"><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
 )
 js = f"""

@@ -436,7 +436,7 @@ You never need to touch these:
 
 ## 14. Getting help
 
-**Your web support:** [WEB SUPPORT NAME, PHONE AND EMAIL]
+**Your web support:** DIYSEO · Phone: [941-500-3707](tel:+19415003707) · Email: [DIYSEO.support@gmail.com](mailto:DIYSEO.support@gmail.com)
 
 When you ask for help, it's quickest to send:
 
