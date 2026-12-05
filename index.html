@@ -193,6 +193,9 @@ section.alt{background:var(--bg-2)}
 .special{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,4vw,36px)}
 .special>*{min-width:0}
 .special.football{margin-top:18px}
+.special.has-ph{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.special .ph span{text-transform:none;letter-spacing:.02em}
+@media (max-width:700px){.special.has-ph{grid-template-columns:1fr}}
 .special h3{font-size:clamp(2rem,5vw,2.8rem)}
 .special .price{font-family:var(--display);font-weight:900;color:var(--red);font-size:1.4em}
 .special p{color:var(--muted);margin-top:12px;max-width:60ch}
@@ -566,16 +569,19 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     drinks:[{n:"Buckets",p:"$14",d:"Budweiser, Bud Light & Michelob Ultra."},{n:"Buckets",p:"$20",d:"NÜTRL or Surfside."}],
     food:[{n:"Wings",p:"90¢",d:""},{n:"Appetizer Sampler",p:"$18",d:"Mozzarella sticks, onion rings, fried mushrooms & jalapeño poppers. Served with marinara, chipotle ranch & ranch."},{n:"Spinach & Artichoke Dip",p:"$10",d:""},{n:"Chili Cheese Fries",p:"$10",d:""}]
   };
+  var FOOTBALL_IMG="promo-football-specials.jpg";
   function renderFootball(){
     var card=function(x){return '<div class="platter"><b>'+esc(x.n)+'<span>'+esc(x.p)+'</span></b>'+(x.d?'<p style="color:var(--muted)">'+esc(x.d)+'</p>':'')+'</div>'};
-    $("football").innerHTML='<h3>Football Is Here!</h3><div class="price">During every football game</div><p>Cold drinks, great food, football on the TVs. What more do you need?</p>'
+    $("football").className="special football has-ph";
+    $("football").innerHTML='<div><h3>Football Is Here!</h3><div class="price">During every football game</div><p>Cold drinks, great food, football on the TVs. What more do you need?</p>'
       +'<div class="group-label">Drink specials</div><div class="platters">'+FOOTBALL.drinks.map(card).join("")+'</div>'
-      +'<div class="group-label">Food specials</div><div class="platters">'+FOOTBALL.food.map(card).join("")+'</div>';
+      +'<div class="group-label">Food specials</div><div class="platters">'+FOOTBALL.food.map(card).join("")+'</div></div>'
+      +'<div class="ph" aria-label="Photo placeholder"><span>'+FOOTBALL_IMG+'</span></div>';
   }
   var SPECIALS = {
-    2:{t:"Nacho Tuesday",price:"$9.99 nachos",d:"Nachos on tortilla or house chips, topped with lettuce, tomatoes, onions, jalapeños and queso. Served with sour cream and salsa. All day."},
-    3:{t:"Burger Wednesday",price:"$9.99 burgers",d:"Your favorite burgers, now extra special. All day."},
-    4:{t:"Quesadilla Thursday",price:"$9.99 quesadilla",d:"Flour tortilla packed with cheddar cheese, fresh-cooked chicken and chipotle ranch. All day, dine-in only."}
+    2:{t:"Nacho Tuesday",price:"$9.99 nachos",d:"Nachos on tortilla or house chips, topped with lettuce, tomatoes, onions, jalapeños and queso. Served with sour cream and salsa. All day.",img:"promo-nachos-tuesday.jpg"},
+    3:{t:"Burger Wednesday",price:"$9.99 burgers",d:"Your favorite burgers, now extra special. All day.",img:"promo-burger-days-wednesday.jpg"},
+    4:{t:"Quesadilla Thursday",price:"$9.99 quesadilla",d:"Flour tortilla packed with cheddar cheese, fresh-cooked chicken and chipotle ranch. All day, dine-in only.",img:"promo-quesadilla-day-thursday.jpg"}
   };
 
   var MENU = [
@@ -712,8 +718,8 @@ footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-
     var s=SPECIALS[d];
     document.querySelectorAll("#day-tabs .tab").forEach(function(b){b.setAttribute("aria-selected",+b.dataset.day===d?"true":"false");b.tabIndex=+b.dataset.day===d?0:-1});
     $("special-panel").setAttribute("aria-labelledby","dt-"+d);
-    var html='<div class="special"><div><h3>'+esc(s.t)+'</h3><div class="price">'+esc(s.price)+'</div><p>'+esc(s.d)+'</p>';
-    html+='</div></div>';
+    var html='<div class="special has-ph"><div><h3>'+esc(s.t)+'</h3><div class="price">'+esc(s.price)+'</div><p>'+esc(s.d)+'</p>';
+    html+='</div><div class="ph" aria-label="Photo placeholder"><span>'+esc(s.img)+'</span></div></div>';
     $("special-panel").innerHTML=html;
   }
 
