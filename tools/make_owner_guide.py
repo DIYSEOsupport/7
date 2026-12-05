@@ -70,7 +70,7 @@ body {{ font-family: var(--body); color: var(--ink); font-size: 10.8pt; line-hei
 .cover .by {{ display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: Inter, Helvetica, Arial, sans-serif; }}
 .cover .by .row {{ display: flex; align-items: center; gap: 20px; }}
 .cover .by .row img {{ height: 52px; width: auto; }}
-.cover .by .contact {{ font-family: Roboto, Arial, sans-serif; font-size: 11pt; color: #446386; font-weight: 500; }}
+.cover .by .contact {{ font-family: Inter, Helvetica, Arial, sans-serif; font-size: 11pt; color: #446386; font-weight: 600; }}
 .cover .by .contact i {{ font-style: normal; color: #dc763a; padding: 0 6px; }}
 
 .eyebrow {{ font-family: var(--util); text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: 10pt; color: var(--red); }}
@@ -166,8 +166,7 @@ footer = (
     f'<span style="flex:1;display:flex;align-items:center;gap:10px"><img src="data:image/png;base64,{wide64}" alt="DIYSEO" style="height:40px;width:auto">'
     + slogan_svg(40) + '</span>'
     '<span style="flex:1;text-align:right;line-height:1.4">'
-    '<span style="font-weight:700;color:#1c2d3d">Website by <span style="color:#446386">DIY</span><span style="color:#dc763a">SEO</span></span><br>'
-    '<span style="font-family:Roboto,Arial,sans-serif;font-weight:500;color:#446386">941-500-3707 <span style="color:#dc763a">·</span> DIYSEO.support@gmail.com</span></span></div></div>'
+    '<span style="font-family:Inter,Helvetica,Arial,sans-serif;font-weight:600;font-size:10px;color:#446386">941-500-3707 <span style="color:#dc763a">·</span> DIYSEO.support@gmail.com</span></span></div></div>'
 )
 js = f"""
 const {{ chromium }} = require('playwright');
