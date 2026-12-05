@@ -2,7 +2,7 @@
 
 **Date:** December 5, 2026
 **Repository:** https://github.com/DIYSEOsupport/7
-**Working branch:** `claude/wonderful-goldberg-4pk25d`. All work is here, one commit per change, so any change can be undone with `git revert <hash>`.
+**Working branch:** `website-update-dec-2026`. All work is here, one commit per change, so any change can be undone with `git revert <hash>`.
 **Live branch:** `main`. It hasn't changed and is still the October 27 site (`03b02e7`). Nothing on the working branch is live yet. No pull request has been opened, and nothing will be merged until the owner asks.
 
 ---
@@ -196,7 +196,7 @@ Everything stays in git history, so anything removed can be restored.
 
 ## 8. Working rules (owner's standing requests)
 
-- Work only on `claude/wonderful-goldberg-4pk25d`. Make one commit per change and push. Keep `main` untouched. Don't merge or open a pull request unless asked.
+- Work only on `website-update-dec-2026`. Make one commit per change and push. Keep `main` untouched. Don't merge or open a pull request unless asked.
 - Keep every change easy to undo.
 - Send **one sharp screenshot per change**.
 - **Use the owner's images exactly**, with no editing, redrawing or restyling (or recreate them exactly when the owner allows it).
