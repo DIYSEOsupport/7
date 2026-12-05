@@ -47,15 +47,15 @@ Your website is a small set of files plus a **manager login** at `/admin`, where
 
 ## 2. The accounts you'll own
 
-Everything below should be **in your name, with your email**, so you always control your website. Save every username and password in one safe place (a password manager, or a notebook kept at the office).
+Everything below should be **in the bar's name, with the bar's email, paid with the bar's card**, so the business owns and controls its website. Your web person doesn't hold any of these accounts or pay for any of them. Save every username and password in one safe place (a password manager, or a notebook kept at the office).
 
 | Account | What it does | Cost |
 |---|---|---|
-| **GitHub** ([github.com](https://github.com)) | Stores your website files, keeps a history of every change, and is how you and your managers sign in at `/admin`. Each manager makes their own free account. | Free |
+| **GitHub** ([github.com](https://github.com)) | Stores your website files, keeps a history of every change, and is how you and your managers sign in at `/admin`. Each manager makes their own GitHub account. | Included |
 | **Netlify** ([netlify.com](https://www.netlify.com)) | Puts your website on the internet, republishes it each time you save a change, and runs the sign-in for the manager login. | **Pro plan**, about $20 a month (see section 4) |
 | **Domain registrar** | Where you buy your web address, like sevengrillsportsbar.com. | About $10–$20 a year for a .com |
-| **Email provider** (optional) | Email on your domain, like info@sevengrillsportsbar.com. | Free (forwarding) to a few dollars a month per mailbox |
-| **Google Business Profile** ([business.google.com](https://business.google.com)) | Your listing on Google Search and Maps. | Free |
+| **Email provider** (optional) | Email on your domain, like info@sevengrillsportsbar.com. | A few dollars a month per mailbox (section 9) |
+| **Google Business Profile** ([business.google.com](https://business.google.com)) | Your listing on Google Search and Maps. | Included with Google |
 
 **Tip:** use the bar's main email, **SevenGrillPortCharlotte@gmail.com**, for all of these accounts, and turn on two-step verification wherever it's offered.
 
@@ -92,7 +92,7 @@ Your web person will do most of this with you on delivery day. It takes about 15
 ### Step 4: Give it a nicer Netlify name
 
 1. In your site's settings, find **Change project name** (or **Change site name**).
-2. Type something like `sevengrill`. Your temporary address becomes **sevengrill.netlify.app** (if the name is free).
+2. Type something like `sevengrill`. Your temporary address becomes **sevengrill.netlify.app** (if the name is available).
 
 ### Step 5: Turn on the manager login (one time, about 10 minutes)
 
@@ -119,7 +119,7 @@ Your web person changes one line in `admin/config.yml`, `repo: OWNER/REPO`, to y
 
 **D. Add your managers**
 
-1. Each manager makes a free account at [github.com](https://github.com) and sends you their username.
+1. Each manager makes an account at [github.com](https://github.com) and sends you their username.
 2. In GitHub, open your website project, then **Settings**, then **Collaborators**, then **Add people**, and enter their username.
 3. They get an email invite and tap **Accept**. They can now sign in at `/admin`.
 
@@ -135,16 +135,16 @@ From now on, **every change you publish at `/admin` (or save in GitHub) goes liv
 
 ## 4. Netlify plan: which one and what to watch
 
-**Recommendation: the Pro plan (about $20 a month).** It's the plan for businesses: 5,000 credits a month (about 330 publishes), room for more than one team member (the owner, and your web person if you like), and extra credits can be bought so the site never pauses. The Free plan only covers about 20 publishes a month.
+**Recommendation: the Pro plan (about $20 a month).** It's the plan for businesses: 5,000 credits a month (about 330 publishes), and extra credits can be bought so the site never pauses. Pro is billed per team member, so keep the bar's account as the only member unless you choose to add someone. Managers don't need Netlify seats: they sign in at `/admin` with GitHub.
 
 Netlify plans give you a monthly allowance of **credits**. Visitors and updates both use credits. The numbers below are from [Netlify's pricing page](https://www.netlify.com/pricing/) and [how credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/); check those pages for current figures.
 
 | | Uses |
 |---|---|
-| Monthly allowance | **5,000 credits** on Pro (300 on Free) |
+| Monthly allowance on Pro | **5,000 credits** |
 | Each time you publish a change | **15 credits** |
 | Each GB of visitor traffic | **20 credits** |
-| Rolling back to an earlier version | Free |
+| Rolling back to an earlier version | No credits used |
 
 **What that means for you:**
 
@@ -272,7 +272,7 @@ Nothing you do here is permanent. Ways to undo, from smallest to biggest:
 **One piece of wording:** empty its **Wording** box and publish. The original wording comes back.
 
 
-**Quickest: roll back in Netlify (free, about 30 seconds)**
+**Quickest: roll back in Netlify (about 30 seconds)**
 
 1. In Netlify, open your site and go to **Deploys**.
 2. Tap the last version that looked right (the list shows dates and your commit notes).
@@ -295,7 +295,7 @@ Note: rolling back changes what visitors see, but the forms at `/admin` still sh
 
 ### Where to buy
 
-Any of these work; prices for a .com are usually about $10–$20 a year. Compare the **renewal** price, not just the first-year deal.
+**Recommended: buy it in Netlify**, on the bar's account, so the domain, hosting and HTTPS are on one bill and renew together. Other registrars work too; a .com is usually about $10–$20 a year.
 
 - **Netlify** itself. **Easiest**, because it connects automatically with no settings to type. Buy it under **Domains** in Netlify.
 - **Cloudflare** ([cloudflare.com](https://www.cloudflare.com/products/registrar/)): sells domains at cost.
@@ -306,7 +306,7 @@ Any of these work; prices for a .com are usually about $10–$20 a year. Compare
 
 - Register it **in the bar's name, with your email**. This proves you own it.
 - Turn on **auto-renew**. If a domain expires, someone else can buy it.
-- Turn on **privacy protection** (usually free) so your home address isn't public.
+- Turn on **privacy protection** (usually included) so your home address isn't public.
 - Skip the extras the checkout offers (website builders, hosting, "SEO" packages). You don't need them.
 
 ---
@@ -342,17 +342,16 @@ See [Netlify: configure external DNS](https://docs.netlify.com/manage/domains/co
 
 **Make it secure (the padlock)**
 
-Netlify adds a free security certificate (HTTPS) automatically once your domain is connected. In **Domain management**, under **HTTPS**, wait for it to say the certificate is active. This can take up to a day. If it's still not active after that, click **Verify DNS configuration**.
+Netlify adds a security certificate (HTTPS) automatically once your domain is connected. In **Domain management**, under **HTTPS**, wait for it to say the certificate is active. This can take up to a day. If it's still not active after that, click **Verify DNS configuration**.
 
 ---
 
 ## 9. Business email on your domain
 
-Customers trust **info@sevengrillsportsbar.com** more than a Gmail address. There are three ways to do it:
+Customers trust **info@sevengrillsportsbar.com** more than a Gmail address. **Recommended: Google Workspace**, since the bar already uses Gmail.
 
 | Option | What you get | Cost |
 |---|---|---|
-| **Email forwarding** | Mail sent to info@yourdomain arrives in your existing Gmail. Simplest. | Free with many domain companies, or [Cloudflare Email Routing](https://www.cloudflare.com/developer-platform/products/email-routing/) |
 | **Google Workspace** ([workspace.google.com](https://workspace.google.com)) | Real mailboxes that work just like Gmail, plus Calendar and Drive. | A few dollars a month per person |
 | **Microsoft 365** ([microsoft.com](https://www.microsoft.com/microsoft-365/business)) | Outlook mailboxes plus Word and Excel. | A few dollars a month per person |
 
@@ -406,7 +405,7 @@ A few links still point to the old test address (**diyseosupport.github.io/7**).
 
 You never need to touch these:
 
-- **Game schedule, TV channels and live scores** on the Schedule page, the red banner at the top, and the calendar's **Game Days** view. They come from ESPN's free public sports data. If ESPN ever changes it, the site shows "couldn't load" with your phone number instead of breaking; tell your web person.
+- **Game schedule, TV channels and live scores** on the Schedule page, the red banner at the top, and the calendar's **Game Days** view. They come from ESPN's public sports data. If ESPN ever changes it, the site shows "couldn't load" with your phone number instead of breaking; tell your web person.
 - **"Open now / Closed"** and **today's special** in the banner, from your hours and specials.
 - **Bike Night and other one-time events** disappear from the Specials section after their date.
 - **The Server Playbook web page** follows the Happy Hour, specials and hours you set at `/admin`.
